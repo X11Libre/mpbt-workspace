@@ -119,7 +119,6 @@ Before implementation, resolve these questions explicitly:
 - Hardware acceleration: use DRM color-pipeline/overlay capabilities opportunistically, but retain a correct shader/software composition fallback; do not make optional hardware planes a correctness prerequisite.
 
 Suggested first milestone is deliberately narrow: integrate EDID capability discovery into the live output path and expose read-only capabilities, without enabling HDR signaling or changing rendering. This provides a safe, testable base before any client protocol or output-mode switching is added.
-<<<<<<< HEAD
 
 
 ### Proposed implementation baseline (discussion draft; not normative yet)
@@ -478,5 +477,3 @@ Exact current PR heads and CI:
 All five remain Draft/open/unmerged. #4240's six-file patch received a focused source review; no confirmed new blocker was established. Its exact-head CI remains pending and no local build/test was run. See the Wormhole handoff for review details and next steps.
 
 The superseding receive-side conclusion remains: no one-byte probe; exact request-bounded reads and no read-ahead across request boundaries. Output-side FD ordering under buffered output/EAGAIN remains unresolved. No HDR wire ABI, parser integration, KMS signaling or rendering implementation has been authorized or completed.
-=======
->>>>>>> 43911c2c6a (docs: add HDR protocol design references and open decisions)
