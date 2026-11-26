@@ -164,6 +164,7 @@ Owner approval received for all three v1 decisions:
 - Explicit, versioned distinction between relative-colorimetric RGB and absolute-colorimetric XYZ / already-adapted PCS semantics, preventing double adaptation.
 
 The approved source pipeline and validation requirements are recorded in spec section 26 and durable decision `metux/wormhole-0/decisions/2026-11-26--hdr-linear-bradford-and-source-semantics.md`. The spec and project context now mark these decisions as approved.
+<<<<<<< HEAD
 
 Remaining design work: validation tolerances and canonical white-point precision, HLG luminance semantics, and non-finite FP16 handling. Owner has approved parametric Color Descriptions only in v1; arbitrary ICC profiles/CMM integration are deferred. No Xserver implementation changed and no wire ABI is frozen.
 
@@ -491,5 +492,7 @@ Owner approval received for all three v1 decisions:
 - Explicit, versioned distinction between relative-colorimetric RGB and absolute-colorimetric XYZ / already-adapted PCS semantics, preventing double adaptation.
 
 The approved source pipeline and validation requirements are recorded in spec section 26. The spec and project context now mark these decisions as approved.
+=======
+>>>>>>> 89091ef0c8 (docs: link durable HDR chromatic adaptation decision)
 
 Remaining design work: define ICC profile ingestion/CMM ownership (current proposal: parametric Color Descriptions only in the first protocol version; defer arbitrary ICC profiles), validation tolerances and canonical white-point precision, HLG luminance semantics, and non-finite FP16 handling. No Xserver implementation changed and no wire ABI is frozen.
