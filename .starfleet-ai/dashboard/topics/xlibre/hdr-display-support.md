@@ -477,3 +477,7 @@ Exact current PR heads and CI:
 All five remain Draft/open/unmerged. #4240's six-file patch received a focused source review; no confirmed new blocker was established. Its exact-head CI remains pending and no local build/test was run. See the Wormhole handoff for review details and next steps.
 
 The superseding receive-side conclusion remains: no one-byte probe; exact request-bounded reads and no read-ahead across request boundaries. Output-side FD ordering under buffered output/EAGAIN remains unresolved. No HDR wire ABI, parser integration, KMS signaling or rendering implementation has been authorized or completed.
+
+- Exact configuration interface/range, chromatic adaptation, HLG absolute-luminance assumptions, non-finite FP policy and wire ABI remain open. No Xserver implementation is authorized by these design decisions.
+
+The earlier suggested format strategy in this tracker predates owner approval of the negotiated FP16 compositor handoff and should be read as historical discussion, not as the current owner-approved direction.
