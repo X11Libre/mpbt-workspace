@@ -542,3 +542,11 @@ Current Xserver master: 9b99e420eab37f57ac69a733d809782ed99791fe. Stage-0 PR #42
 
 
 2026-11-27 18:10Z Stage-1 source audit: current modesetting generic RandR property path ignores all DRM blob properties (so HDR_OUTPUT_METADATA is omitted), and range/enum setters use drmModeConnectorSetProperty rather than an atomic transaction while ignoring the ioctl return code. The dedicated atomic connector property table currently registers only CRTC_ID; no Colorspace, max-bpc or HDR metadata property is committed. A correct HDR path therefore needs DDX-local atomic state/blob handling, but implementation is blocked on the owner's RandR output-configuration and compositor final-frame metadata decisions (§9.2/§9.3). No code changed. PR #4240 exact head 865d56ccb91e7c202f6a4b8930a1e9493c52fe74 has runs 46045249263 and 46045246277 active; ABI check still in progress at last poll.
+
+
+## 2026-11-28 — HDR transport and Go testbed owner decision
+
+- Owner directs HDR to use the established DRI3 FD contract exactly: Xtrans FIFO, `SetReqFds()` / `ReadFdFromClient()`, and `WriteFdToClient()` before replies. No HDR-only bounded reads, per-read counts, flush/retry logic, or additional transport hardening/tests. The source-level scenario in spec §30.41 is explicitly not an HDR blocker; spec §30.42 supersedes it.
+- XCB/xcbproto is deferred. Protocol experiments and test programs belong in `X11Libre/go-x11proto`, all in Go. Current `master` is `e2c8cbf10b6d402978ed5d31ea6b9af3993e353e`; the Go connection has no SCM_RIGHTS support yet.
+- The documented `staging` branch is absent from the live branch list. Creating it through the available GitHub integration was rejected with HTTP 403. No code was changed. Await branch restoration or owner authorization to work on another branch.
+- Stage-0 EDID PR #4240 remains Draft/open pending owner merge decision; latest exact-head CI for `cb8226e...` had all executed required jobs green, with three optional platform jobs skipped.
