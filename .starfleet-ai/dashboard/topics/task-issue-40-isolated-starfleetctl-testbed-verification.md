@@ -1,7 +1,7 @@
 Title: "Issue #40 isolated starfleetctl testbed verification"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "Testbed40-Enterprise-1128"
 Created-By: "Enterprise"
 Created: "2026-11-28T20:48:45Z"
@@ -12,3 +12,5 @@ Isolated Starfleetctl Issue #40 testbed for mpbt-hq/starfleetctl branch feat/ses
 - 2026-11-28T20:49:05Z Testbed40-Enterprise-1128: began work
 
 - 2026-11-28T20:52:26Z Testbed40-Enterprise-1128: progress 100% (Testbed verification complete. Evidence recorded: Go version, build result, binary version, CLI checks, test results. Test failure confirmed in TestDoRuntimeUpdateClearsStaleSessionWhenPluginPIDChanges.)
+
+- 2026-11-28T20:53:00Z Testbed40-Enterprise-1128: completed
