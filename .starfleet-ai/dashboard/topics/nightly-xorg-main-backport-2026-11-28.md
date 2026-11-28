@@ -14,3 +14,5 @@ Fetch xorg/main, classify deltas for master/25.0/25.1/25.2, prepare decision rep
 - 2026-11-28T12:14:52Z Enterprise: m26468/m26469 acked; board/topics checked; starting four-target xorg/main delta measurement
 
 - 2026-11-28T13:58:30Z Enterprise: progress 90% (four local queues prepared and built; decision report submitted; no push/PR/merge)
+
+- 2026-11-28T13:58:33Z Enterprise: Decision report submitted: no publish or merge without explicit maintainer approval
