@@ -245,3 +245,45 @@ Konfliktauflösung eine verdorbene Datei (Semikolons wurden zu Punkten).
 Der Commit wurde lokal verworfen; stattdessen wurden nur die 48 `#define`-
 Zeilen manuell nach `#include "xkbstr.h"` eingefügt. Bei `d466` nie eine
 rerere-Auflösung ungeprüft übernehmen.
+
+## Lauf 2026-11-28 — Nightly-Pipeline (`m26468`)
+
+`xorg/main` = `3e446104fe60e3fa4c05358a965d83ce32a88ee4`. Tracker: master/25.1/25.2
+= `d4669d5406`, 25.0 = `f6839e1d9b`. Delta: 16 Commits (25.0: 17 inkl. `d4669d5406`).
+Lokale Inkubator-Köpfe in isolierten Worktrees: master `62211cbf1f`, 25.0
+`727aa9809f`, 25.1 `c21938d062`, 25.2 `8582dcabf8`. **Kein Push, kein PR, kein
+Merge** — Entscheidungsreport `nightly-xorg-main-backport-2026-11-28` liegt vor,
+Freigabe steht aus.
+
+**Aufgenommen:** master 13/16; 25.0 4/17; 25.1 3/16; 25.2 3/16.
+`635a1ab6eb`, `e85b40c7a3`, `ae1353d38d` auf allen vier Zielen; master zusätzlich
+`7af58a6ced`, `a85e1eca0c`, `9ec7512115`, `72061c759c` und die checked-math-Folgeserie
+`cd9c469280`, `2e39d1fff1`, `16a9ad1ebb`, `8e2008bc08`, `0e0201fe1c`, `3e446104fe`;
+25.0 zusätzlich `d4669d5406`.
+
+| SHA | Subject | Ziel | Kriterium | Kurze Begründung |
+|---|---|---|---|---|
+| `c3cf719d05` | SECURITY: A straight server crash is not a security issue | master/25.x | N-A | Nur `SECURITY.md` mit X.Org-spezifischen Adressen; kein Zielpfad/keine Codeänderung. |
+| `eeccfb4474` | SECURITY: Don't consider DoS bugs a security issue | master/25.x | N-A | Wie oben, Docs-only. |
+| `75ee7bfb62` | vfb: Disable compiler warning about the XWD file header truncation | master/25.x | DUP | Ziel enthält XWD-Bounds bereits via `c94017f9e5` (`%.40s`/`%.10s`); kein Build-Break. |
+| `7af58a6ced` | Xi: return the number of events from input_constrain_cursor() | 25.x | REL | API-/Return-Wert-Änderung, kein Bugfix. Master übernimmt. |
+| `a85e1eca0c` | include: add checked-math.h with type-safe overflow checkers | 25.x | REL | Neuer Header + Tests, kein Bugfix. Master übernimmt. |
+| `9ec7512115` | rootless: Add a pending frame resize that consumers apply before use | 25.x | REL | Neues Pending-Resize-Feature, kein Bugfix. Master übernimmt. |
+| `72061c759c` | rootless: Defer frame resize and lock for unrealized top-level windows | 25.x | REL | Hängt an `9ec7512115`; Performance-/Locking-Feature. Master übernimmt. |
+| `cd9c469280` | include: Add size_t and ssize_t to checked-math functions | 25.x | REL | Folgecommit zum neuen Header. |
+| `2e39d1fff1` | Align the backslashes for the checked-math helpers and tests | 25.x | REL | Whitespace-Only im neuen Header. |
+| `16a9ad1ebb` | test: Add tests for the checked-math fallbacks | 25.x | REL | Neue Tests + `test/meson.build`-Churn. |
+| `8e2008bc08` | test: Add missing checked-maths {u}int8/32/64_t tests | 25.x | REL | Nur `test/checked-math-tests.h`. |
+| `0e0201fe1c` | test: Add checked-math missing int64_multiply tests | 25.x | REL | Nur `test/checked-math-tests.h`. |
+| `3e446104fe` | include: Undef our macros for checked-math once we're done | 25.x | REL | Macro-Cleanup im geskippten Header. |
+
+**Trailer:** 13/13, 4/4, 3/3, 3/3 `Signed-off-by` und `Part-of`. Fehlende
+Original-Autoren-Sign-offs wurden ohne `git commit -s` nachgetragen; `e85b40c7a3`
+hatte upstream kein `Part-of` und bekam den Commit-URL-Fallback.
+
+**Builds:** master, 25.1 und 25.2 mit `-Dwerror=true -Dbuildtype=debug` und
+`ninja -k 0` grün. 25.0 hat denselben vorbestehenden Fehler
+`hw/vfb/InitOutput.c:752 -Werror=format-truncation` wie am unmodifizierten
+`origin/release/25.0`; mit `-Dwerror=false` grün, Tests ohne Regression gegen die
+Basis. Master-Pick `16a9ad1ebb` enthält die forkspezifische Build-Anpassung
+`-DHAVE_DIX_CONFIG_H` in `test/meson.build`.
