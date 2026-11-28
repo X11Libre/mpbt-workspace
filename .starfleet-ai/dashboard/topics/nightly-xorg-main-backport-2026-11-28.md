@@ -16,3 +16,5 @@ Fetch xorg/main, classify deltas for master/25.0/25.1/25.2, prepare decision rep
 - 2026-11-28T13:58:30Z Enterprise: progress 90% (four local queues prepared and built; decision report submitted; no push/PR/merge)
 
 - 2026-11-28T13:58:33Z Enterprise: Decision report submitted: no publish or merge without explicit maintainer approval
+
+- 2026-11-28T14:05:24Z Enterprise: progress 90% (blocked: awaiting maintainer decision on report 1795874310360546073; all local work complete)
