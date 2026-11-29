@@ -30,3 +30,5 @@ Fetch xorg/main, classify deltas for master/25.0/25.1/25.2, prepare decision rep
 - 2026-11-28T14:45:32Z Enterprise: m26494 reported; receipts w0-20261128T144428Z-ffe9e3757b7e827f w0-20261128T144433Z-99aca1cc396bf911 w0-20261128T144439Z-fe2e43745bda5ebf w0-20261128T144444Z-4635645b1b10da5f w0-20261128T144453Z-4dc83c4255ed7c43 w0-20261128T144502Z-d051204c6886437f w0-20261128T144508Z-d2e9819724cddd8f w0-20261128T144515Z-92019e02f53d4e4b w0-20261128T144521Z-75fee667c4442ca3
 
 - 2026-11-29T11:48:39Z Enterprise: m26646: fetched xorg/main and origin in all four clones; xorg/main 3e446104fe unchanged; trackers/incubators measured; no approval, no push/PR/merge; decision report 1795952778434432656 submitted; ChatGPT receipts w0-20261129T114713Z-5b48e692f57d9436 w0-20261129T114717Z-e0deddcd1ac630a3 w0-20261129T114724Z-44a3f005689dcea1 w0-20261129T114730Z-3aadbf52023883f7
+
+- 2026-11-29T11:48:42Z Enterprise: progress 90% (blocked: awaiting maintainer decision on 1795874310360546073 / fresh 1795952778434432656; m26647 coordination also reported (1795952778443725182))
