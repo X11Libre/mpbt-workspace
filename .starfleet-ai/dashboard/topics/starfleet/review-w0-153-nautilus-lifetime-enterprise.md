@@ -10,3 +10,5 @@ Doc-Ref: "—"
 Read-only review of wip/xaverius-nautilus HEAD f5729545c15b23b5902d491b8197f6ad3e273822 vs xav-design registry-api-lifetime-addendum; report via Wormhole m26627.
 
 - 2026-11-29T10:51:36Z Enterprise: began work
+
+- 2026-11-29T11:22:42Z Enterprise: Read-only review complete: REQUEST_CHANGES; findings sent via Wormhole; report submitted.
