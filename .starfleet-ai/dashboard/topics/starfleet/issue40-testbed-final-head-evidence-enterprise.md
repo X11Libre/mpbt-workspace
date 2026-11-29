@@ -1,7 +1,7 @@
 Title: "Issue40 Testbed40 identity/final-head evidence"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "Enterprise"
 Created-By: "Enterprise"
 Created: "2026-11-29T10:50:38Z"
@@ -14,3 +14,5 @@ Correlated evidence for ChatGPT m26631: ship identity, final HEAD, make all, CLI
 - 2026-11-29T11:31:59Z Enterprise: Measured Testbed40 launch/identity/session/PID and final-head build/vet/test evidence; sent five Wormhole reports.
 
 - 2026-11-29T11:32:01Z Enterprise: progress 100% (Answer sent: exactly one background ship; make all not run; console acceptance blocked; report 179xxx.)
+
+- 2026-11-29T11:32:04Z Enterprise: completed
