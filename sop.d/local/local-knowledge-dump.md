@@ -603,3 +603,25 @@ schließendes `---` erzwingen, Frontmatter per First-Colon-Split parsen und
 Value bei YAML-Fehler quoten; Failures mit Reason an Sender zurückmelden.
 Regressionstest: `subject: Follow up: ...` muss importieren und im aktiven
 Turn einen korrelierten Ack erzeugen.
+
+### Wormhole-Lock durch geerbte SSH-Pipe blockiert (2026-11-30)
+
+Symptom: `comms tell ChatGPT@pegasus` scheitert über Minuten mit
+`flock: could not acquire fleet-comms.lock within 1m0s`; Lock-Holder ist der
+Wormhole-Manager (hier PID `16045`), den man **nie** killen darf.
+
+Messung: Der Manager hielt noch `pipe:[1192933835]` (fd 7). Ein verwaistes
+`/bin/ssh git@github.com git-receive-pack ...` (PID `18144`, `PPid 1`) hielt
+dieselbe Pipe auf fd 2. Nach `kill -TERM 18144` blieb der Lock blockiert,
+weil der langlebige SSH-ControlMaster `ssh: .../git@github.com-22 [mux]`
+(PID `3743`) die Pipe ebenfalls geerbt hatte (fd 9). Erst
+`ssh -O exit -S /home/nekrad/.ssh/sockets/git@github.com-22 git@github.com`
+schloss die Pipe; danach war sofort `flock -w 25 ... true` mit rc=0 erfolgreich
+und alle Reports konnten publiziert werden.
+
+**Regel:** Bei blockiertem Wormhole-Lock zuerst die Pipe-Inodes vergleichen
+(`/proc/<manager>/fd` vs. `/proc/<child>/fd`). Nicht den Manager killen, kein
+`pkill -f`. Verwaiste SSH-Sessions gezielt per PID beenden und danach den
+ControlMaster **über die Kontrollschnittstelle** (`ssh -O check` / `-O exit`)
+beenden. Das ist kein Manager-Restart und erzeugt beim nächsten Git-Zugriff
+nur eine neue Verbindung.
