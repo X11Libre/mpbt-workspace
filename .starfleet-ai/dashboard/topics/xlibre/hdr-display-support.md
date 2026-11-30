@@ -566,3 +566,8 @@ Current Xserver master: 9b99e420eab37f57ac69a733d809782ed99791fe. Stage-0 PR #42
 ### 2026-11-30 18:20Z — Go FD receive exact-head push CI
 
 PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one commit and four files. Exact-head push run `46482242765` completed green: build, gofmt, go vet, unit tests and XTS against Xvfb and Xephyr all passed. Exact-head PR-triggered run `46482260821` remains queued. Do not mark ready or merge until that run completes and the owner reviews/approves the change.
+
+
+### 2026-11-30 18:22Z — Go FD receive PR fully green
+
+PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one commit, four files. Both exact-head push run `46482242765` and PR run `46482260821` completed green: build, gofmt, go vet, unit tests, XTS against Xvfb and XTS against Xephyr. Implementation reviewed; keep Draft until explicit owner decision to move to review/merge. No merge performed.
