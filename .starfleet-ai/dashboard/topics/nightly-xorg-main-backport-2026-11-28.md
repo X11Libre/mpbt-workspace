@@ -34,3 +34,5 @@ Fetch xorg/main, classify deltas for master/25.0/25.1/25.2, prepare decision rep
 - 2026-11-29T11:48:42Z Enterprise: progress 90% (blocked: awaiting maintainer decision on 1795874310360546073 / fresh 1795952778434432656; m26647 coordination also reported (1795952778443725182))
 
 - 2026-11-30T15:07:26Z Enterprise: m26797: Phase I+II lokal abgeschlossen; vier Targets neu aufgebaut, DUPs dokumentiert, alle Builds gruen.
+
+- 2026-11-30T15:07:29Z Enterprise: progress 90% (Decision Report vorbereitet; kein Push/PR/Merge ohne Freigabe.)
