@@ -287,3 +287,76 @@ hatte upstream kein `Part-of` und bekam den Commit-URL-Fallback.
 `origin/release/25.0`; mit `-Dwerror=false` grün, Tests ohne Regression gegen die
 Basis. Master-Pick `16a9ad1ebb` enthält die forkspezifische Build-Anpassung
 `-DHAVE_DIX_CONFIG_H` in `test/meson.build`.
+
+## Lauf 2026-11-30 — Nightly-Pipeline (`m26797`)
+
+`xorg/main` = `3e446104fe60e3fa4c05358a965d83ce32a88ee4` (unverändert zum
+Vorlauf). Tracker vor dem Lauf: master/25.1/25.2 = `d4669d5406`, 25.0 =
+`f6839e1d9b`. Delta: dieselben 16 Commits (25.0: 17 inkl. `d4669d5406`).
+Lokale Endstände in tooling-verwalteten Worktrees: master `5476d1ec76`, 25.0
+`e265cfa261`, 25.1 `d85937c644`, 25.2 `924c9fd94a`. **Kein Push, kein PR, kein
+Merge** — Decision Report liegt vor, Freigabe steht aus.
+
+**Aufgenommen:** master 11/16 + 1 lokale Anpassung; 25.0 4/17; 25.1 3/16; 25.2
+3/16. Dieselben TAKEs wie am 2026-11-28, aber master wurde vor dem Picken auf
+`origin/master` `ecdf3f47c4` neu aufgebaut.
+
+| SHA (alt) | SHA (neu) | Commit |
+|---|---|---|
+| `635a1ab6eb` | `1aa72d62ca` / `a8c0d8d590` / `1f9347456b` | dix: Avoid resetting after rejecting the first client |
+| `e85b40c7a3` | `cfa2c100a8` / `9788a06f13` / `a9085c937a` | glx/swrast: check for NULL DRI context after createNewContext |
+| `ae1353d38d` | `924c9fd94a` / `247d7b5832` / `d85937c644` | rootless: Restore pixmaps of a window that leaves a drawing frame |
+| `7af58a6ced` | `65337b4e89` | Xi: return the number of events from input_constrain_cursor() |
+| `a85e1eca0c` | `c2fb2067a2` | include: add checked-math.h with type-safe overflow checkers |
+| `9ec7512115` | `702cd94cfd` | rootless: Add a pending frame resize... |
+| `72061c759c` | `07100fea69` | rootless: Defer frame resize and lock... |
+| `cd9c469280` | `04a6f8ac4e` | include: Add size_t and ssize_t to checked-math functions |
+| `2e39d1fff1` | `e5f51402e0` | Align the backslashes for the checked-math helpers and tests |
+| `16a9ad1ebb` | `dd60e87ba8` | test: Add tests for the checked-math fallbacks |
+| `8e2008bc08` | `d602309519` | test: Add missing checked-maths {u}int8/32/64_t tests |
+| `0e0201fe1c` | `f6e8de2ce9` | test: Add checked-math missing int64_multiply tests |
+| `3e446104fe` | `bc120b2973` | include: Undef our macros for checked-math once we're done |
+| `d4669d5406` | `e265cfa261` | Fix remaining libX11 Xkb symbol conflicts (nur 25.0) |
+
+**Zusätzliche lokale DUP-Entscheidungen (master):** Der alte Master-Inkubator
+enthielt 11 veraltete Commits, die beim Rebase auf den aktuellen
+`origin/master` Dateien auf vor-Refaktorierungszustände zurückgesetzt haben
+(`Xext/xres/xres.c`, `Xext/xtest/xtest.c`, `Xext/xvdisp.c`, `test/pyxtest/*`, ...).
+Sie wurden per `git rebase --onto origin/master a29540467a HEAD` verworfen:
+
+| SHA | Subject | Kriterium | Kurze Begründung |
+|---|---|---|---|
+| `99b75a9639` | [PR #3550] composite: Fix PanoramiX overlay window release | DUP | `origin/master` hat neuere `compCreateOverlayWindow()`-Fassung (`c63b497aa9`, `73cd133bbb`). |
+| `bb3873d904` | XRes: prevent overflow in resource bytes swap path | DUP | `origin/master` hat umgeschriebene `xres.c` mit `x_rpcbuf_t`-Bounds. |
+| `ad40e9bc25` | test/pyxtest: add QueryClientIds numSpecs overflow regression test | DUP | `test/pyxtest/test_xres.py` auf master nicht mehr vorhanden; Implementation umgeschrieben. |
+| `83f6b84c48` | test/pyxtest: add XTestFakeInput valuator range regression test | DUP | Master hat `ba6a3b9ede test: cover XTEST valuator request boundary`. |
+| `b25e827f4b` | Xv: prevent overflow in shared-memory bounds check | DUP | `origin/master` hat neuere Xv-Antwortmakros; alter Patch setzt Datei zurück. |
+| `9831084a81` | XTest: validate valuator range before writing | DUP | Master hat `335fffed92 Xext: xtest: fix stack out-of-bounds write...`. |
+| `47d7a72e68` | Xv: reject negative image size in QueryImageAttributes | DUP | Master hat `36ca2749eb` (neuere Fassung). |
+| `f6a4436f35` | Xv: reject negative image size in PutImage | DUP | Master hat `83577d034b` (neuere Fassung). |
+| `2be7125e10` | kdrive: Report `BitsPerRGB` properly for depth 30 visuals | DUP | Master hat `d693532c49 kdrive: Set bitsPerRGB to 10...`. |
+| `8dafc8ce35` | Fix remaining libX11 Xkb symbol conflicts | DUP | Ziel hat korrekte Form `} XkbLogoDoodadRec, *XkbLogoDoodadPtr;`; adaptierter Commit veraltet. |
+| `a29540467a` | test/pyxtest: drop xwayland references and test_xv.py (not in tree) | DUP | `test/pyxtest`-Pfade auf master nicht mehr einschlägig. |
+
+Weitere verworfene lokale Commits: `e7d6a7292c14` (DUP zu PR `#4173`, bereits in
+Phase I per `rebase --skip` fallengelassen) und `969ea421bd33` (fehlerhafter
+Semicolon-Fix: setzte `;` in den Struct-Body statt hinter den Deklarator; durch
+`5476d1ec76` ersetzt).
+
+**Lokale Anpassung:** `5476d1ec76 Adapt checked-math series to XLibre master`
+entfernt die doppelten statischen `checked_int64_add/subtract` in
+`Xext/sync/sync.c` (der neue Header liefert sie) und ersetzt den
+`HAVE_DIX_CONFIG_H`-Guard in den drei checked-math-Testdateien durch das auf
+master übliche unbedingte `#include <dix-config.h>`. Ohne diese Anpassung
+scheiterte der Build an `redefinition of checked_int64_add` und
+`redundant redeclaration of strlcpy/strlcat/strndup`.
+
+**Trailer:** 11/11 übernommene `xorg/main`-Commits mit `SO=1 PO=1 CP=1`;
+`5476d1ec76` mit `SO=1 PO=0` (lokale Anpassung, kein Upstream-Pick). Inc-only
+master `12`.
+
+**Builds (`-Dbuildtype=debug`, `-Dwerror=true`, `ninja -k 0`):** master grün mit
+`-Dtests=true`; 25.0 grün mit `-Dtests=true` (vorbestehender
+`hw/vfb/InitOutput.c:752`-Fehler durch Pick `75ee7bfb62` behoben); 25.1 grün mit
+`-Dtests=false` (bekannter Inkubator-Testfehler aus `12aee9e45e`); 25.2 grün mit
+`-Dtests=true`. Logs unter `_WORK_/nightly-1130/tmp/`.
