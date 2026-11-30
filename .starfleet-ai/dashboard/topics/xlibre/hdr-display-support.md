@@ -550,3 +550,14 @@ Current Xserver master: 9b99e420eab37f57ac69a733d809782ed99791fe. Stage-0 PR #42
 - XCB/xcbproto is deferred. Protocol experiments and test programs belong in `X11Libre/go-x11proto`, all in Go. Current `master` is `e2c8cbf10b6d402978ed5d31ea6b9af3993e353e`; the Go connection has no SCM_RIGHTS support yet.
 - The documented `staging` branch is absent from the live branch list. Creating it through the available GitHub integration was rejected with HTTP 403. No code was changed. Await branch restoration or owner authorization to work on another branch.
 - Stage-0 EDID PR #4240 remains Draft/open pending owner merge decision; latest exact-head CI for `cb8226e...` had all executed required jobs green, with three optional platform jobs skipped.
+
+
+## 2026-11-30 — HDR continuation: Go FD receive path
+
+- Xserver master is `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`.
+- Stage-0 EDID integration PR [#4240](https://github.com/X11Libre/xserver/pull/4240) remains Draft/open at head `6ceb203033a8e5f344e8bd77a6679a640e672752`, based directly on current master. Exact-head run `46414221203` (#21792) passed all required build, unit/ASan, ABI, Valgrind/pyxtest, driver/platform and DCO jobs; Arch, Cygwin and macOS were skipped. PR body updated to cite this exact head. No merge authorization given.
+- In `X11Libre/go-x11proto`, PR #7 is merged. Master is `af7e568c1df0828f8198f743a50657642119bbc3`; its exact-head CI was green.
+- New Draft PR [#11](https://github.com/X11Libre/go-x11proto/pull/11), branch `feat/unix-fd-receive`, current head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112`, adds server-to-client SCM_RIGHTS reception through a DRI-style connection FIFO and public `X11Conn.ReadFDs(count)`. No request/reply association or extra HDR transport guarantees are introduced. Tests include multi-FD groups, FIFO ordering, synthetic reply delivery through `readLoop`, insufficient/invalid counts, and connection-close cleanup.
+- Exact-head push CI run `46482242765` and PR CI run `46482260821` are queued. Previous superseded heads had unit and XTS jobs passing; lint failed only because of extra blank lines, corrected in current head. Keep PR #11 Draft until exact-head CI and review finish; do not merge without explicit owner approval.
+- The documented `staging` branch remains absent. A dedicated branch was created from current master after the owner's instruction to continue testbed work; master itself was not modified.
+- Continue Go-only protocol/testbed work; XCB/xcbproto remains deferred. Do not freeze or implement the HDR wire ABI until owner decisions for source-description attachment (§6.3), compositor opt-in/fallback (§10), RandR output mode configuration (§9.2), and final composed-frame metadata authority (§9.3) are resolved. Keep Xserver-core changes limited to demonstrably necessary HDR work and use existing DRI3/Xtrans FD FIFO unchanged.
