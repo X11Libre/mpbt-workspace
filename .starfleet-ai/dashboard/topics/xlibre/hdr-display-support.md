@@ -561,3 +561,8 @@ Current Xserver master: 9b99e420eab37f57ac69a733d809782ed99791fe. Stage-0 PR #42
 - Exact-head push CI run `46482242765` and PR CI run `46482260821` are queued. Previous superseded heads had unit and XTS jobs passing; lint failed only because of extra blank lines, corrected in current head. Keep PR #11 Draft until exact-head CI and review finish; do not merge without explicit owner approval.
 - The documented `staging` branch remains absent. A dedicated branch was created from current master after the owner's instruction to continue testbed work; master itself was not modified.
 - Continue Go-only protocol/testbed work; XCB/xcbproto remains deferred. Do not freeze or implement the HDR wire ABI until owner decisions for source-description attachment (§6.3), compositor opt-in/fallback (§10), RandR output mode configuration (§9.2), and final composed-frame metadata authority (§9.3) are resolved. Keep Xserver-core changes limited to demonstrably necessary HDR work and use existing DRI3/Xtrans FD FIFO unchanged.
+
+
+### 2026-11-30 18:20Z — Go FD receive exact-head push CI
+
+PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one commit and four files. Exact-head push run `46482242765` completed green: build, gofmt, go vet, unit tests and XTS against Xvfb and Xephyr all passed. Exact-head PR-triggered run `46482260821` remains queued. Do not mark ready or merge until that run completes and the owner reviews/approves the change.
