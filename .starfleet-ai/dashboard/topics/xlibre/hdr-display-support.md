@@ -681,3 +681,42 @@ Owner review remains required for zero/unspecified semantics, range and
 cross-field validation, EOTF match with committed output configuration,
 configuration-generation protection, and Type 1-only v1 scope. No field schema
 or wire encoding has been approved.
+
+
+## 2026-12-01 — Physical retirement architecture approved and implemented as candidate
+
+Owner approved both open §30.84 items: independent entity-owned physical event
+lookup and entity-owned per-CRTC current-scanout state. The live DRM CRTC/plane
+queries remain as an additional conservative retirement check.
+
+Current implementation:
+- Xserver repo: `X11Libre/xserver`
+- Branch: `feature/hdr-color-management`
+- HEAD: `9687a6f15373145c085a05ef36ed64b44d2ee821`
+- Compare: 38 ahead / 0 behind master
+- PR #4240: untouched; team review continues independently.
+
+The entity ledger now matches physical events by DRM stream ID + sequence,
+without relying on `ms_drm_queue` or `ms_flipdata`. The logical queue is
+generation-scoped and is discarded on generation reset; accepted physical
+records survive. Per-CRTC current scanout is seeded on attach, updated on
+physical pageflip completion, refreshed after synchronous modeset/DPMS/disable,
+and invalidated on stream change. Retired FBs are stream-scoped and remain
+quarantined when completion or query safety is uncertain.
+
+Unit coverage was extended for pending target protection before latch,
+physical completion after logical cancellation, stream/sequence mismatches,
+accepted-only completion, and current-scanout guards. Existing logical
+multi-CRTC completion tests remain registered. **No build or test execution
+has been performed; no CI run is available.** VKMS/hardware integration cases
+remain outstanding, including query failure, event loss, reattachment with
+pending submissions, TearFree/rotation teardown and cursor lifetime.
+
+Durable owner decision and implementation checkpoint:
+- `metux/wormhole-0:master/decisions/2026-12-01--hdr-ddx-physical-retirement-ledger.md`
+- Wormhole master spec §30.91 and HDR context §30.91
+- Wormhole master commit `bb6517cc7a85fe59675ae2ea10b2934cffd19cdb`
+
+This is an approved architecture and an implementation candidate, not merge
+approval. Next: obtain a real build and run the registered Xorg unit suite,
+then add/run VKMS or hardware integration coverage before considering merge.
