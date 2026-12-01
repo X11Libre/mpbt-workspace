@@ -793,3 +793,40 @@ PR #4240 remains untouched.
   smoke test for real event/plane behavior, then run the GLAMOR DDX path on
   supported hardware (or prove the VKMS path reaches it). Do not merge based
   on the current CI run alone.
+
+### 2026-12-01 — Injectable FB-retirement decision tests (§30.94)
+
+On `X11Libre/xserver:feature/hdr-color-management`, added a narrow test seam
+for the production FB-retirement decision:
+
+- New `pageflip_retirement.h` owns the decision to retain or release an FB.
+  It takes injectable CRTC/plane FB-query callbacks, and is used directly by
+  `drmmode_display.c`.
+- The production DRM callbacks preserve the existing CRTC `buffer_id`
+  semantics and release queried DRM objects on every successful query.
+- Nine new unit cases cover stale-stream rejection without queries, cached
+  current-scanout protection, pending pageflip target protection, CRTC and
+  plane query failures, active CRTC/plane references, successful retirement
+  only after all queries complete, and zero-FB rejection.
+- The decision helper is shared by production and tests; no duplicate test
+  implementation of the policy was introduced.
+
+Commits:
+- `8280404c7927433e8756d13d0ecd87d439e37b32` initial test seam and cases.
+- `939a88b5719f12eaf13af8a1e93ad15c1216a2c7` preserve CRTC FB query semantics.
+- `b816647b532360f2e4e5e835844e4b71e60c6b4b` order test helper definitions.
+
+Current branch HEAD: `b816647b532360f2e4e5e835844e4b71e60c6b4b`,
+45 ahead / 0 behind master `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`.
+The branch ref was verified after the fast-forward update.
+
+No local build/test was run. GitHub Actions has no run associated with this
+new head yet: the last observed push run is for prior head
+`75f4fd39bc636c733c62d499cc4c6104df8078c3` (run `46710267351`).
+The new unit cases are therefore added but unbuilt/unrun. Do not mark the
+branch CI-green or merge on this basis.
+
+Remaining: extend tests to the actual entity pending-event ledger lifecycle
+(lost/late event, stream close/reopen and reattach, sequence collision and
+multi-CRTC completion), then cover TearFree/rotation teardown and validate
+the VKMS/hardware integration boundary. PR #4240 remains untouched.
