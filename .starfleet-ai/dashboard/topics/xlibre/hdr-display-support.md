@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**EDID capability integration PR #4240 is Ready for review; a dedicated HDR integration branch carries it. HDR output signaling and rendering remain unimplemented and blocked on the remaining design gates.** Continue from current master and the normative spec, not the stale PoC."
+Status: "**EDID capability integration PR #4240 is Ready for review; a dedicated HDR integration branch carries it. HDR output signaling and rendering remain unimplemented. The Present v1 single-active-CRTC policy is now owner-approved; remaining design gates are tracked in the normative spec.** Continue from current master and the normative spec, not the stale PoC."
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
@@ -588,4 +588,10 @@ PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one c
 - Owner-approved final-frame metadata authority: negotiated color-managed compositor supplies final composed-frame metadata; Xserver validates and binds it atomically to the physical KMS presentation. Dynamic metadata deferred from v1; mixed SDR/HDR aggregation remains open.
 - Wormhole master spec sections: §30.45 authority, §30.46 Present companion proposal, §30.47 Present/TearFree audit, §30.48 conservative fail-closed v1 candidate, §30.49 detailed multi-CRTC partial failure.
 - go-x11proto PR #13 is merged at b4fce22c163fc90ed651d52960d13ac94626903a. PR #12 remains Draft; its updated doc head is 2d526d10069189c1d13c32c2efc922d6ebf70f67, but branch is one commit behind master and requires rebase plus fresh exact-head CI.
-- Multi-CRTC v1 policy remains the next owner decision: single active CRTC, independent per-CRTC partial outcomes, or one multi-CRTC atomic request. No Xserver implementation is authorized yet.
+- Owner decision completed: metadata-bearing Present v1 is restricted to exactly one active CRTC. More than one active CRTC is rejected/skipped before submission; cloned connectors sharing one CRTC may be eligible. Retain direct-flip-only, atomic-KMS-only, no copy/TearFree metadata path, and no untagged fallback. Ordinary non-metadata Present remains unchanged. This policy does not itself authorize Xserver implementation.
+
+Normative record: `metux/wormhole-0:master/X11LIBRE_HDR_COLOR_MANAGEMENT_SPEC.md` §§30.49–30.50 and `decisions/2026-12-01--hdr-single-crtc-present-v1.md`.
+
+## 2026-12-01 — Present v1 policy approved
+
+The owner approved the single-active-CRTC gate for metadata-bearing Present v1. The design decision and project handoff are recorded in Wormhole master. Next step is a code-level implementation plan for the Present core/modesetting DDX, including the precise early-Skip point, commit-time topology recheck, atomic metadata/framebuffer pairing, failure cleanup, and focused regression tests. No Xserver source or ABI change has been made by this policy update.
