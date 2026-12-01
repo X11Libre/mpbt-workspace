@@ -720,3 +720,29 @@ Durable owner decision and implementation checkpoint:
 This is an approved architecture and an implementation candidate, not merge
 approval. Next: obtain a real build and run the registered Xorg unit suite,
 then add/run VKMS or hardware integration coverage before considering merge.
+
+
+### 2026-12-01 — CI findings and late-event scanout reconciliation
+
+Current Xserver branch HEAD:
+- feature/hdr-color-management: 4face90eada476203efefde47290a929dfe4a3ab
+- 41 ahead / 0 behind master
+- Exact-head push workflow: 46709726276 (pending/in progress at checkpoint).
+
+CI caught and fixes applied:
+- 9687a6f: test file lacked <stddef.h> for NULL. Fixed in 7296c09;
+  Alpine build passed on that intermediate commit.
+- 76a16f6: RHEL 9/10 -Werror=unused-variable in
+  drmmode_shadow_fb_destroy(). Removed both unused locals in 4face90.
+
+Physical completion now queries the CRTC's observed current FB on the event,
+rather than writing the event's historical target FB into current scanout.
+This prevents a late event from overwriting a newer synchronous modeset.
+Query failure invalidates the per-CRTC snapshot; the physical record is
+consumed and the retirement sweep remains conservative. Unit tests cover
+late-event/newer-mode and query-failure cases.
+
+Do not mark CI green until run 46709726276 completes on exact HEAD. No merge;
+PR #4240 remains untouched. Next: exact-head CI result, then VKMS/hardware
+integration coverage for event loss, query failure, stream reattach,
+multi-CRTC partial completion and TearFree/rotation teardown.
