@@ -595,3 +595,24 @@ Normative record: `metux/wormhole-0:master/X11LIBRE_HDR_COLOR_MANAGEMENT_SPEC.md
 ## 2026-12-01 — Present v1 policy approved
 
 The owner approved the single-active-CRTC gate for metadata-bearing Present v1. The design decision and project handoff are recorded in Wormhole master. Next step is a code-level implementation plan for the Present core/modesetting DDX, including the precise early-Skip point, commit-time topology recheck, atomic metadata/framebuffer pairing, failure cleanup, and focused regression tests. No Xserver source or ABI change has been made by this policy update.
+
+
+### 2026-12-01 — Present v1 implementation audit
+
+Wormhole spec §30.51 now records the source-level plan. Current Present core
+falls back from failed direct flip to copy and possibly TearFree fake-flip;
+metadata-bearing requests therefore need Skip gates for both initially
+flip-ineligible vblanks and DDX direct-flip rejection. Reuse
+`present_vblank_scrap()` plus `present_execute_post()` after acquire-fence
+readiness and before copy/fake-flip/KMS work.
+
+Modesetting's `xf86_crtc_on()` predicate (enabled + DPMS On) matches the
+CRTC fan-out loop. The exact-one-CRTC gate should be checked in the metadata
+Present callback and rechecked immediately before the first
+`queue_flip_on_crtc()` call. Keep `present_screen_info` layout unchanged;
+use internal immutable vblank metadata and DDX-owned copy/blob lifetime.
+
+New implementation blocker: `ms_present_flip_abort()` currently only frees
+its DDX event and does not report failed presentation to Present core. Define
+an exactly-once abort-to-Skip/Idle handoff and cleanup before implementation.
+No Xserver source or ABI change has been made.
