@@ -764,3 +764,32 @@ in 4face90 and that translation unit compiled in both RHEL jobs.
 
 Do not mark CI green until run 46710267351 completes on exact HEAD. No merge;
 PR #4240 remains untouched.
+
+### 2026-12-01 — Exact-head CI green; physical integration-test planning
+
+- Refreshed Xserver branch `feature/hdr-color-management`: 42 commits ahead /
+  0 behind `master`, with `master` at
+  `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`. Candidate HEAD remains
+  `75f4fd39bc636c733c62d499cc4c6104df8078c3`.
+- Exact-head Actions run `46710267351` is complete: 26 jobs total,
+  21 successful and 5 skipped; no failed jobs. The Ubuntu job ran the Xorg
+  unit suite (`xserver:unit` OK) and the Xephyr GLAMOR XTS suite (44/44
+  Meson tests completed successfully). The unit binary includes
+  `modesetting_pageflip_state_test`. This validates compilation and the
+  existing pure-state tests, not the live entity ledger or DRM retirement
+  path.
+- PR #4240 remains open and untouched; the HDR integration branch is separate.
+- VKMS feasibility review: current upstream `vkms_driver.c` advertises
+  `DRIVER_MODESET | DRIVER_ATOMIC | DRIVER_GEM`, not `DRIVER_RENDER`.
+  It is useful for KMS pageflip/vblank, CRTC/plane query and configurable
+  multi-CRTC/plane smoke tests, but a plain Xorg-on-VKMS test must not be
+  assumed to execute the modesetting DDX's GLAMOR-only pageflip implementation.
+  Prove GLAMOR initialization on VKMS before treating it as DDX integration
+  coverage.
+- Next validation work: expose the production entity-ledger/retirement policy
+  through a small testable internal seam with injectable DRM query outcomes;
+  cover lost events, CRTC/plane query failures, stream reattach, partial
+  multi-CRTC completion, and TearFree/rotation teardown. Add a VKMS KMS
+  smoke test for real event/plane behavior, then run the GLAMOR DDX path on
+  supported hardware (or prove the VKMS path reaches it). Do not merge based
+  on the current CI run alone.
