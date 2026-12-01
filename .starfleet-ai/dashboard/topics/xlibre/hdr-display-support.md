@@ -1005,3 +1005,10 @@ a broader force-update than the eight-commit correction already done. Obtain
 owner approval before rewriting those older commits; alternatively define a
 PR commit selection that excludes them only if all selected dependencies are
 already present on its upstream base.
+
+Exact-head CI progress for `7b006991` / run `46720454858`: 9 jobs have
+completed successfully (FreeBSD, DragonFlyBSD, OpenBSD, macOS, Alpine,
+RHEL 9, RHEL 10, Gentoo dependency image and Gentoo build); 12 remain in
+progress, with no failures observed. Ubuntu build/test, Ubuntu-no-GBM,
+Valgrind, ASan and ABI checks are still running. This is progress only, not a
+green CI result.
