@@ -896,3 +896,28 @@ Current branch HEAD: `44a621e12e1bdda9ae6748db8a1eef8b0acc4e70`,
 47 ahead / 0 behind master. Exact-head Actions run `46718254797` is pending.
 The prior run `46717415656` targets superseded head `474007e`; do not use
 it as final validation for this change.
+
+### 2026-12-01 — Injectable physical-event CRTC query (§30.95)
+
+Extended the test seam from retirement decisions to physical pageflip completion:
+
+- `ms_pageflip_physical_complete()` now receives an injectable CRTC-FB query
+  callback. The production entity-ledger event handler uses the same helper
+  and a DRM-backed callback.
+- Stream/sequence mismatch and unaccepted submissions are rejected before
+  querying DRM; query failure returns `QUERY_FAILED` without changing the
+  scanout snapshot; success commits the observed CRTC FB (not the historical
+  pageflip target).
+- Updated regression tests assert callback call counts, queried CRTC ID,
+  observed-FB update, mismatch/no-query, unaccepted/no-query and query-failure
+  behavior.
+- Strict standalone C11 compile/run of the physical-event and stream-identity
+  helpers passed with `-Wall -Wextra -Werror`. This is not a full Xserver
+  build or registered unit-test execution.
+
+Commit: `0865b622f9c7848b994c2dd4d7e507470a4bc0da`.
+Current branch HEAD: `0865b622f9c7848b994c2dd4d7e507470a4bc0da`,
+48 ahead / 0 behind master `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`.
+Exact-head Actions run `46718680965` is pending; run `46718254797` on
+the immediately preceding `44a621e` is still in progress. Do not claim CI
+green until the exact-head run completes.
