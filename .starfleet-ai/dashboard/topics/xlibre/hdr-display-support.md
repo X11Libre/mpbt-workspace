@@ -628,3 +628,16 @@ not accept/complete a pageflip. The spec §30.51 audit therefore forbids
 translating `ms_present_flip_abort()` directly into Present Skip/Idle or
 releasing scanout resources. The next code work depends on resolving the
 metadata association API and a safe DDX queue-retirement/reconciliation model.
+
+
+### 2026-12-01 — Present metadata association direction approved
+
+Owner approved the API direction now recorded in Wormhole master spec §30.46 and decision `decisions/2026-12-01--hdr-present-metadata-association-direction.md`:
+
+- Separate Color Management companion request; existing Present wire protocol unchanged.
+- Pair bounded typed v1 static final-frame metadata with the following `PresentPixmap` using target Window + exact `CARD32` serial.
+- One pending record per client; consume once; mismatch fails closed and discards; reject a second armed request; clear on disconnect and Window destruction/reuse.
+- After pairing, bind immutable metadata to the server's unique internal Present event/frame identity.
+- This is direction-only approval. Exact wire fields/encoding, version/opcode, errors, compositor authorization/negotiation, generation handling and implementation remain open.
+
+Next design blocker is a safe modesetting DDX pageflip queue retirement/reconciliation model. An asynchronous queue-abort callback is not proof KMS rejected/did not complete a submitted flip; it must not trigger Present Skip/Idle or release pixmap/metadata/blob resources prematurely. Preserve the v1 boundaries in spec §§30.50–30.51. No Xserver code or ABI changes have been made.
