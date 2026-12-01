@@ -1012,3 +1012,8 @@ RHEL 9, RHEL 10, Gentoo dependency image and Gentoo build); 12 remain in
 progress, with no failures observed. Ubuntu build/test, Ubuntu-no-GBM,
 Valgrind, ASan and ABI checks are still running. This is progress only, not a
 green CI result.
+
+CI progress update for exact-head run `46720454858`: 12 jobs now completed
+successfully, 9 remain in progress, none failed. The ASan job has completed
+prerequisite installation and is compiling the unit-test binary; the actual
+ASan test step is still pending. Do not mark CI green yet.
