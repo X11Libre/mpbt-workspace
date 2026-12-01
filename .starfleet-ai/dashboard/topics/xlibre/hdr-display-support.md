@@ -921,3 +921,15 @@ Current branch HEAD: `0865b622f9c7848b994c2dd4d7e507470a4bc0da`,
 Exact-head Actions run `46718680965` is pending; run `46718254797` on
 the immediately preceding `44a621e` is still in progress. Do not claim CI
 green until the exact-head run completes.
+
+Follow-up testability improvement:
+- Commit `72e7158569011190ae15648c69fcd8af62a7f9b5` factors the production
+  stream-open decision into `ms_pageflip_stream_after_fd_open()`. It exposes
+  both the resulting stream ID and whether the underlying stream changed;
+  `vblank.c` uses it directly.
+- Three additional tests cover first open, re-dup after a detached passed FD
+  (same stream ID), and replacement of a still-live FD (new stream ID).
+- Current branch head is `72e7158569011190ae15648c69fcd8af62a7f9b5`,
+  49 ahead / 0 behind master. The current visible Actions run
+  `46718680965` still targets superseded head `0865b62`; a run for
+  `72e7158` has not appeared yet. No exact-head CI result is available.
