@@ -619,3 +619,12 @@ does not prove KMS did not accept/complete the flip. Do not report Skip/Idle or
 release scanout resources from it until a queue-retirement/reconciliation
 protocol is designed. See Wormhole spec §30.51. No Xserver source or ABI
 change has been made.
+
+
+Implementation gate clarification: the one-shot companion request in Wormhole
+spec §30.46 remains a proposal; exact wire fields and compositor authorization
+are not approved. Also, a modesetting DDX queue abort is not proof that KMS did
+not accept/complete a pageflip. The spec §30.51 audit therefore forbids
+translating `ms_present_flip_abort()` directly into Present Skip/Idle or
+releasing scanout resources. The next code work depends on resolving the
+metadata association API and a safe DDX queue-retirement/reconciliation model.
