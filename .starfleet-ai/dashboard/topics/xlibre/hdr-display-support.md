@@ -952,3 +952,21 @@ Current branch HEAD: `f54bb1fd098fdb9cb729d2f82192384f8fe50709`,
 50 ahead / 0 behind master. The visible Actions run
 `46718960805` is still on the previous `72e7158` head; no exact-head
 result for `f54bb1f` is visible yet.
+
+### 2026-12-01 — DCO trailers corrected before PR submission
+
+The `xlibre-pr-workflow` skill confirms `xx-make-pr` cherry-picks the
+incubator commits verbatim; it does not add sign-off trailers. All eight
+commits created in this session therefore needed explicit DCO trailers.
+Rebuilt only those eight commits with
+`Signed-off-by: Enrico Weigelt <info@metux.net>`, preserving each commit's
+tree and order. The base `75f4fd3` and all earlier branch history were left
+unchanged. The final tree SHA is unchanged from the pre-rewrite tip.
+
+New signed-off branch HEAD:
+`7b006991d6a2ffab88076115e031a50c34e4d3a7`.
+The branch ref was updated with an expected-old-SHA guard after verifying
+that the previous tip was exactly `f54bb1f`; no concurrent branch changes
+were present. The old Actions run `46719889983` targets the unsigned
+pre-rewrite SHA and cannot validate the rewritten commits. Await an exact-head
+run before considering the branch validated.
