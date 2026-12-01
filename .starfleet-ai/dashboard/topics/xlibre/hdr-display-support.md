@@ -666,3 +666,18 @@ Wormhole spec §30.53 audits Linux master `19cc08c1a6a650f8e54c0461ff198be6448f4
 - Kernel FB/blob references are distinct from Xserver Present/client ownership. Present Idle/release must not be sent while the pixmap may still be scanned out. The flip event makes the new frame current; a later confirmed replacement retires it for reuse.
 
 The DDX need not necessarily retain the userspace blob ID for the entire scanout interval, but must track effective metadata as needed and preserve Present pixmap ownership until safe reuse. The accepted-event queue retirement blocker remains. No Xserver code/ABI change.
+
+
+### 2026-12-01 — Candidate static final-frame metadata value
+
+Wormhole spec §30.54 now contains a proposal (not approved) for a bounded v1
+value semantically matching CTA-861 Static Metadata Type 1 / DRM
+`hdr_metadata_infoframe`: EOTF, RGB mastering primaries, mastering white point,
+max/min mastering luminance, MaxCLL and MaxFALL. Candidate fixed-point units
+mirror Linux UAPI semantics, but the X extension must define its own stable
+enums and field encoding rather than exposing DRM structs.
+
+Owner review remains required for zero/unspecified semantics, range and
+cross-field validation, EOTF match with committed output configuration,
+configuration-generation protection, and Type 1-only v1 scope. No field schema
+or wire encoding has been approved.
