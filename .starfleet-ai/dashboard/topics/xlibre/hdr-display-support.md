@@ -970,3 +970,9 @@ that the previous tip was exactly `f54bb1f`; no concurrent branch changes
 were present. The old Actions run `46719889983` targets the unsigned
 pre-rewrite SHA and cannot validate the rewritten commits. Await an exact-head
 run before considering the branch validated.
+
+Exact-head CI update after the DCO-safe history rewrite: Actions run
+`46720454858` now targets signed-off HEAD
+`7b006991d6a2ffab88076115e031a50c34e4d3a7` and is pending. The prior
+`46719889983` run targets the superseded unsigned history and is not a
+valid acceptance result.
