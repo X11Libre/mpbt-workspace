@@ -989,3 +989,19 @@ valid acceptance result.
   Exact-head Actions run `46720454858` is in progress. At the last poll,
   the Ubuntu and ASan jobs were still installing prerequisites; no test result
   had completed yet.
+
+### DCO audit of the full HDR integration range — action required before PR
+
+A full GitHub commit-list audit of the 50-commit range from master to the
+current HDR branch found 29 commits without a `Signed-off-by` trailer. The
+eight commits created in this session are now signed off; the 29 missing
+trailers are on earlier commits already present at the start of this session.
+The Xserver `check-pr-signoff-action` runs on PRs and checks the PR commit
+range, so submitting the whole integration range as-is risks DCO failure.
+
+No rewrite of those earlier commits has been performed. All 29 are authored
+under the same account/email, but rewriting the existing 42-commit history is
+a broader force-update than the eight-commit correction already done. Obtain
+owner approval before rewriting those older commits; alternatively define a
+PR commit selection that excludes them only if all selected dependencies are
+already present on its upstream base.
