@@ -938,3 +938,17 @@ Exact-head CI update: Actions run `46718960805` has now been created for
 `72e7158569011190ae15648c69fcd8af62a7f9b5`. It is pending/queued; no
 results yet. The earlier `0865b62` run is superseded and must not be used as
 the validation result for the current branch.
+
+### 2026-12-01 — Code-style/documentation pass for the new test seam
+
+Applied the workspace `coding-style-xserver` rules to the new helpers:
+documented the production DRM query callbacks and detach API, made new
+function declarations follow the required return-type/name layout, and
+documented the pure stream/event/retirement helper contracts. No behavior
+change intended.
+
+Commit: `f54bb1fd098fdb9cb729d2f82192384f8fe50709`.
+Current branch HEAD: `f54bb1fd098fdb9cb729d2f82192384f8fe50709`,
+50 ahead / 0 behind master. The visible Actions run
+`46718960805` is still on the previous `72e7158` head; no exact-head
+result for `f54bb1f` is visible yet.
