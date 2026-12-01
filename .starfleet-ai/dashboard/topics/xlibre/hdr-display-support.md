@@ -846,3 +846,25 @@ Follow-up in the same validation step:
   (46 ahead / 0 behind master). Exact-head Actions run `46717415656` has
   started and is still in progress; the Ubuntu, ASan, Valgrind, ABI and
   platform jobs are running. Do not treat it as green until completion.
+
+### 2026-12-01 — VKMS integration boundary rechecked against current Linux source
+
+Current Linux `master` VKMS sources confirm:
+
+- `vkms_driver.c` advertises `DRIVER_MODESET | DRIVER_ATOMIC | DRIVER_GEM`,
+  but not `DRIVER_RENDER`. Therefore VKMS cannot establish that the
+  modesetting DDX's GLAMOR-gated pageflip submission path was exercised.
+- VKMS does implement `drm_atomic_helper_page_flip`; its CRTC atomic flush
+  arms vblank events and the commit tail generates fake vblanks. It is suitable
+  for real KMS event, CRTC and plane-query smoke coverage.
+- The default config has one CRTC and a primary plane, with cursor and
+  writeback enabled by default and overlay controlled by a module option.
+  Configfs can construct multi-CRTC/multi-plane devices.
+- Kernel VKMS documentation recommends IGT with
+  `IGT_FORCE_DRIVER=vkms`, including `kms_flip` subtests. A useful smoke
+  matrix is one-CRTC pageflip/vblank plus a configfs multi-CRTC device with
+  primary/overlay/cursor plane queries.
+
+This is kernel-source inspection only; no VKMS device or IGT test was run.
+Keep VKMS results explicitly scoped to KMS behavior, not DDX GLAMOR coverage.
+Hardware GLAMOR testing remains required for the actual DDX pageflip path.
