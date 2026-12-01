@@ -830,3 +830,19 @@ Remaining: extend tests to the actual entity pending-event ledger lifecycle
 (lost/late event, stream close/reopen and reattach, sequence collision and
 multi-CRTC completion), then cover TearFree/rotation teardown and validate
 the VKMS/hardware integration boundary. PR #4240 remains untouched.
+
+Follow-up in the same validation step:
+- Commit `474007e27fd9526d8817cfb7704d42ca5aa1bc4d` factors the production
+  stream-ID advance and pending-event identity predicates into the shared
+  `pageflip_state.h` helpers. `vblank.c` now uses those exact helpers for
+  stream close/reopen identity and pending-event lookup.
+- Three more unit cases cover zero-skipping stream-ID rollover, strict
+  stream+sequence event matching, and old-stream pending FB records not
+  protecting a same-numbered FB on a reopened stream.
+- Standalone compile/run of the two new pure helper headers with
+  `cc -std=c11 -Wall -Wextra -Werror` passed. This is not a full Xserver
+  build and does not execute the registered Xorg unit suite.
+- Current branch head is now `474007e27fd9526d8817cfb7704d42ca5aa1bc4d`
+  (46 ahead / 0 behind master). Exact-head Actions run `46717415656` has
+  started and is still in progress; the Ubuntu, ASan, Valgrind, ABI and
+  platform jobs are running. Do not treat it as green until completion.
