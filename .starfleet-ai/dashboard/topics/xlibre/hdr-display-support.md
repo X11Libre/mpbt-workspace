@@ -654,3 +654,15 @@ Wormhole spec §30.52 now records a deeper source audit against Xserver master `
 - `ms_drain_drm_events()` is not a simple fix: it waits on the global queue and must account for vblank entries, disabled CRTCs and lost events.
 
 No source changes or implementation authorization. Next design task: separate logical Present cancellation from accepted KMS submission and current-scanout lifetimes, with bounded screen-generation/device-loss/missing-event behavior. See Wormhole spec §30.52.
+
+
+### 2026-12-01 — DRM atomic-state reference ownership refinement
+
+Wormhole spec §30.53 audits Linux master `19cc08c1a6a650f8e54c0461ff198be6448f425d`:
+
+- Generic DRM connector atomic handling for `HDR_OUTPUT_METADATA` references the property blob in connector state. The userspace blob ID can be destroyed after successful commit without clearing the active metadata.
+- Plane state references the framebuffer while it is active. Atomic state retains old/new state references through commit/flip completion.
+- A successful nonblocking commit return means accepted, not scanout complete.
+- Kernel FB/blob references are distinct from Xserver Present/client ownership. Present Idle/release must not be sent while the pixmap may still be scanned out. The flip event makes the new frame current; a later confirmed replacement retires it for reuse.
+
+The DDX need not necessarily retain the userspace blob ID for the entire scanout interval, but must track effective metadata as needed and preserve Present pixmap ownership until safe reuse. The accepted-event queue retirement blocker remains. No Xserver code/ABI change.
