@@ -933,3 +933,8 @@ Follow-up testability improvement:
   49 ahead / 0 behind master. The current visible Actions run
   `46718680965` still targets superseded head `0865b62`; a run for
   `72e7158` has not appeared yet. No exact-head CI result is available.
+
+Exact-head CI update: Actions run `46718960805` has now been created for
+`72e7158569011190ae15648c69fcd8af62a7f9b5`. It is pending/queued; no
+results yet. The earlier `0865b62` run is superseded and must not be used as
+the validation result for the current branch.
