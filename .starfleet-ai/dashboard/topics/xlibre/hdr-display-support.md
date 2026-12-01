@@ -580,3 +580,12 @@ PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one c
 - Integration branch `feature/hdr-color-management` is based on current master and carries the same patch/tree in one `PR #4240:` commit `3bbf57e3d2ce983167d1b006f59d8a3bafc3af45` (1 ahead, 0 behind).
 - go-x11proto PR #13 (SysV MIT-SHM XTS) is merged at `b4fce22c163fc90ed651d52960d13ac94626903a`. PR #12 remains Draft at `e341f0e6e18e66441e056581fca1b72fbc3f6f71`, exact-head CI run #408 passed, but its branch is one commit behind master and should be rebased before further review.
 - Present/KMS source audit and multi-CRTC partial-submit findings are recorded in Wormhole master spec §30.45, commit `acd103647163124b9968b403e9fbd1f35f34581f`. The unresolved owner choice is single-active-CRTC v1, independent per-CRTC partial outcomes, or one multi-CRTC atomic request. No source/ABI implementation was made.
+
+## 2026-12-01 owner-decision synchronization
+
+- Wormhole is the shared noticeboard, not a PR workflow. Wormhole PRs #4/#5 were closed unmerged after their content was migrated directly to metux/wormhole-0:master; future design changes go directly to master files.
+- Owner-approved output API direction: typed, versioned Color Management requests for output colorspace/EOTF/component depth; RandR remains mode/geometry and read-only capability/effective-state visibility. Exact wire ABI remains open.
+- Owner-approved final-frame metadata authority: negotiated color-managed compositor supplies final composed-frame metadata; Xserver validates and binds it atomically to the physical KMS presentation. Dynamic metadata deferred from v1; mixed SDR/HDR aggregation remains open.
+- Wormhole master spec sections: §30.45 authority, §30.46 Present companion proposal, §30.47 Present/TearFree audit, §30.48 conservative fail-closed v1 candidate, §30.49 detailed multi-CRTC partial failure.
+- go-x11proto PR #13 is merged at b4fce22c163fc90ed651d52960d13ac94626903a. PR #12 remains Draft; its updated doc head is 2d526d10069189c1d13c32c2efc922d6ebf70f67, but branch is one commit behind master and requires rebase plus fresh exact-head CI.
+- Multi-CRTC v1 policy remains the next owner decision: single active CRTC, independent per-CRTC partial outcomes, or one multi-CRTC atomic request. No Xserver implementation is authorized yet.
