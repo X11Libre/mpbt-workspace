@@ -746,3 +746,21 @@ Do not mark CI green until run 46709726276 completes on exact HEAD. No merge;
 PR #4240 remains untouched. Next: exact-head CI result, then VKMS/hardware
 integration coverage for event loss, query failure, stream reattach,
 multi-CRTC partial completion and TearFree/rotation teardown.
+
+
+### 2026-12-01 — Second CI warning fixed
+
+Current Xserver branch:
+- feature/hdr-color-management
+- HEAD 75f4fd39bc636c733c62d499cc4c6104df8078c3
+- 42 ahead / 0 behind master
+- Exact-head push workflow run 46710267351 pending.
+
+Run 46709726276 confirmed Alpine success. RHEL 9 and RHEL 10 reached
+vblank.c and reported one remaining -Werror=unused-variable: a scanout
+pointer declaration left behind after invalidation was factored into a helper.
+Removed in 75f4fd3. The earlier drmmode_display.c unused locals were removed
+in 4face90 and that translation unit compiled in both RHEL jobs.
+
+Do not mark CI green until run 46710267351 completes on exact HEAD. No merge;
+PR #4240 remains untouched.
