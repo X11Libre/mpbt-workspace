@@ -641,3 +641,16 @@ Owner approved the API direction now recorded in Wormhole master spec §30.46 an
 - This is direction-only approval. Exact wire fields/encoding, version/opcode, errors, compositor authorization/negotiation, generation handling and implementation remain open.
 
 Next design blocker is a safe modesetting DDX pageflip queue retirement/reconciliation model. An asynchronous queue-abort callback is not proof KMS rejected/did not complete a submitted flip; it must not trigger Present Skip/Idle or release pixmap/metadata/blob resources prematurely. Preserve the v1 boundaries in spec §§30.50–30.51. No Xserver code or ABI changes have been made.
+
+
+### 2026-12-01 — Accepted pageflip queue-retirement audit
+
+Wormhole spec §30.52 now records a deeper source audit against Xserver master `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`:
+
+- Vblank queueing marks `kernel_queued`; accepted modesetting pageflips currently do not.
+- During `ms_vblank_close_screen()`, an accepted pageflip can therefore be removed immediately by `ms_drm_abort_scrn()`, invoking `ms_pageflip_abort()` even though KMS may still apply it.
+- Merely setting `kernel_queued` is insufficient because aborted entries skip their normal handler on later DRM event delivery. A separate physical-retirement callback/state owner is needed.
+- The DRM event confirms the new frame became scanout; that frame remains current until a later confirmed commit/disable transition. Screen regeneration cannot discard its lifetime state.
+- `ms_drain_drm_events()` is not a simple fix: it waits on the global queue and must account for vblank entries, disabled CRTCs and lost events.
+
+No source changes or implementation authorization. Next design task: separate logical Present cancellation from accepted KMS submission and current-scanout lifetimes, with bounded screen-generation/device-loss/missing-event behavior. See Wormhole spec §30.52.
