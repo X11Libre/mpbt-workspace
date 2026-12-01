@@ -976,3 +976,16 @@ Exact-head CI update after the DCO-safe history rewrite: Actions run
 `7b006991d6a2ffab88076115e031a50c34e4d3a7` and is pending. The prior
 `46719889983` run targets the superseded unsigned history and is not a
 valid acceptance result.
+
+### 2026-12-01 — Final static review before exact-head CI
+
+- The Xorg unit registration now contains 31 pageflip-state tests, including
+  partial multi-CRTC completion, late physical events, stream/sequence
+  collisions, passed-masterfd detach/re-dup, injectable CRTC/plane query
+  failures, active scanout/plane protection and safe retirement.
+- Re-scanned all modified C sources/headers: no trailing whitespace and no
+  tabs in the touched files. No local full Xserver build is claimed.
+- Signed-off exact HEAD remains `7b006991d6a2ffab88076115e031a50c34e4d3a7`.
+  Exact-head Actions run `46720454858` is in progress. At the last poll,
+  the Ubuntu and ASan jobs were still installing prerequisites; no test result
+  had completed yet.
