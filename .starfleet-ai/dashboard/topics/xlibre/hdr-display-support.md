@@ -1017,3 +1017,9 @@ CI progress update for exact-head run `46720454858`: 12 jobs now completed
 successfully, 9 remain in progress, none failed. The ASan job has completed
 prerequisite installation and is compiling the unit-test binary; the actual
 ASan test step is still pending. Do not mark CI green yet.
+
+CI progress update: exact-head run `46720454858` now has 13 successful jobs
+and 8 still in progress, with no failures. The `xserver-unit-asan` job has
+completed successfully (ASan unit-test binary build plus its configured
+request-path test). The standard Ubuntu build/test and ABI checks are still
+in progress; the registered `xserver:unit` suite is not yet confirmed.
