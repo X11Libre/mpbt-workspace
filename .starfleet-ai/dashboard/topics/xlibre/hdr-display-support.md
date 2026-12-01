@@ -612,7 +612,10 @@ Present callback and rechecked immediately before the first
 `queue_flip_on_crtc()` call. Keep `present_screen_info` layout unchanged;
 use internal immutable vblank metadata and DDX-owned copy/blob lifetime.
 
-New implementation blocker: `ms_present_flip_abort()` currently only frees
-its DDX event and does not report failed presentation to Present core. Define
-an exactly-once abort-to-Skip/Idle handoff and cleanup before implementation.
-No Xserver source or ABI change has been made.
+Abort-path refinement: synchronous `ms_do_pageflip()` failure is the
+safe future Skip point (Present still owns the vblank). A later
+`ms_present_flip_abort()` is only DDX queue-bookkeeping cancellation and
+does not prove KMS did not accept/complete the flip. Do not report Skip/Idle or
+release scanout resources from it until a queue-retirement/reconciliation
+protocol is designed. See Wormhole spec §30.51. No Xserver source or ABI
+change has been made.
