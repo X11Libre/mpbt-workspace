@@ -868,3 +868,31 @@ Current Linux `master` VKMS sources confirm:
 This is kernel-source inspection only; no VKMS device or IGT test was run.
 Keep VKMS results explicitly scoped to KMS behavior, not DDX GLAMOR coverage.
 Hardware GLAMOR testing remains required for the actual DDX pageflip path.
+
+### 2026-12-01 — Preserve DRM stream identity across passed-masterfd detach (§30.77)
+
+A follow-up lifecycle audit caught a mismatch with normative spec §30.77:
+`FreeScreen()` closed the modesetting duplicate of `xf86DRMMasterFd` and
+incorrectly called `ms_drm_entity_fd_closed()`, advancing `drm_stream_id`.
+The inherited original descriptor keeps the same DRM `struct file` and event
+queue alive, so accepted events queued during the detached interval must still
+match their original entity-ledger records after re-dup.
+
+Fixed on the HDR branch:
+- Added `ms_drm_entity_fd_detached()`: closes/detaches the duplicate, sets
+  the tracked numeric FD to absent and invalidates cached scanout, but
+  preserves the underlying DRM stream ID.
+- `FreeScreen()` uses the detach path for `MS_DRM_FD_PASSED`. Actual
+  `MS_DRM_FD_CLOSE_HW` / `MS_DRM_FD_DRM_CLOSE` still use
+  `ms_drm_entity_fd_closed()` and advance the stream ID.
+- Added shared pure helper `ms_pageflip_stream_id_after_fd_close()` and two
+  regression cases: passed-masterfd close/re-dup preserves pending event
+  identity; true stream close advances identity and rejects the old event.
+- Standalone strict compile/run of the stream-identity helper passed. Full
+  Xserver tests are not yet run.
+
+Commit: `44a621e12e1bdda9ae6748db8a1eef8b0acc4e70`.
+Current branch HEAD: `44a621e12e1bdda9ae6748db8a1eef8b0acc4e70`,
+47 ahead / 0 behind master. Exact-head Actions run `46718254797` is pending.
+The prior run `46717415656` targets superseded head `474007e`; do not use
+it as final validation for this change.
