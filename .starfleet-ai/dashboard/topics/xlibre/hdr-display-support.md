@@ -594,7 +594,7 @@ Normative record: `metux/wormhole-0:master/X11LIBRE_HDR_COLOR_MANAGEMENT_SPEC.md
 
 ## 2026-12-01 — Present v1 policy approved
 
-The owner approved the single-active-CRTC gate for metadata-bearing Present v1. The design decision and project handoff are recorded in Wormhole master. Next step is a code-level implementation plan for the Present core/modesetting DDX, including the precise early-Skip point, commit-time topology recheck, atomic metadata/framebuffer pairing, failure cleanup, and focused regression tests. No Xserver source or ABI change has been made by this policy update.
+The owner approved the single-active-CRTC gate for metadata-bearing Present v1. The decision is recorded in Wormhole master. The code-level Present/modesetting plan and asynchronous-abort blocker are now recorded in spec §30.51. No Xserver source or ABI change has been made.
 
 
 ### 2026-12-01 — Present v1 implementation audit
