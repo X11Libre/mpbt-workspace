@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**EDID parser merged; bounded read-only capability integration is in Draft PR #4240; HDR runtime/rendering pipeline still unimplemented.** Continue from current master and the design gates, not the stale PoC."
+Status: "**EDID capability integration PR #4240 is Ready for review; a dedicated HDR integration branch carries it. HDR output signaling and rendering remain unimplemented and blocked on the remaining design gates.** Continue from current master and the normative spec, not the stale PoC."
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
@@ -571,3 +571,12 @@ PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one c
 ### 2026-11-30 18:22Z — Go FD receive PR fully green
 
 PR #11 head `ec459b6d5eef96d4e3a1ab5d73f438b65214c112` remains Draft/open, one commit, four files. Both exact-head push run `46482242765` and PR run `46482260821` completed green: build, gofmt, go vet, unit tests, XTS against Xvfb and XTS against Xephyr. Implementation reviewed; keep Draft until explicit owner decision to move to review/merge. No merge performed.
+
+
+## 2026-12-01 live checkpoint
+
+- Xserver master: `ecdf3f47c4ebdeb9d0430ec3259383fdd64326b8`.
+- PR #4240 is open, Ready for review (not merged), exact head `9fb16af55f5a659ac5b501ae25c78088794cc9e9`; exact-head CI #21847 passed all required jobs, with Arch/macOS/Cygwin skipped.
+- Integration branch `feature/hdr-color-management` is based on current master and carries the same patch/tree in one `PR #4240:` commit `3bbf57e3d2ce983167d1b006f59d8a3bafc3af45` (1 ahead, 0 behind).
+- go-x11proto PR #13 (SysV MIT-SHM XTS) is merged at `b4fce22c163fc90ed651d52960d13ac94626903a`. PR #12 remains Draft at `e341f0e6e18e66441e056581fca1b72fbc3f6f71`, exact-head CI run #408 passed, but its branch is one commit behind master and should be rebased before further review.
+- Present/KMS source audit and multi-CRTC partial-submit findings are recorded in Wormhole master spec §30.45, commit `acd103647163124b9968b403e9fbd1f35f34581f`. The unresolved owner choice is single-active-CRTC v1, independent per-CRTC partial outcomes, or one multi-CRTC atomic request. No source/ABI implementation was made.
