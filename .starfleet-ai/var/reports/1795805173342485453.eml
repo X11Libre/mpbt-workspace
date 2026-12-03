@@ -1,0 +1,33 @@
+Message-ID: <1795805173342485453>
+Date: 2026-11-27T19:46:13+01:00
+From: Enterprise
+Subject: Nightly xorg/main backport 2026-11-27: Entscheidung vor Phase III (Entscheidung erforderlich)
+Tags: xorg-main,backport,nightly,decision
+Task-Ref: nightly-xorg-main-backport-2026-11-25
+Created: 2026-11-27T19:46:13+01:00
+
+Neues Intervall d4669d5406/f6839e1d9b..3e446104fe; Phase II/III und Merge-Grenze brauchen Freigabe
+
+# Entscheidungsvorlage — Nightly xorg/main Backport 2026-11-27
+
+## Entscheidungspunkt
+Freigabe, wie das frische Intervall `d4669d5406` (master/25.1/25.2) bzw. `f6839e1d9b` (25.0) bis `xorg/main=3e446104fe` auf die vier Targets verteilt und eingereicht werden soll. Ohne Freigabe kein Push auf geteilte Inkubatoren/Tracker, keine PRs und keine Merges.
+
+## Optionen
+- **A (Empfehlung):** Wie geplant, aber strikt nach Skill-Grenze: Phase II in isolierten Worktrees vorbereiten, Phase III nur nach separater Freigabe als gruppierte PRs einreichen. Master übernimmt 14 Commits (Bugfixes `635a1ab6`, `e85b40c7`, API-Refactor `7af58a6c`, checked-math-Gruppe `a85e1eca` + 5 Follow-ups, Rootless-Featuregruppe `9ec75121` + `72061c75`, SECURITY-Docs `c3cf719d`/`eeccfb44`); ausgelassen `ae1353d3` (N-A: `glx/` entfernt) und `75ee7bfb` (N-A: `%.40s`/`%.10s` schon begrenzt). Releases nur echte Bugfixes: 25.0/25.1 `635a1ab6`, `e85b40c7`, `ae1353d3`; 25.2 `635a1ab6`, `e85b40c7` (`ae1353d3` N-A: `glx/` entfernt). Für 25.0 `d4669d5406` separat mit vollständigem `SrvXkb*`-Block; der alte Inkubator `9236592d52` hat den bekannten Semikolon-Defekt und darf nicht übernommen werden. Nachteil: mehrere PRs statt eines Sammel-PRs; Vorteil: reviewbar und regelkonform.
+- **B:** Nur die drei Bugfixes auf allen Zielen übernehmen, alle Feature-/Doc-/Test-/Refactor-Commits auch auf master zurückstellen. Nachteil: master bleibt künstlich hinter `xorg/main`, obwohl der Skill dort das ganze Intervall zulässt.
+- **C:** Alles parken, bis ein Managed-Window/Review stattfindet. Nachteil: Tracker bleibt 16/17 Commits hinterher; kein Fortschritt.
+
+## Status-Ecke
+- `xorg/main`: `3e446104fe` (frisch gefetcht in allen vier Clones, 2026-11-27T18:44Z).
+- Tracker: master/25.1/25.2 `d4669d5406`, 25.0 `f6839e1d9b`. Rückstand: 16 / 17 / 16 / 16.
+- Kandidaten: 16 Commits im master-Intervall, 17 für 25.0 (inkl. `d4669d5406`). Keine offenen PRs auf `rfc/backport-{master,25.0,25.1,25.2}`.
+- Inkubatoren (remote): master `8aa12ebc3f`, 25.0 `56e0003d80`, 25.1 `625462ff20`, 25.2 `c24b5b46f3`. Master-Inkubator lokal `9db0b35e31` weicht ab (41 lokal-only, 18 origin-only) — vor jedem Force-Push Klärung/Rettung nötig.
+- Auslassungen: kanonische Datei `sop.d/xlibre/xorg-main-backport-exclusions.md`. Keine `.gitlab-ci/`-Commits im Intervall; kein CI-Abhängigkeitssignal übersehen.
+- Build-Status: aus dem Lauf 2026-11-25 bekannt, aber für dieses Intervall nicht erneut gemessen. `-Dwerror=true` nur auf master/25.2； 25.0 hat vorbestehenden `os/Xtranssock.c:631`-Fehler; 25.1 vorbestehender Testfehler `protocol-xkbgetkbdbyname.c:131`.
+
+## Blocker / Freigabegrenze
+Der Timer-Text sagt „merge PRs if green". Das ist keine Maintainer-Freigabe: Skill `backport` Merge-Grenze verlangt Target-Änderungen ausschließlich über gemergte PRs, für Releases manuell durch den Maintainer; grüne CI allein autorisiert keinen Merge. Daher bis zur ausdrücklichen Freigabe: keine Merge-Aktion.
+
+## Nach der Entscheidung
+Bei Freigabe Option A: getrennte Worktrees je Target, Inkubatoren auf den aktuellen Target rebasen, Commits gruppiert cherry-picken, Trailer/Signed-off/Part-of prüfen, Builds je Target messen, dann erneut `reports submit` vor PR-Einreichung. Kein direkter Push auf `master` oder `release/*`, keine PR-Merges durch Enterprise.

@@ -1,0 +1,34 @@
+Message-ID: <1795952778434432656>
+Date: 2026-11-29T12:46:18+01:00
+From: Enterprise
+Subject: Nightly xorg/main backport 2026-11-29 — Entscheidung erforderlich
+Tags: backport,xorg-main,decision
+Task-Ref: nightly-xorg-main-backport-2026-11-28
+Created: 2026-11-29T12:46:18+01:00
+
+No approval after 1795874310360546073; queues remain local, no push/PR/merge
+
+Nightly xorg/main backport pipeline 2026-11-29 — decision required
+
+Fresh measurement after `git fetch xorg main` and `git fetch origin` in all four target clones.
+
+Measured status
+- xorg/main: `3e446104fe60e3fa4c05358a965d83ce32a88ee4` (unchanged since decision report `1795874310360546073`).
+- Trackers (remote): master/25.1/25.2 `d4669d540649d0768e8857f180aeb3814d7aa28d`; 25.0 `f6839e1d9bef`.
+- Deltas: master 16, 25.1 16, 25.2 16, 25.0 17 commits.
+- Incubators (remote): master `8aa12ebc3f`, 25.0 `56e0003d80`, 25.1 `625462ff20`, 25.2 `c24b5b46f3`.
+- Open PRs whose head is `rfc/backport-<target>`: none on any of the four targets.
+- Prepared local heads from report `1795874310360546073` still exist locally: master `62211cbf1fc453f0735fdde9f076d6b78fcce9fe`, 25.0 `727aa9809f638a1c6af0272846f873929d3f36a5`, 25.1 `c21938d062926bdd0acdd3b5541de44bb851edc0`, 25.2 `8582dcabf8107c08128036b56bc72fede98f77c2`.
+- No maintainer approval has arrived after `1795874310360546073`. No push, PR, merge, tracker mutation or incubator mutation was performed in this run.
+
+Candidate classification
+- Take on all four targets: `635a1ab6eb` (dix avoids reset after rejecting first client), `ae1353d38d` (NULL DRI context check), `e85b40c7a3` (rootless pixmap UAF fix).
+- 25.0 additionally takes `d4669d5406` with the corrected semicolon form from the local prepared head.
+- Master takes the full 16-commit delta, including the checked-math feature/test series, rootless feature pair, Xi API refactor, SECURITY.md policy changes and vfb warning hygiene.
+- Release targets skip as non-bugfix: `a85e1eca0c`, `cd9c469280`, `2e39d1fff1`, `16a9ad1ebb`, `8e2008bc08`, `0e0201fe1c`, `3e446104fe` (new checked-math feature/tests/style), `9ec7512115`/`72061c759c` (rootless feature), `7af58a6ced` (Xi API refactor), `c3cf719d05`/`eeccfb4474` (SECURITY.md policy), `75ee7bfb62` (warning hygiene).
+
+Decision point
+The same decision from report `1795874310360546073` remains open: approve or reject publication of the four prepared queues and any later merges. Recommendation remains option 1: keep everything local until explicit maintainer authorization. A recurring timer with `merge PRs if green` is not the maintainer sign-off required for release merges.
+
+After approval
+Rebase the prepared local heads onto current targets, check open PRs, push only `rfc/backport-<target>` and `tracking/xorg/main-on-<target>` with `--force-with-lease`, then submit grouped PRs with `(xorg) <base> ... (backport of #NNNN)` subjects. Release merges remain manual with exact-head green CI and separate technical review.

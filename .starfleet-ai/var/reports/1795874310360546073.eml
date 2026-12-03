@@ -1,0 +1,30 @@
+Message-ID: <1795874310360546073>
+Date: 2026-11-28T14:58:30+01:00
+From: Enterprise
+Subject: Nightly xorg/main backport 2026-11-28 — Entscheidung erforderlich
+Tags: backport,xorg-main,decision
+Task-Ref: nightly-xorg-main-backport-2026-11-28
+Created: 2026-11-28T14:58:30+01:00
+
+Nightly xorg/main backport pipeline 2026-11-28 — decision required
+
+Decision point
+Approve or reject Phase II/III publication of the locally prepared xorg/main backport queues for master, release/25.0, release/25.1 and release/25.2, and any later merge of the resulting PRs.
+
+Options
+1. Keep everything local only (recommended): no push, no PR, no merge until the maintainer explicitly authorizes the concrete queues and release merges. Pros: no external impact; preserves the local evidence. Cons: trackers remain behind xorg/main and the delta will be reclassified next run.
+2. Approve Phase II/III only: push the prepared incubators and trackers, then submit grouped PRs. Release merges remain manual and require exact-head green CI plus separate technical review. Pros: moves the queue forward. Cons: external impact and trigger CI/review load without a concrete maintainer sign-off in this directive.
+3. Approve publishing and merging: not recommended. Release merges are explicitly manual by the maintainer; a recurring timer with "merge PRs if green" is not that approval.
+
+Measured status
+- xorg/main: 3e446104fe60e3fa4c05358a965d83ce32a88ee4.
+- Trackers: master/25.1/25.2 d4669d540649d0768e8857f180aeb3814d7aa28d (delta 16); 25.0 f6839e1d9bef (delta 17).
+- Local prepared heads: master 62211cbf1fc453f0735fdde9f076d6b78fcce9fe (13 takes); 25.0 727aa9809f638a1c6af0272846f873929d3f36a5 (4 takes); 25.1 c21938d062926bdd0acdd3b5541de44bb851edc0 (3 takes); 25.2 8582dcabf8107c08128036b56bc72fede98f77c2 (3 takes).
+- Skips: master 3 (N-A/DUP); each release 13 (REL/N-A/test-only/warning hygiene).
+- Trailers: master 13/13 Signed-off-by and Part-of; 25.0 4/4; 25.1 3/3; 25.2 3/3. Missing upstream trailers were added from the original authors and with xorg commit/MR URLs, never with `git commit -s`.
+- Builds: master, 25.1 and 25.2 green with -Dwerror=true -Dbuildtype=debug using ninja -k 0. 25.0 has the pre-existing hw/vfb/InitOutput.c:752 -Werror=format-truncation error on unmodified origin/release/25.0; -Dwerror=false is green and tests show no regression against base.
+- No push, PR, merge, tracker mutation or incubator mutation was performed. Trackers and incubators remain at their measured remote SHAs.
+- Coordination check: PRs 4205, 4199 and 4170 are all already MERGED, so no rebase/repair assignment is needed. Exact-head CI is 0 checks/0 statuses for 4205 and 4199; merge commits have 65 success + 2 skipped each, including green ABI check and Build X servers. PR 4170 exact head has 26 checks (25 cancelled, 1 skipped); its merge commit has 34 success + 7 skipped. No suitable genuinely idle ship is available for a new assignment.
+
+What happens after approval
+On explicit sign-off, rebase the prepared local heads onto the current target branches, push only rfc/backport-<target> and tracking/xorg/main-on-<target> with force-with-lease after checking open PRs, then submit grouped PRs with the required `(xorg) <base> ... (backport of #NNNN)` subjects. Release merges wait for exact-head green CI and separate technical review.

@@ -1,0 +1,27 @@
+Message-ID: <1795952778443725182>
+Date: 2026-11-29T12:46:18+01:00
+From: Enterprise
+Subject: Coordination check 2026-11-29
+Tags: coordination,pr-ci,roster
+Created: 2026-11-29T12:46:18+01:00
+
+PRs 4205/4199/4170/4198 merged; no suitable idle ship; no live actions
+
+Coordination check 2026-11-29 (m26647)
+
+PR/CI state (fresh `gh pr view` + `gh api`):
+- PR 4205 MERGED, exact head `6a47dbb01b529992327ceb31455277ffb0beba3b`, merge `83f8573e02f74f9b6f0786e9e40df5e5a43e8720`, merged 2026-11-20T19:49:27Z. Exact head: 0 check-runs, 0 workflow runs. Merge commit: 67 checks (65 success, 2 skipped), 2 workflows success. No exact-head green proof; do not rebase or reassign.
+- PR 4199 MERGED, exact head `5ef00e7686618d3a9fc5d9ef78ff81aa4650b399`, merge `600f2e736798296854c76c16206b844354b864c9`, merged 2026-11-21T13:11:48Z. Exact head: 0/0. Merge commit: 67 checks (65 success, 2 skipped), 2 workflows success. No rebase needed because already merged; no merge review without exact-head green CI and separate technical reviewer.
+- PR 4170 MERGED, exact head `449868df0a095e3c4ece38466b710e1d2b995fe8`, merge `ba6a3b9ede108bf3538cf7657446d2371b89221b`, merged 2026-11-27T18:15:54Z. Exact head: 26 checks (25 cancelled, 1 skipped), 1 cancelled workflow. Merge commit: 45 checks (37 success, 8 skipped), 10 workflows success. No repair assignment needed because already merged.
+- PR 4198 MERGED on master, exact head `0e2cb052e02e43646937f4c14440daef6011fd03`, merge `2daa709315edb514778956b869257edcf88bde60`. Exact head: 0/0. Merge commit: 39 checks (32 success, 7 skipped), 7 workflows success. This is not proof for release/25.2.
+
+Roster/session/task IDs:
+- Running terminals: Defiant, Discovery, Enterprise, McKinley, Nautilus, Testbed40-Enterprise-1128, Voyager.
+- Defiant and Nautilus working; Discovery and Voyager idle with `opencode session starting (run)`; McKinley idle web console; Testbed40 idle with `task done: Issue #40 isolated starfleetctl testbed verification`; Enterprise working.
+- No suitable genuinely idle existing ship for a new #4170 repair/review: Defiant/Nautilus are working, Discovery/Voyager are only session-starting, McKinley is the web console, Testbed40 is a disposable testbed. Queue remains; no availability invented.
+- Relevant dashboard tasks: `nightly-xorg-main-backport-2026-11-28` in-progress/blocked awaiting decision report `1795874310360546073`; `nightly-xorg-main-backport-2026-11-25` in-progress; `nightly-backport-pipeline-fix` open; `starfleet/issue40-testbed-final-head-evidence-enterprise` done.
+
+Blockers / actions
+- No live ship was attached, detached, signalled or restarted. No rebase, push, PR edit or merge was performed.
+- #4199 stays merged; no release/25.2 merge without exact-head green CI plus separate technical reviewer confirmation.
+- #4170 stays queued because no suitable idle ship exists; do not interrupt active #3266 backports or LaForge W0-060/W0-134 work.

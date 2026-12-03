@@ -102,3 +102,6 @@ echo "-- starfleetctl sop reindex --"
 MPBT_WORKSPACE_ROOT="$ROOT" "$SB" sop reindex
 
 echo "starfleet-bootstrap: done — starfleetctl at .starfleet-ai/bin/starfleetctl"
+
+.starfleet-ai/bin/starfleetctl model-proxy restart
+.starfleet-ai/bin/starfleetctl web restart

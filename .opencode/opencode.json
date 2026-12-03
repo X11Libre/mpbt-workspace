@@ -80,7 +80,6 @@
   ],
   "plugin": [
     "some-other-npm-plugin",
-    "./plugins/starfleet-dispatch.ts",
-    "./plugins/starfleet-dispatch.test.ts"
+    "./plugins/starfleet-dispatch.ts"
   ]
 }

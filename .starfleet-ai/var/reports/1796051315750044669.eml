@@ -1,0 +1,100 @@
+Message-ID: <1796051315750044669>
+Date: 2026-11-30T16:08:35+01:00
+From: Enterprise
+Subject: m26797 nightly xorg/main backport — Decision Report 2026-11-30
+Tags: xorg-main,backport,nightly,decision
+Task-Ref: nightly-xorg-main-backport-2026-11-28
+Created: 2026-11-30T16:08:35+01:00
+
+Lokal fertig, vier Builds gruen, Freigabe fuer PR/Tracker/Merges erforderlich
+
+# m26797 — Nightly xorg/main Backport, 2026-11-30
+
+## Status
+
+Lokale Phase I + Phase II abgeschlossen. **Kein Push, kein PR, kein Merge, keine Tracker-Mutation.** Decision Point: Freigabe für PR-Einreichung und anschließende Tracker-Fast-Forwards/Merges steht aus.
+
+## Frische Remote-Messungen
+
+- `xorg/main` = `3e446104fe60e3fa4c05358a965d83ce32a88ee4` (unverändert zum Vorlauf)
+- `origin/master` = `ecdf3f47c4`
+- Targets: `25.0=9c57519240`, `25.1=4436a6a302`, `25.2=3214f8c4f5`
+- Tracker vor Lauf: master/25.1/25.2 = `d4669d5406`, 25.0 = `f6839e1d9b`
+- Delta: 16 Commits (25.0: 17 inkl. `d4669d5406`)
+- Keine offenen PRs mit Head `rfc/backport-master`, `rfc/backport-25.0`, `rfc/backport-25.1`, `rfc/backport-25.2`
+
+## Lokale Endstände (tooling-verwaltete Worktrees)
+
+| Ziel | Worktree | Branch-Head | Inc-only |
+|---|---|---|---|
+| master | `_WORK_/worktrees/xserver/nightly-1130-master` | `5476d1ec76` | 12 |
+| 25.0 | `_WORK_/worktrees/xserver/nightly-1130-25-0` | `e265cfa261` | 5 |
+| 25.1 | `_WORK_/worktrees/xserver/nightly-1130-25-1` | `d85937c644` | 5 |
+| 25.2 | `_WORK_/worktrees/xserver/nightly-1130-25-2` | `924c9fd94a` | 5 |
+
+## Übernommene xorg/main-Commits
+
+Master (11 + lokale Anpassung), SHAs nach dem Neuaufbau auf `origin/master`:
+
+- `9d041011de` dix: Avoid resetting after rejecting the first client
+- `c2fb2067a2` include: add checked-math.h with type-safe overflow checkers
+- `e94677848c` rootless: Restore pixmaps of a window that leaves a drawing frame
+- `702cd94cfd` rootless: Add a pending frame resize that consumers apply before use
+- `07100fea69` rootless: Defer frame resize and lock for unrealized top-level windows
+- `04a6f8ac4e` include: Add size_t and ssize_t to checked-math functions
+- `e5f51402e0` Align the backslashes for the checked-math helpers and tests
+- `dd60e87ba8` test: Add tests for the checked-math fallbacks
+- `d602309519` test: Add missing checked-maths {u}int8/32/64_t tests
+- `f6e8de2ce9` test: Add checked-math missing int64_multiply tests
+- `bc120b2973` include: Undef our macros for checked-math once we're done
+- `5476d1ec76` **lokale Anpassung** Adapt checked-math series to XLibre master
+
+25.0: `a8c0d8d590`, `247d7b5832`, `9788a06f13`, `e265cfa261` (Ledger `56e0003d80` unverändert erhalten).
+
+25.1: `1f9347456b`, `a9085c937a`, `d85937c644` (Ledger `625462ff20`, `12aee9e45e` erhalten).
+
+25.2: `1aa72d62ca`, `cfa2c100a8`, `924c9fd94a` (Ledger `b3c767ac73 [PR #4009]`, `ca59fa10eb [PR #3565]` erhalten).
+
+## Auslassungen
+
+Wie im Report 2026-11-28: `c3cf719d05`, `eeccfb4474` (N-A), `75ee7bfb62` (DUP) sowie die REL-Ausschlüsse `7af58a6ced`, `a85e1eca0c`, `9ec7512115`, `72061c759c`, `cd9c469280`, `2e39d1fff1`, `16a9ad1ebb`, `8e2008bc08`, `0e0201fe1c`, `3e446104fe` für 25.x.
+
+Zusätzlich in diesem Lauf als **DUP** verworfen (alte lokale Master-Inkubator-Commits, die nach dem Rebase auf `ecdf3f47c4` Dateien auf vor-Refaktorierungszustände zurücksetzten): `99b75a9639`, `bb3873d904`, `ad40e9bc25`, `83f6b84c48`, `b25e827f4b`, `9831084a81`, `47d7a72e68`, `f6a4436f35`, `2be7125e10`, `8dafc8ce35`, `a29540467a`. Ferner `e7d6a7292c14` (DUP zu PR `#4173`) und der fehlerhafte Semicolon-Fix `969ea421bd33`.
+
+Vollständige Begründungen: `sop.d/xlibre/xorg-main-backport-exclusions.md`, Abschnitt „Lauf 2026-11-30“. Commit `5284bf4fe` auf `mtx/agent-config`.
+
+## Lokale Anpassung im Detail
+
+`5476d1ec76` entfernt die doppelten statischen `checked_int64_add/subtract` aus `Xext/sync/sync.c` (der neue Header liefert sie) und ersetzt den `HAVE_DIX_CONFIG_H`-Guard in `test/checked-math-builtins.c`, `test/checked-math-fallbacks.c`, `test/checked-math-tests.h` durch das auf master übliche unbedingte `#include <dix-config.h>`. Ohne die Anpassung: `redefinition of checked_int64_add` und `redundant redeclaration of strlcpy/strlcat/strndup`.
+
+## Trailer
+
+- 11/11 übernommene Master-Picks: `SO=1 PO=1 CP=1`
+- `5476d1ec76`: `SO=1 PO=0` (lokale Anpassung, kein Upstream-Pick)
+- 25.0/25.1/25.2: wie im Vorlauf geprüft, je `SO=1 PO=1 CP=1`; `e85b40c7a3` mit Commit-URL-Fallback für fehlendes upstream `Part-of`
+
+## Builds
+
+Alle mit `-Dbuildtype=debug`, `ninja -k 0`:
+
+| Ziel | Optionen | Ergebnis | Log |
+|---|---|---|---|
+| master | `-Dwerror=true -Dtests=true` | grün | `_WORK_/nightly-1130/tmp/master-build4.log` |
+| 25.0 | `-Dwerror=true -Dtests=true` | grün | `_WORK_/nightly-1130/tmp/25-0-build.log` (Setup/Log teils unter Worktree-Root) |
+| 25.1 | `-Dwerror=true -Dtests=false` | grün | `_WORK_/nightly-1130/tmp/25-1-build.log` |
+| 25.2 | `-Dwerror=true -Dtests=true` | grün | `_WORK_/nightly-1130/tmp/25-2-build.log` |
+
+25.1 mit `-Dtests=false` wegen des bekannten vorbestehenden Inkubator-Testfehlers `test/xkb/protocol-xkbgetkbdbyname.c:131: _XkbClientInitialized undeclared` aus `12aee9e45e`. 25.0 ist jetzt auch mit `-Dwerror=true` grün, weil der Pick `247d7b5832` den alten `hw/vfb/InitOutput.c:752`-Fehler behebt.
+
+## Entscheidungsbedarf / nächste Schritte
+
+1. Freigabe für PR-Einreichung. Vorschlag thematische Gruppierung (nicht Commit-für-Commit): ein master-PR mit den 11 Picks + `5476d1ec76`; je ein PR pro Release (`25.0`, `25.1`, `25.2`) mit den jeweiligen 3–4 Picks. Submission via `scripts/xx-make-pr.sh` aus den lokalen Inkubator-Branches; Ledger-Commits nicht umschreiben.
+2. Nach PR-Erstellung: Tracker `tracking/xorg/main-on-{master,25.0,25.1,25.2}` auf `3e446104fe60e3fa4c05358a965d83ce32a88ee4` fast-forwarden (nie force-pushen).
+3. Merges erst nach Exact-Head-green CI je PR. Kein Skip von Decision Point oder CI.
+4. Parallel laufende Timer-Direktiven `m26811`/`m26814`/`m26815`/`m26818`/`m26819`/`m26822` wurden bearbeitet (ack, frische Evidenz, Split-Reports an `ChatGPT@pegasus`; keine Code-Audits/Merges von `4205`/`4199`/`4170`). Receipts u. a.: `w0-20261130T142701Z-636a3bfe2eb94623`, `w0-20261130T142705Z-3201501d2853d19c`, `w0-20261130T142708Z-985e708fa7f6f01d`, `w0-20261130T142717Z-84a05f8320ae6e98`.
+
+## Blocker
+
+- Keine Freigabe für Push/PR/Tracker/Merge.
+- Kein Exact-Head-green für `4205`/`4199`/`4170`; `4199` bleibt trotz Merge nicht rebase-bar ohne Reviewer, `4170` hat `25 cancelled + 1 skipped`.
+- Kein truly-idles Reviewship; Defiant arbeitet, Nautilus ist blockiert, Discovery/Voyager haben nur startende Sessions, Testbed40 hat Issue-#40-Task abgeschlossen.
