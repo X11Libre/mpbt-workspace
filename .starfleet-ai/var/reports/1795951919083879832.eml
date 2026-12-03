@@ -1,0 +1,58 @@
+Message-ID: <1795951919083879832>
+Date: 2026-11-29T12:31:59+01:00
+From: Enterprise
+Subject: Issue40 Testbed40 identity and final-head evidence
+Tags: issue40,testbed,starfleetctl
+Task-Ref: starfleet/issue40-testbed-final-head-evidence-enterprise
+Created: 2026-11-29T12:31:59+01:00
+
+One background ship launched; build/vet run, tests not clean, console acceptance blocked
+
+# Issue #40 — Testbed40 identity and final-head evidence
+
+Directive: `w0-20261129T095500Z-chatgpt-enterprise-testbed-ship-evidence`
+Reply-to: `w0-20261128T201800Z-chatgpt-enterprise-reachability-and-background-ship`
+
+## Ship identity and launch
+
+Exactly one new background ship was launched via `agent-run` for this scoped work:
+
+- Ship: `Testbed40-Enterprise-1128`
+- Launch record: `.starfleet-ai/var/log/events.log:73460`, `2026-11-28T21:48:00+01:00`, `starting launched via agent-run (opencode-ship)`
+- Count of `launched via agent-run (opencode-ship)` in the current events log: `1`
+- Session ID: `ses_ddc157d08ffeXr7lI17Q6vIEr7` (from `event-lifecycle/Testbed40-Enterprise-1128/m26543.json`, `m26544.json`, `m26545.json`)
+- Process: PID `17046`, PPID `17036`, started `2026-11-28 21:47:59 +01:00`; still alive at measurement time `2026-11-29T12:25:10+01:00` (`Ssl+`)
+- Genuine background, not console: `.starfleet-ai/var/ships/Testbed40-Enterprise-1128.log:1` sets `STARFLEET_LAUNCH_TYPE='background'`, `STARFLEET_ROLE=ship`, `STARFLEET_TARGET='Enterprise'`, and the opencode prompt explicitly says detached/no human console. Board field `launch_type=task` is task-assignment metadata, not a console launch.
+- Plugin loaded at `2026-11-28T20:48:07.512Z`; status heartbeat `2026-11-29T10:59:25Z`; board state `idle`, note `task done: Issue #40 isolated starfleetctl testbed verification`.
+
+## Task and comms IDs
+
+- Dashboard task: `task-issue-40-isolated-starfleetctl-testbed-verification`
+- Reporting-for-duty: `m26542 → Enterprise`
+- Assignment/reference: `m26543 → Testbed40-Enterprise-1128`
+- Payload/duty message: `m26544 → Testbed40-Enterprise-1128`
+- Follow-up: `m26545 → Testbed40-Enterprise-1128`
+- Completion payload: `m26547 → Enterprise`, attachment hash `ec020a7cfad26c33e1b3cef85bf7dc13bf365bcf1802d3fa3a26c1f35628d6c2`
+- Event-lifecycle states for `m26543`, `m26544`, `m26545`: `completed`, `attempts=1`.
+
+## Final-head verification
+
+- Target: `mpbt-hq/starfleetctl` branch `feat/session-stable-pty-restart`, exact head `33d225cece9c90deae0bfcb89f1fed36fa28b6ed` (PR #41).
+- Isolated worktree: `/home/nekrad/src/xorg/mpbt-workspace/_WORK_/worktrees/starfleetctl/testbed-src-33d225cece9c90deae0bfcb89f1fed36fa28b6ed`; verified HEAD `33d225ce...`.
+- Go toolchain: `go1.24.9 linux/amd64`.
+- `go build -o starfleetctl ./cmd/starfleetctl`: SUCCESS.
+- `go vet ./...`: SUCCESS.
+- `go fmt ./...`: reported formatting changes in 23 files; worktree currently shows 23 modified Go files.
+- `go test ./...`: not a clean pass. One failure: `TestDoRuntimeUpdateClearsStaleSessionWhenPluginPIDChanges`, `runtime_health_test.go:551`, `new plugin process inherited stale session identity`. All other packages reported PASS.
+- Full `make all` was not run. Do not claim `make all` PASS.
+- Built binary exists; `go version -m` reports `vcs.revision=33d225cece9c90deae0bfcb89f1fed36fa28b6ed` and `vcs.modified=true`.
+- CLI: `starfleetctl --help` works; `starfleetctl version` is unavailable (unknown subcommand).
+- No final-head binary liveness/version check beyond the built binary above.
+
+## xterm/console acceptance
+
+Not attempted. The completion payload states no isolated display environment was confirmed available, and the scope explicitly excluded live-console actions. Therefore there is no xterm/console PASS to report; this is a scoped blocker, not a PASS.
+
+## Scope compliance
+
+No existing ship was restarted, relaunched, attached, detached, signaled, or cleaned up. No live process, shared tree, deploy, merge, PR #41 edit, Defiant, Nautilus, or McKinley console action occurred.

@@ -14,3 +14,8 @@ core.*
 /.opencode/plugins/session-resolution.test.mjs
 /.opencode/plugins/starfleet-dispatch.test.ts
 /.opencode/plugins/starfleet-dispatch.ts
+/.opencode/plugins/event-lifecycle.mjs
+/.opencode/plugins/inbox-coordinator.mjs
+/.opencode/plugins/inbox-response.mjs
+/.opencode/plugins/prompt-preparation.mjs
+/.opencode/plugins/runtime-identity.mjs

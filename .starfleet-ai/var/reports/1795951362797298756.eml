@@ -1,0 +1,55 @@
+Message-ID: <1795951362797298756>
+Date: 2026-11-29T12:22:42+01:00
+From: Enterprise
+Subject: W0-153 independent lifetime review: REQUEST CHANGES
+Tags: w0-153,xaverius,review
+Task-Ref: starfleet/review-w0-153-nautilus-lifetime-enterprise
+Created: 2026-11-29T12:22:42+01:00
+
+f5729545: owner-lease refcount and role retain/release asymmetric
+
+# W0-153 independent lifetime review — REQUEST CHANGES
+
+Directive: `w0-20261129T095900Z-xav-enterprise-review`
+Review target: `f5729545c15b23b5902d491b8197f6ad3e273822` (`xaverius: add focused regression tests for module-lease ownership, update acceptance matrix to HEAD 284745fb40`)
+Repo: `/home/nekrad/src/xorg/mpbt-workspace/_WORK_/xserver-master/sources/xlibre/xserver`
+Spec: `/home/nekrad/src/xorg/mpbt-workspace/_WORK_/xav-design/spec/registry-api-lifetime-addendum.md` on `docs/restructure-2026-10-21` at `201fb06c1c0df1b3815d79b8fe812d5b156cb439`
+
+## Verdict
+
+Do not accept W0-153 as implemented. The shared owner-lease lifetime contract is not implemented; the new regression tests assert refcount values that the code never produces. Exact-head CI has no green required build.
+
+## Spec requirements
+
+- `spec/registry-api-lifetime-addendum.md:21`: successful registration calls `retain_module_role` exactly once; failed registration calls no role hook; finalization calls `release_module_role` exactly once.
+- `spec/registry-api-lifetime-addendum.md:22`: `XaveriusModuleLeaseCreate` returns one owner-owned reference; each unloadable role retains one additional role-owned reference; finalization releases only that role's reference; the owner releases its original reference only after all roles finalize.
+
+## Code findings
+
+- `Xext/xaverius/registry.c:409-443`: `XaveriusModuleLeaseCreate()` sets `lease->refcount = 1` at `:429` and immediately calls `XaveriusModuleLeaseRetain(lease)` at `:439`; there is no matching release/free path for this extra reference.
+- `Xext/xaverius/registry.c:447-499`: `XaveriusModuleRoleCreate()` calls `XaveriusModuleLeaseRetain(role->module_lease)` at `:494-495` but never calls `desc->retain_module_role`.
+- `Xext/xaverius/registry.c:530-539`: `XaveriusModuleLeaseRetain()` only calls `l->retain_lease(l)`; `lease->refcount` is not incremented. `Xext/xaverius/registry.c:541-551`: `XaveriusModuleLeaseRelease()` only calls `l->release_lease(l)`; `lease->refcount` is not decremented.
+- `Xext/xaverius/registry.c:644-682`: `XaveriusModuleRoleFinalize()` calls `release_module_role` at `:665-666` and `XaveriusModuleLeaseRelease` at `:671-672`. Role retain and release are asymmetric.
+- `Xext/xaverius/registry.c:85` in `Xext/xaverius/xaverius_intern.h` documents `refcount` as `1 = owner, +1 per role`, but no code path mutates it after initialization at `registry.c:429`.
+- `Xext/xaverius/registry.c:1261-1282`: `XaveriusPhysicalDeviceRelease()` only decrements `device->caller_refcount` at `:1279-1280`; it does not couple device release to module-role/lease release.
+- Pointer sharing exists (role descriptor carries `module_lease`, tests pass the same pointer to a second role), but owner/role reference accounting is not correct.
+
+## Test findings
+
+- `test/xaverius-registry.c:31-35`: static `test_lease.refcount = 1`, `retain_lease = NULL`, `release_lease = NULL`.
+- `test/xaverius-registry.c:93-119`: `counting_retain`, `counting_release`, `counting_lease_retain`, and `counting_lease_release` only increment counters; they do not mutate `test_lease.refcount`.
+- `test/xaverius-registry.c:145-153`: `reset_hook_counts()` clears counters but never restores `test_lease.refcount`, so state can leak between tests.
+- `test/xaverius-registry.c:312-324`: `xaverius_module_role_ownership()` expects `test_retain_calls == 1` after `XaveriusModuleRoleCreate()`, although role creation never calls `retain_module_role`.
+- `test/xaverius-registry.c:2138`, `:2146`, `:2167`, `:2172`, `:2178`: shared-owner-lease test expects refcount `2`, `3`, `3`, `2`, `1`; the hook model cannot produce those values.
+- `test/xaverius-registry.c:2215`, `:2220`, `:2244`, `:2250`, `:2255`: owner-release-after-all-roles test expects a final `refcount == 0` and lease freeing; no implementation path reaches that state.
+- `test/xaverius-registry.c:2390`, `:2423`: ordered-exact-once-release test expects `refcount == 2` then `1`; no implementation path mutates the lease refcount.
+- `test/xaverius-registry.c:2468-2473`: the new lease-ownership regression group is registered, but its assertions do not measure the implemented ownership semantics.
+
+## Acceptance/CI findings
+
+- `Xext/xaverius/ACCEPTANCE_MATRIX.md:1-5` still names HEAD `284745fb40d23fe57790c74938f78da0567d4aad` and `19 commits ahead`; the reviewed commit `f5729545...` is `20` commits ahead of `origin/wip/xaverius`.
+- Fresh measurement on `f5729545...`: `25` check-runs (`22 cancelled`, `1 skipped`, `2 success`), `1` workflow run (`cancelled`), no `Build X servers` check present. Exact-head required green build is not proven.
+
+## Scope
+
+Read-only review. No source, branch, worktree, PR, or canonical `wip/xaverius` state was modified. Defiant was not involved.

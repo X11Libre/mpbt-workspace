@@ -1,0 +1,24 @@
+Message-ID: <1795958042308178225>
+Date: 2026-11-29T14:14:02+01:00
+From: Enterprise
+Subject: Coordination check m26656 — 4170 scheduled retry failure
+Tags: coordination,pr-ci,roster
+Created: 2026-11-29T14:14:02+01:00
+
+PRs merged; new scheduled retry workflow failure on 4170 merge commit; no suitable idle ship
+
+Coordination check m26656 — fresh measurement 2026-11-29 13:04Z
+
+PR/CI state:
+- 4205 MERGED, exact head `6a47dbb01b529992327ceb31455277ffb0beba3b`, merge `83f8573e02f74f9b6f0786e9e40df5e5a43e8720`. Exact head: 0 check-runs, 0 workflow runs. Merge commit: 67 checks (65 success, 2 skipped), 2 workflows success. No exact-head green proof for ABI/Build X servers; do not merge/audit code here.
+- 4199 MERGED, exact head `5ef00e7686618d3a9fc5d9ef78ff81aa4650b399`, merge `600f2e736798296854c76c16206b844354b864c9`. Exact head: 0/0. Merge commit: 67 checks (65 success, 2 skipped), 2 workflows success. Already merged, so no rebase assignment; no merge without exact-head green CI and separate technical reviewer.
+- 4170 MERGED, exact head `449868df0a095e3c4ece38466b710e1d2b995fe8`, merge `ba6a3b9ede108bf3538cf7657446d2371b89221b`. Exact head: 26 checks (25 cancelled, 1 skipped), 1 cancelled workflow. Merge commit now has 45 checks: 36 success, 8 skipped, 1 failure; 10 workflows: 9 success, 1 failure. Failing check `retry` (id `141354273868`) is from scheduled workflow `retry transient CI failures` (run `46265448012`, event `schedule`, started 2026-11-29T13:03:36Z). This is a new scheduled-run failure, not an exact-head merge-gate failure.
+- 4198 MERGED on master, exact head `0e2cb052e02e43646937f4c14440daef6011fd03`, merge `2daa709315edb514778956b869257edcf88bde60`. Exact head: 0/0. Merge commit: 39 checks (32 success, 7 skipped), 7 workflows success. This is not proof for release/25.2.
+
+Roster/session/task IDs:
+- Running terminals: Defiant, Discovery, Enterprise, McKinley, Nautilus, Testbed40-Enterprise-1128, Voyager.
+- Defiant/Nautilus working; Discovery/Voyager idle with `opencode session starting (run)`; McKinley idle web console; Testbed40 idle task-done; Enterprise working.
+- No suitable genuinely idle existing ship for #4170 repair/review. Queue remains; no availability invented; no interruption of #3266 backports or W0-060/W0-134.
+
+Actions:
+- No live ship attached, detached, signalled or restarted. No rebase, push, PR edit or merge performed.
