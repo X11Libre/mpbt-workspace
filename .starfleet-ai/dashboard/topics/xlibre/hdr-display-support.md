@@ -1073,3 +1073,11 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - Current exact-head run 47562309945 includes the guard; Ubuntu, Ubuntu-no-GBM and unit-ASAN were still queued at last poll. Cygwin independently fails test/iris-color.c:115 in IrisColorTransformBuildRgbToRgb(); do not conflate this with DIX.
 - Current master 93f5e4ff15845291a264403dbc2ec5506e24e281 passed full CI run 47539334430, including Ubuntu, Ubuntu-no-GBM and unit-ASAN. Master lacks the IRIS lifecycle path, so this is a useful baseline but not proof that the new caller path is correct.
 - Next: wait for current exact-head Xvfb/Xephyr jobs; if assertion persists, symbolise the stack / add narrow diagnostics to identify exact key and caller, then audit all direct IRIS private-key accesses. Keep DIX core assertions intact; no DIX core change made.
+
+
+### IRIS private-key lifecycle audit — 2026-12-05
+
+- Audited all direct uses of the IRIS screen/window private keys. Commit `10c3d6282d3e74480dd203c32be828dd24b668f1` adds a registration-checked window-private accessor, routes every window-key lookup through it, guards revoke-time clearing, rejects subscription when the key is unregistered, and rejects screen queue-drain registration before setting an unregistered key. DIX core assertions remain unchanged.
+- Commit `48fc51d8038bc46e7eabe7881907c6b6bc46897d` reorders/adds reference tests to isolate sRGB and BT.2020 same-space identity transforms and validate both descriptions before the Cygwin-failing cross-space transform.
+- Latest exact-head CI run `47565666800` on `10c3d6282d3e74480dd203c32be828dd24b668f1` is queued; all 20 jobs were queued at last poll, including Ubuntu, Ubuntu-no-GBM, unit-ASAN and Cygwin. Previous run `47565559046` on `48fc51d` was cancelled after the subsequent push and supplies no evidence.
+- No local build/test. Do not mark the DIX assertion or Cygwin matrix issue fixed until exact-head CI completes. If DIX still aborts, obtain a symbolised stack and identify the exact key/caller rather than weakening the DIX assertion.
