@@ -1063,3 +1063,13 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - This code remains CPU reference groundwork and is not wired into the Surface producer, rendering policy, or FP16 buffer path. Alpha unpremultiplication/premultiplication and non-finite FP16 policy remain separate work.
 - Current branch HEAD: 6037f7deb8d60bf2701a76c2e91e6221f655889c; master: 93f5e4ff15845291a264403dbc2ec5506e24e281; compare: 141 ahead / 18 behind; merge base 65f586fd00ef2056f84e8747ec20bd41ba129d48. Exact-head push CI run 47562309945 was queued at last poll (20 build/unit/ABI/platform jobs queued). No local build/test is claimed.
 - The actual rebase remains outstanding; no merge or synthetic tree replacement was used. The current session has no functioning Git transport to GitHub and the connector exposes no rebase operation.
+
+
+### DIX private-key assertion follow-up — 2026-12-05
+
+- Recovered original failing run 47420261058 on HDR HEAD f828636a3710a041dbfab4a01b4f220572a5c9f1: Xvfb/Xephyr XTS/Piglit and Go-XTS aborted at include/privates.h:137, dixGetPrivateAddr(): assert(key->initialized). Standalone unit and unit-ASAN jobs passed; client test failures after the server abort are secondary.
+- Distinguished this from the older NVIDIA 340 fb/wfb issue #1715. Its fix PR #1716 (merge ccb9b1bd177802e73cb7e65b277e5646713e39a5) is already in the HDR branch.
+- DIX resets private-key registration across server generations. The HDR branch's IRIS screen-key accessor now checks registration before lookup (commit 01ce9fd5ff71e199f9bd42a59719b1ab70f11a41). This is a plausible lifecycle fix, not yet CI-verified.
+- Current exact-head run 47562309945 includes the guard; Ubuntu, Ubuntu-no-GBM and unit-ASAN were still queued at last poll. Cygwin independently fails test/iris-color.c:115 in IrisColorTransformBuildRgbToRgb(); do not conflate this with DIX.
+- Current master 93f5e4ff15845291a264403dbc2ec5506e24e281 passed full CI run 47539334430, including Ubuntu, Ubuntu-no-GBM and unit-ASAN. Master lacks the IRIS lifecycle path, so this is a useful baseline but not proof that the new caller path is correct.
+- Next: wait for current exact-head Xvfb/Xephyr jobs; if assertion persists, symbolise the stack / add narrow diagnostics to identify exact key and caller, then audit all direct IRIS private-key accesses. Keep DIX core assertions intact; no DIX core change made.
