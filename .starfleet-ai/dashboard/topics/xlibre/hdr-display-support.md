@@ -1053,3 +1053,13 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - Current branch HEAD is `2ca83555becea4b8ba1ee0054eef5bc1f3b18fa7`; compare against master: 140 ahead / 18 behind; merge base remains `65f586fd00ef2056f84e8747ec20bd41ba129d48`.
 - Exact-head push run `47562140673` is queued; all 20 build/unit/ABI/platform jobs were queued at the last poll. The previous run `47562052737` was cancelled after the subsequent test-only push. No local build/test is claimed.
 - The CPU matrix API remains reference groundwork only; no rendering path or Surface capability is wired to it.
+
+
+### Transfer and component-range CPU stage — 2026-12-05
+
+- Added IrisColorComponentNormalize() and IrisTransferDecode() in commit 6037f7deb8d60bf2701a76c2e91e6221f655889c. Full Range uses code/(2^n-1); RGB Studio-Swing uses the owner-approved affine 16/235 mapping scaled by component width, without clamping superblack/superwhite. Alpha remains outside this RGB path.
+- Transfer decoding implements Linear (preserve extended values), extended sRGB (including negative and >1 values), and ST 2084/PQ with the mandated [0,1] clamp immediately before EOTF and absolute output in cd/m². HLG remains unsupported. Non-finite inputs and non-finite results fail without modifying output parameters.
+- Added endpoint, superblack/superwhite, 10-bit Studio-Swing, sRGB, and PQ reference tests. libm is linked where available for pow()/fmax() in both IRIS and the standalone test.
+- This code remains CPU reference groundwork and is not wired into the Surface producer, rendering policy, or FP16 buffer path. Alpha unpremultiplication/premultiplication and non-finite FP16 policy remain separate work.
+- Current branch HEAD: 6037f7deb8d60bf2701a76c2e91e6221f655889c; master: 93f5e4ff15845291a264403dbc2ec5506e24e281; compare: 141 ahead / 18 behind; merge base 65f586fd00ef2056f84e8747ec20bd41ba129d48. Exact-head push CI run 47562309945 was queued at last poll (20 build/unit/ABI/platform jobs queued). No local build/test is claimed.
+- The actual rebase remains outstanding; no merge or synthetic tree replacement was used. The current session has no functioning Git transport to GitHub and the connector exposes no rebase operation.
