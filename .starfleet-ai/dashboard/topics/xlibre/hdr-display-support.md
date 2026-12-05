@@ -1044,3 +1044,12 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - Exact-head push CI run `47562052737` for `6a4149216344635c234329ab6de72ae39b79eb67` was queued at last check (20 build/unit/ABI/platform jobs queued; Signed-Off-By push check skipped). Prior run `47558493280` on `01ce9fd5` was cancelled after the subsequent push; it did not verify the private-key guard. No local build/test is claimed.
 - Current branch HEAD `6a4149216344635c234329ab6de72ae39b79eb67`; master `93f5e4ff15845291a264403dbc2ec5506e24e281`; compare is 138 ahead / 18 behind with merge base `65f586fd00ef2056f84e8747ec20bd41ba129d48`. No rebase or merge was performed. The available GitHub connector has no rebase operation and the local container cannot resolve github.com, so an actual Git rebase cannot be performed from this session. Do not substitute a merge or synthetic single-commit tree. Rebase still needs a machine with remote Git access and careful conflict resolution in `Xext/composite/compalloc.c`, `hw/kdrive/ephyr/hostx.c`, and `test/meson.build`.
 - No PR #4240 changes were made. The wire ABI and complete Surface capability gate remain closed. Next: await exact-head CI, root-cause the DIX private-key assertion (not yet verified fixed), then continue staged transform implementation without mixing in transfer decoding/range/luminance/alpha.
+
+
+
+### CPU transform follow-up — 2026-12-05
+
+- Follow-up commit `2ca83555becea4b8ba1ee0054eef5bc1f3b18fa7` replaces `fabs()` in the standalone matrix test with a subtraction-based tolerance comparison, avoiding an extra libm link dependency. It retains the D50→D65 numerical Bradford matrix assertions introduced in `6a4149216344635c234329ab6de72ae39b79eb67`.
+- Current branch HEAD is `2ca83555becea4b8ba1ee0054eef5bc1f3b18fa7`; compare against master: 140 ahead / 18 behind; merge base remains `65f586fd00ef2056f84e8747ec20bd41ba129d48`.
+- Exact-head push run `47562140673` is queued; all 20 build/unit/ABI/platform jobs were queued at the last poll. The previous run `47562052737` was cancelled after the subsequent test-only push. No local build/test is claimed.
+- The CPU matrix API remains reference groundwork only; no rendering path or Surface capability is wired to it.
