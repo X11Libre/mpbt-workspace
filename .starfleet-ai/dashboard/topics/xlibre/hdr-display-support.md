@@ -1023,3 +1023,12 @@ and 8 still in progress, with no failures. The `xserver-unit-asan` job has
 completed successfully (ASan unit-test binary build plus its configured
 request-path test). The standard Ubuntu build/test and ABI checks are still
 in progress; the registered `xserver:unit` suite is not yet confirmed.
+
+
+## 2026-12-05 — Exact-head CI follow-up
+
+- HDR branch `feature/hdr-color-management` is at `01ce9fd5ff71e199f9bd42a59719b1ab70f11a41`; master `93f5e4ff15845291a264403dbc2ec5506e24e281`; merge base `65f586fd00ef2056f84e8747ec20bd41ba129d48`. Compare: 137 ahead / 18 behind; not rebased.
+- Reconcile overlapping master changes in `Xext/composite/compalloc.c`, `hw/kdrive/ephyr/hostx.c`, `test/meson.build` during the next controlled rebase.
+- Prior exact-head CI `47420261058` exposed duplicate-primary validation failure at `test/iris-color.c:51` and Xvfb/Xephyr `dixGetPrivateAddr: key->initialized` aborts in XTS/Go-XTS. Standalone unit tests passed. FreeBSD ended with SSH exit 1 during its VM run.
+- Fix commits: `adc6c426ad97514bea4de55fce3a4ebddfd6624f` rejects exactly duplicated RGB primaries without choosing an open near-singularity tolerance; `01ce9fd5ff71e199f9bd42a59719b1ab70f11a41` guards IRIS screen-private lookup when the DIX key is not registered. The latter remains unverified pending CI.
+- Exact-head CI run `47558493280` was queued at last check. Do not mark the branch green until all required checks complete.
