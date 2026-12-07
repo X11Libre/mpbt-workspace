@@ -1094,3 +1094,12 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - PR #4240 remains separate and untouched by this HDR integration work.
 - DCO audit is still required before PR submission: the two DRI2 commits have abbreviated rather than full company sign-off trailers, and the historical integration range previously contained unsigned commits. The push run skipped the sign-off check.
 
+
+
+### HDR rebase/DCO audit follow-up — 2026-12-07
+
+- Re-fetched live refs: HDR `0b95d20476f95840fabb3c0f36db66e4fb93a60b`; master `6fbfc6b34ab140d590c3eb88c019ba83f800a7af`; merge base `65f586fd00ef2056f84e8747ec20bd41ba129d48`; 150 ahead / 39 behind.
+- Full audit of all 150 branch-only commits: all are authored by `Enrico Weigelt <info@metux.net>`; only 2 have the exact required full company trailer, 39 have the abbreviated personal trailer, and 109 have no Signed-off-by trailer. 148/150 therefore need DCO remediation before PR submission.
+- The 39 master-only commits have candidate file overlap with HDR in `.github/workflows/build-xserver.yml`, `Xext/composite/compalloc.c`, `hw/kdrive/ephyr/hostx.c`, and `test/meson.build`. This is a review list, not a confirmed conflict list.
+- No rebase/merge/synthetic tree was performed. Current tools provide GitHub content/ref APIs but no Git rebase/patch application, and there is no local Git checkout/transport in this execution context. Preserve the 150-commit history; any owner-authorized rewrite should add the exact full company sign-off to all affected commits while replaying onto current master, and update the branch only with the exact old SHA guarded.
+- Current pre-rebase HEAD CI remains green (run `47793691690`); this does not validate a future rewritten/rebased head.
