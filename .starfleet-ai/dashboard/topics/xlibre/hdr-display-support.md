@@ -1081,3 +1081,16 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - Commit `48fc51d8038bc46e7eabe7881907c6b6bc46897d` reorders/adds reference tests to isolate sRGB and BT.2020 same-space identity transforms and validate both descriptions before the Cygwin-failing cross-space transform.
 - Latest exact-head CI run `47565666800` on `10c3d6282d3e74480dd203c32be828dd24b668f1` is queued; all 20 jobs were queued at last poll, including Ubuntu, Ubuntu-no-GBM, unit-ASAN and Cygwin. Previous run `47565559046` on `48fc51d` was cancelled after the subsequent push and supplies no evidence.
 - No local build/test. Do not mark the DIX assertion or Cygwin matrix issue fixed until exact-head CI completes. If DIX still aborts, obtain a symbolised stack and identify the exact key/caller rather than weakening the DIX assertion.
+
+
+### 2026-12-07 — DRI2 private-key assertion fixed and exact-head CI green
+
+- Exact Xvfb/Xephyr debug stacks from run `47668747263`, symbolized with matching binaries and cross-checked against ELF symbols, identified `dri2WindowPrivateKeyRec` as the uninitialized key. The caller chain was Composite `compSetPixmapVisitWindow()` → `DRI2InvalidateDrawableBuffersAll()` → `DRI2GetDrawable()` → DIX lookup. Xvfb/Xephyr have no DRI2 screen initialization through modesetting, while the HDR branch had added a Composite invalidation callback. This is a branch-introduced DRI2 lifecycle/caller bug, not a generic DIX defect or the IRIS/cursor hypotheses.
+- Fix: `9fe808a964a2e4408cb5612b0a5b3d61e13f2c28` checks both DRI2 window and pixmap private keys before invalidating; `0b95d20476f95840fabb3c0f36db66e4fb93a60b` adds required braces. DIX assertions remain unchanged.
+- Current branch HEAD: `0b95d20476f95840fabb3c0f36db66e4fb93a60b`; master: `6fbfc6b34ab140d590c3eb88c019ba83f800a7af`; merge base: `65f586fd00ef2056f84e8747ec20bd41ba129d48`; comparison: 150 ahead / 39 behind.
+- Exact-head Actions run `47793691690` completed successfully: 21 jobs passed, 5 conditional jobs skipped, none failed. Ubuntu passed Xvfb XTS, Xvfb Go-XTS, Xephyr Go-XTS, Xephyr XTS (46/46 Meson tests), `xserver:unit` and `xserver:iris-color`. Ubuntu-no-GBM, debug, ASan, Valgrind, Cygwin, ABI and applicable platform builds passed. No local build/test is claimed.
+- Neptun's read-only stand-down/status report remains unverified; preserve its isolated worktree and do not apply the unrelated cursor-private hypothesis.
+- Rebase onto current master remains outstanding. Overlap candidates include `Xext/composite/compalloc.c`, `hw/kdrive/ephyr/hostx.c` and `test/meson.build`. The current ChatGPT container has no Xserver worktree and no GitHub DNS/transport, and the GitHub connector has no rebase operation; no synthetic merge/rebase was attempted. Rebase on a Git-enabled machine and rerun exact-head CI.
+- PR #4240 remains separate and untouched by this HDR integration work.
+- DCO audit is still required before PR submission: the two DRI2 commits have abbreviated rather than full company sign-off trailers, and the historical integration range previously contained unsigned commits. The push run skipped the sign-off check.
+
