@@ -1103,3 +1103,44 @@ in progress; the registered `xserver:unit` suite is not yet confirmed.
 - The 39 master-only commits have candidate file overlap with HDR in `.github/workflows/build-xserver.yml`, `Xext/composite/compalloc.c`, `hw/kdrive/ephyr/hostx.c`, and `test/meson.build`. This is a review list, not a confirmed conflict list.
 - No rebase/merge/synthetic tree was performed. Current tools provide GitHub content/ref APIs but no Git rebase/patch application, and there is no local Git checkout/transport in this execution context. Preserve the 150-commit history; any owner-authorized rewrite should add the exact full company sign-off to all affected commits while replaying onto current master, and update the branch only with the exact old SHA guarded.
 - Current pre-rebase HEAD CI remains green (run `47793691690`); this does not validate a future rewritten/rebased head.
+
+
+## 2026-12-07 — Manual rebase verification and missing-tail recovery
+
+Live GitHub refs after the owner's manual rebase:
+- X11Libre/xserver:master = 6fbfc6b34ab140d590c3eb88c019ba83f800a7af.
+- feature/hdr-color-management = 8ee3afbeee5d30a0efa86328a3f41bc6ec952151.
+- Compare: 133 ahead / 0 behind; merge base is current master. The rebase itself is therefore complete.
+
+Important correction: the new branch tip is not equivalent to the previously validated HDR tip 0b95d20476f95840fabb3c0f36db66e4fb93a60b. Commit-subject comparison of both histories found 17 old-tip commits absent from the rebased branch. Two are already represented in current master / are base-tree restoration history (6c73a1d1bea22690c9c39db16de43a8fbc04df1a's Xephyr no-host-GLX change is present in master; 79cb59b084a660b27279415dd2b55a1b901224e1 is a 583k-line full-tree restore snapshot and must not be cherry-picked onto current master). One is temporary DIX diagnostic instrumentation (25b85748de09b28ea2c52567c85da4870958cdea) and should not be restored after the key/caller has been identified.
+
+The following 14 functional/validation commits from the old tip are not in the rebased branch and should be recovered in original chronological order after inspecting cherry-pick applicability:
+1. adc6c426ad97514bea4de55fce3a4ebddfd6624f — reject duplicate RGB source primaries.
+2. 01ce9fd5ff71e199f9bd42a59719b1ab70f11a41 — guard IRIS screen-private lookup across DIX resets.
+3. cb23c90e0deab7d4ae2cdfb9ebda2ebfa90c28a5 — add CPU RGB transform reference (matrix/Bradford).
+4. 6a4149216344635c234329ab6de72ae39b79eb67 — numerical Bradford adaptation tests.
+5. 2ca83555becea4b8ba1ee0054eef5bc1f3b18fa7 — avoid libm in matrix comparison tests.
+6. 6037f7deb8d60bf2701a76c2e91e6221f655889c — RGB range normalization and transfer decoding.
+7. 48fc51d8038bc46e7eabe7881907c6b6bc46897d — isolate RGB matrix transform stages in tests.
+8. 10c3d6282d3e74480dd203c32be828dd24b668f1 — guard IRIS window-private accesses across DIX resets.
+9. 95445d0cf63bdb5e227b3b8687790a5eb7103824 — accept valid xy-simplex boundary chromaticities.
+10. 3100c6f955c2c68735a15d3cf2abf3e1685ad20c — reject duplicate destination RGB primaries in matrix construction.
+11. b118f6cfc0e5e35b9b1a5bb8a958c43c4d20e548 — retain exact-head debug Xvfb/Xephyr artifacts on failures.
+12. 326836d8aab607ae9ba5c75a01143e3f4875a6e4 — retain Ubuntu failure logs.
+13. 9fe808a964a2e4408cb5612b0a5b3d61e13f2c28 — guard Composite-triggered DRI2 drawable invalidation until DRI2 private keys are registered.
+14. 0b95d20476f95840fabb3c0f36db66e4fb93a60b — brace the DRI2 registration guard.
+
+Evidence of the regression on the current rebased tip:
+- Current Xext/dri2/dri2.c:DRI2InvalidateDrawableBuffersAll() has no registration guard, while the old tip contains the two-key guard. The previously reproduced Xvfb/Xephyr assertion is therefore not fixed on current HEAD.
+- Current Xext/iris/iris_color.c is 187 lines and lacks IrisColorTransformBuildRgbToRgb() and IrisTransferDecode(); the old validated tip's file is 513 lines and contains both. The CPU transform and range/transfer reference implementation has been dropped.
+- Current iris_chromaticity_valid() still rejects the xy simplex boundary, and source duplicate-primary validation is absent. These are covered by the missing commits above.
+
+Exact-head push Actions run 47821429281 targets current HEAD 8ee3afbe; all build/test jobs were queued at last poll, and the push-event Signed-Off-By job was skipped. The earlier green run 47793691690 validates only the old HEAD 0b95d204, not this rebased branch.
+
+DCO audit of the current 133-commit branch-only range:
+- 133 commits, all authored by Enrico Weigelt <info@metux.net>.
+- 1 exact full trailer: Signed-off-by: Enrico Weigelt, metux IT consult <info@metux.net>.
+- 29 abbreviated trailers and 103 commits with no Signed-off-by trailer.
+- Therefore 132/133 commits do not satisfy the required full company trailer. The push run skipped this check; do not submit a PR until the complete range is remediated and verified.
+
+Execution constraint: this ChatGPT runtime has no mounted Xserver checkout and cannot resolve github.com for Git transport. The GitHub connector cannot cherry-pick/rebase or apply patches. Do not construct commits from old trees or overwrite the user's branch. Recover the 14 commits on a Git-enabled workspace, resolve conflicts, add the exact full DCO trailer as required, then run fresh exact-head CI. Preserve the old tip SHA above as the recovery source. No source changes were made by this ChatGPT turn.
