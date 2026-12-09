@@ -1352,3 +1352,6 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Confirmed current Xserver DRI3 transport uses `WriteFdToClient(client, fd, do_close)` for one server-to-client FD per call, before the ordinary reply; client receive uses `SetReqFds(client, N)` plus repeated `ReadFdFromClient(client)` calls.
 - Multi-FD IRIS replies must preserve FIFO order and reuse this existing transport. Any attempted send failure is ambiguous/partial and must call `IrisFrameGenerationAbortAcquire(..., true)`; only a definite pre-send failure can use non-partial abort. Queue the descriptor-bearing reply after all FD sends and commit only after reply operation succeeds. If reply publication fails after FD sends, quarantine.
 - Read-only audit only; no Xtrans/DIX/DRI3 or wire ABI changes.
+
+
+FD ownership refinement: IRIS must call `WriteFdToClient(..., FALSE)` because the pending Lease retains local FD ownership and closes those descriptors in Commit/Abort. Passing `TRUE` would transfer close ownership to Xtrans and make Lease cleanup double-close stale descriptor numbers. DRI3's `TRUE` pattern is not copied verbatim.
