@@ -1304,15 +1304,15 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 ### Live refs and CI
 
 - Xserver master: 7e2797482f9906c230ae2ddc7b1b3b4a9a917815.
-- Xserver branch feature/hdr-color-management: 2295d64e1de86959c813e88cfd0e5534ddd8fcf4; 188 ahead / 1 behind; merge base aa4ec993599ece741d3d51e38a653390971a4706. The one behind commit is the unrelated master change "dix: use bool in rpcbuf"; reconcile deliberately before PR preparation.
-- Seven new Xserver commits were replayed with identical trees and the exact company Signed-off-by trailer. The previously audited base range remains unchanged.
-- Exact-head push run 48316190821 is pending/queued. No local build/test is claimed. Continue independently of CI.
+- Xserver branch feature/hdr-color-management: e42d26eca0f84e6ac5d77e426e78426c24ac0c40; 191 ahead / 1 behind; merge base aa4ec993599ece741d3d51e38a653390971a4706. The one behind commit is the unrelated master change "dix: use bool in rpcbuf"; reconcile deliberately before PR preparation.
+- Ten new Xserver commits on top of the audited base carry the exact company Signed-off-by trailer. The first seven were replayed with identical trees to correct their missing trailers; the last three add EGL include, style and capability-check fixes. The previously audited base range remains unchanged.
+- Exact-head push run 48317091291 is pending/queued. No local build/test is claimed. Continue independently of CI.
 - No PR targets this branch; PR #4240 remains untouched.
 
 ### Implementation
 
 - Added stable IRIS generation identity: Context incarnation, Surface incarnation, monotonic per-Context generation number and Window XID. Public internal accessor: IrisFrameGenerationGetIdentity().
-- Added GLAMOR private single-plane texture-to-DMA-BUF export returning actual FourCC, modifier, stride, offset and FD.
+- Added GLAMOR private single-plane texture-to-DMA-BUF export returning actual FourCC, modifier, stride, offset and FD. It gates on the exact EGL export capability, not the separate DMA-BUF import heuristic.
 - Added strict native release-fence import/queueing with no blocking CPU fallback; failure must quarantine.
 - Added HDR buffer wrapper returning the DMA-BUF plus producer native-fence FD and a strict release-fence queue helper.
 - These helpers are not yet wired into modesetting's snapshot processor. No core lease manager, FD publication, BufferReady/AcquireBuffer/ReleaseBuffer request handlers or real compositor consumer exist yet.
