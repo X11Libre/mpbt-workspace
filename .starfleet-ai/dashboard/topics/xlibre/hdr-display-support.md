@@ -1434,3 +1434,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Exact-head run `48363971787` exists for `466b0c44...` and was pending at the last check. The previous run was superseded by the new push; no successful build/test result yet and no local build/test claimed.
 - The synchronous modesetting snapshot processor and GLAMOR transform/export/fence callbacks are present in source. Normal Surface work is still gated by `IRIS_SURFACE_CAP_REQUIRED`; there is no usable compositor consumer, BufferReady/request wire ABI, or Present metadata implementation.
 - Remaining integration-test gaps: actual DIX ClientStateRetained/Gone callback coverage and injected Xtrans partial-FD-send failures; full producer/consumer physical-lifetime validation still needs a real compositor.
+
+
+## 2026-12-09 — IRIS test include follow-up
+
+- Branch HEAD: `b9da439c277bcec679c4a0733912011cb6026d20`; master: `39e7d42a43e42f8a0f1a39ef39856afe67a50904`; branch comparison: 224 ahead / 3 behind. No rebase/merge; PR #4240 untouched.
+- The run for `466b0c44` exposed additional missing `<stddef.h>` declarations in three tests: `iris-buffer-export.c`, `iris-generation-registry.c`, and `iris-lease-state.c`. Commit `b9da439c` adds the includes.
+- Exact-head CI run `48364430711` is queued for `b9da439c...`; no successful build/test result yet and no local build/test claimed.
+- The Meson TAP compatibility fix (`d0a8c9c3`) and glamor/color-test include fixes (`466b0c44`) remain in branch history.
+
