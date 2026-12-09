@@ -1467,3 +1467,15 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 
 - After the two commits `a29e53df` and `7a3fdf9c`, live compare is **226 ahead / 3 behind** master (merge base unchanged at `aa4ec993599ece741d3d51e38a653390971a4706`). The earlier 224-ahead count in the preceding note predates these two commits.
 - Exact-head run `48366848029` for `7a3fdf9c` ended `cancelled`; every build job was cancelled before producing validation. The GitHub rerun-job request was rejected with HTTP 403 stating the containing workflow was already running, despite the run subsequently reporting completed/cancelled. Do not count this as a build pass or failure. No successful compile/test result exists for the latest head yet.
+
+
+## 2026-12-09 — Injectable acquire-FD publication tests
+
+- Re-read current project instructions, Wormhole communication protocol, session bootstrap, HDR context, and Xserver coding/testing skills before continuing. Active project remains XLibre HDR only.
+- Xserver branch `feature/hdr-color-management` now HEAD `3c640384f96fd07c0880e0fa75f2ba0595d233dc`; master `39e7d42a43e42f8a0f1a39ef39856afe67a50904`; compare **228 ahead / 3 behind**, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge, no PR; #4240 untouched.
+- Commit `b2d98afc4db010f12009818e954418899e9cf899` factors ordered object-FD then producer-fence publication into `IrisLeaseProtocolPublishFDs()`, with an injectable callback. `IrisFrameGenerationSendAcquireFDs()` now uses this helper and retains DIX-side generation removal, export-FD closure, and quarantine cleanup.
+- Commit `3c640384f96fd07c0880e0fa75f2ba0595d233dc` validates the complete object-FD list before starting publication, so malformed input cannot create a partial transfer. Unit tests cover success ordering, failures at object FD 0, object FD 1, and producer-fence publication, no retry/commit after any uncertain prefix, and invalid input rejected before callback invocation.
+- The test harness already links `iris_lease_state.c` into `test/unit`; these new tests are added to the existing lease-state test array. No local build/test claimed (no local source worktree is available through the current tools).
+- Exact-head push workflow run `48369111684` for `3c640384...` is queued; all build jobs were queued at latest inspection. Earlier run `48366848029` for `7a3fdf9c...` was cancelled before validation and remains non-evidence. Current status is pending, not pass/fail.
+- DIX `ClientStateCallback` integration test feasibility was reviewed: current lightweight unit harness does not initialize the DIX client/resource/callback lifecycle. Avoid adding invasive test hooks solely to test the static callback; pursue an existing DIX integration harness or keep this as an explicit integration gap.
+- Keep `IRIS_SURFACE_CAP_REQUIRED` closed. Do not invent wire ABI or Present metadata implementation. Next: review current exact-head CI when available, inspect producer/consumer fence lifetime path and safe-destroy ordering, then assess a viable integration test harness for the client lifecycle.
