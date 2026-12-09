@@ -1395,3 +1395,13 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - New commits: `45aee8d0` validator rejects unreferenced objects; `7ab2ec1e` tests; `55e4f50c` Context lease retirement; `f9076f7d` FD-0 test; `583fc81c` lifecycle comments. Full Signed-off-by trailers on each.
 - Exact-head CI run `48339737150` is queued for `583fc81c...` (18 build/test/ABI jobs queued; push Signed-Off-By job skipped). Earlier runs for intermediate commits were cancelled by subsequent pushes. No build/test result yet and no local build/test claimed.
 - Dedicated focused tests for generation eviction/refcount, Abort/retry, partial publication quarantine, and Context/ClientStateRetained cleanup remain outstanding. No wire handlers/ABI, BufferReady event, real compositor interoperability, or capability-gate change; `IRIS_SURFACE_CAP_REQUIRED` remains closed.
+
+
+## 2026-12-09 — handoff backend invariant hardening
+
+- Xserver `feature/hdr-color-management` HEAD: `9ebb0285820b38badb0b485d214de84eee59cdd1`; master `fc40e9e5e5b59fa8b64a6995170b20a38ab45fe5`; 213 ahead / 2 behind; merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge and no PR creation.
+- `IrisFrameGenerationPrepareAcquire()` now also requires the backend's `destroy_buffer` callback, in addition to export and release-fence callbacks. Registration already requires the complete callback set; the explicit check makes Acquire fail closed if backend state is incomplete/corrupted.
+- Documented the export validator's object-to-plane requirement in `iris_priv.h`. The previous Context-destruction fix retires definitely unpublished PREPARED leases immediately, quarantines uncertain publication, and preserves COMMITTED leases for Release after Context teardown.
+- Commits since the previous tracker note: `dd4092c9` requires complete handoff callbacks; `9ebb0285` documents exported object/plane invariants. Full Signed-off-by trailers included.
+- Exact-head CI run `48340042601` exists for `9ebb0285...` and is queued. Earlier run `48339737150` for `583fc81c...` was superseded by subsequent pushes. No build/test result yet and no local build/test claimed.
+- Pending-generation eviction/refcount, definite-Abort retry, partial FD publication quarantine, and Context/ClientStateRetained cleanup still need focused automated tests. No wire handlers/ABI, BufferReady event, real compositor interoperability, or capability-gate change; `IRIS_SURFACE_CAP_REQUIRED` remains closed.
