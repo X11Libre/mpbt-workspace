@@ -1376,3 +1376,12 @@ FD ownership refinement: IRIS must call `WriteFdToClient(..., FALSE)` because th
 
 
 Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarantines immediately if Commit follows successful FD sends but the Context/pending registry reference has disappeared. This avoids leaving a PREPARED lease after descriptors may have reached the client. Exact-head CI lookup currently has no run/status; previous run `48329280598` covers only `990b3558...`.
+
+
+## 2026-12-09 — IRIS buffer-export validation tests
+
+- Xserver branch `feature/hdr-color-management` advanced to `bd6b8533480e514149adc965c93219d26163ee7e`; compare against master `fc40e9e5e5b59fa8b64a6995170b20a38ab45fe5` is 206 ahead / 2 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge and no PR creation.
+- Added a private `IrisBufferExportValidate()` entry point around the production export-layout validator and registered `test/iris-buffer-export.c` in the Xorg unit test executable. The tests exercise valid single- and multi-plane layouts, zero dimensions/FourCC, invalid plane/object counts, invalid/aliased object and fence FDs, zero strides, and out-of-range plane object indices. This is direct coverage of the production validator, not a parallel test model.
+- Commits: `3d54a266` (expose validator), `05663bdf` (private declaration), `924245bb` (unit source registration), `57e3f7c9` (test runner), `16fdb8bd` (test declaration), and `bd6b8533` (test cases). Every commit carries the full company Signed-off-by trailer.
+- Exact-head push workflow run `48335009102` exists for `bd6b8533...`; all 19 build/test jobs are queued, while the push-event Signed-Off-By job is skipped. No build/test result is available yet and no local build/test is claimed.
+- This is only export-descriptor validation coverage. Pending-generation eviction/refcount, definite-abort retry, partial FD publication quarantine, Context destruction, and ClientStateRetained cleanup still lack focused tests. No wire handlers/ABI, BufferReady event, real compositor interoperability, or capability-gate change; `IRIS_SURFACE_CAP_REQUIRED` remains closed.
