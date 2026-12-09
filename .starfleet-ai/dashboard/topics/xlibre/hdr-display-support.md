@@ -1461,3 +1461,9 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Further GL state audit found a real isolation gap: the normal GLAMOR GX ALU path enables desktop `GL_COLOR_LOGIC_OP`, and the HDR transform previously neither disabled nor restored it. Commit `7a3fdf9c` now saves the desktop enable state, disables logic ops for the HDR draw, and restores the previous state. The code is guarded for GLES, where color logic operations do not exist. This prevents prior GX operations from corrupting transformed RGBA16F pixels.
 - Exact-head push run `48366848029` exists for `7a3fdf9c...` and is queued. Run `48366583281` for the preceding include-only commit was superseded by this push; it was queued and is not validation. No successful build/test result yet and no local build/test claimed.
 - No other HDR GL state issue confirmed in this review. Continue with the current exact-head build, then revisit the remaining integration test gaps; keep `IRIS_SURFACE_CAP_REQUIRED` closed.
+
+
+### Follow-up verification — 2026-12-09 17:53Z
+
+- After the two commits `a29e53df` and `7a3fdf9c`, live compare is **226 ahead / 3 behind** master (merge base unchanged at `aa4ec993599ece741d3d51e38a653390971a4706`). The earlier 224-ahead count in the preceding note predates these two commits.
+- Exact-head run `48366848029` for `7a3fdf9c` ended `cancelled`; every build job was cancelled before producing validation. The GitHub rerun-job request was rejected with HTTP 403 stating the containing workflow was already running, despite the run subsequently reporting completed/cancelled. Do not count this as a build pass or failure. No successful compile/test result exists for the latest head yet.
