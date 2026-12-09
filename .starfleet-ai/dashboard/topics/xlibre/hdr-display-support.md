@@ -1365,3 +1365,11 @@ FD ownership refinement: IRIS must call `WriteFdToClient(..., FALSE)` because th
 - ClientStateRetained/Gone now destroys all owned Context resources first, ensuring the exclusive screen claim is released even under close-down-retain. Then outstanding leases are quarantined and producer objects safely destroyed.
 - Exact-head CI run `48328459599`: 19 build/test jobs queued, signoff check skipped; no compile/test result yet.
 - Still no BufferReady/wire requests or client-visible stale-generation semantics. Add focused tests for queue eviction, identity lookup/refcount, abort/retry, Context destroy and retained disconnect. Capability gate remains closed.
+
+
+## 2026-12-09 — acquire FD publication helper
+
+- Xserver `feature/hdr-color-management` HEAD `cbf6ea35cc6630e31bf2a0b5ed9d6c5bbef5509e`; master `fc40e9e5e5b59fa8b64a6995170b20a38ab45fe5`; 199 ahead / 2 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase.
+- Added `IrisFrameGenerationSendAcquireFDs()`: sends object FDs by object index, then producer fence, using `WriteFdToClient(..., FALSE)` so the Lease retains local FD ownership. Commit is refused unless every FD send succeeded. Failed send removes pending lookup and quarantines immediately; reply-publication failure after sends must abort and quarantine. Context-revoked sends are rejected.
+- Exact-head CI lookup for `cbf6ea35...` currently has no run/status. Previous run `48329280598` was for pre-finalization head `990b3558...`, with 19 build/test jobs queued and signoff check skipped. No local build/test claimed.
+- No wire handlers/ABI; helper order is internal only. Capability gate remains closed.
