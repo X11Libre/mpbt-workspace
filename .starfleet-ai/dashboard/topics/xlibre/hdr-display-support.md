@@ -1415,3 +1415,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 **Latest checkpoint:** HEAD `0ed4e28b458a2b3df4090d1e7e2e6a5532b04130` (220 ahead / 2 behind master). Added a defensive test that a terminal lease unexpectedly retained during Context destruction is quarantined. Exact-head CI run `48350125013`: 19 build/test/ABI jobs queued; no local build/test claimed.
 
 **Client-disconnect hardening:** HEAD `ac52f2adb49cd8b1fbcfbff093e4662a3e7e90b1` rejects null/zero lease lookups and clears a disconnected ClientPtr from quarantined leases when backend destruction fails, preventing pointer-address reuse from aliasing an old lease. Exact-head CI run `48350363515`: 19 build/test/ABI jobs queued; no local build/test claimed. Branch 221 ahead / 2 behind master.
+
+
+## 2026-12-09 — Meson compatibility and exact-head continuation
+
+- Live Xserver branch `feature/hdr-color-management`: `d0a8c9c3dcfc6c205b7f3e05b00efc806dcb42ef`; master: `39e7d42a43e42f8a0f1a39ef39856afe67a50904`; compare: 222 ahead / 3 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge; PR #4240 remains untouched and no PR targets this branch.
+- Previous exact-head CI run `48350363515` failed at Meson configuration because `skip_return_code` is newer than the project's declared Meson `>=0.61.0` minimum. Commit `d0a8c9c3` changes the optional GL/GLES shader test to Meson TAP protocol and emits TAP `# SKIP` cases when an EGL profile is unavailable; no minimum-version bump.
+- Exact-head push run `48363078330` exists for `d0a8c9c3...`; it was queued at the last check. No local build/test claimed. Superseded runs `48362082461` and `48362677644` were cancelled and provide no validation.
+- Reviewed the pageflip physical-completion/retirement call sites and helper tests. They preserve pending target FBs, validate stream+sequence identity, query live CRTC/plane scanout before FB removal, and fail closed on query failure. No pageflip code was changed in this continuation.
+- Current remaining integration gaps: direct DIX ClientStateRetained/Gone tests, injected Xtrans partial-FD-send failure tests, and a snapshot-processor call path that actually uses GLAMOR export/producer-fence and strict release-fence helpers. No BufferReady event, wire request handlers/ABI, Present metadata changes or real compositor consumer. `IRIS_SURFACE_CAP_REQUIRED` remains closed.
