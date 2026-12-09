@@ -1324,3 +1324,15 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Next: implement core lease reservation/commit/abort/release state (commit only after successful FD publication), connect modesetting to GLAMOR export/release primitives, and add FD transport + physical-lifetime tests.
 - No fleet/Wormhole mail or ship acknowledgement is claimed; this ChatGPT runtime has no Comms action surface.
 
+
+
+## 2026-12-09 — IRIS lease bookkeeping follow-up
+
+- Xserver `feature/hdr-color-management` now at `f3610c49a9b40ee0ed3c15965fcff55e4eb0bbac`; master `7e2797482f9906c230ae2ddc7b1b3b4a9a917815`; 193 ahead / 1 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase; the single behind commit remains unrelated `dix: use bool in rpcbuf`.
+- Added private IRIS two-phase lease bookkeeping and a modesetting adapter for the existing GLAMOR DMA-BUF/producer-fence export and ordered consumer release-fence queue. Commits: `3368270d56c98a7216c1387595f7f868b329f5ec`, `f3610c49a9b40ee0ed3c15965fcff55e4eb0bbac`; both have the full company sign-off trailer.
+- Lease lifecycle now models PREPARED, COMMITTED and QUARANTINED; commit is explicitly after full FD publication, definite abort releases refs, partial publication and failed release-fence import quarantine, NO_USE releases without a fence. Tokens are monotonic; only one active lease per generation. Client Retained/Gone quarantines outstanding leases. Quarantine intentionally retains the generation and blocks screen teardown until a proven safe reclamation path exists.
+- Modesetting registers the export/release callbacks. Current exporter is single-plane. This does not enable any capability bit.
+- Exact-head push run `48322314914` queued; no build/test result yet and no local build claimed.
+- Still absent: FD transport call site, BufferReady notification, generation-ID lookup/notification lifetime, wire handlers, disconnect reclamation proof, real compositor and end-to-end tests. The prepare API currently acquires only the current Surface generation; fix generation retention/lookup before protocol integration. `IRIS_SURFACE_CAP_REQUIRED` remains closed.
+- No PR opened; #4240 untouched. No Wormhole message or ship acknowledgement claimed.
+
