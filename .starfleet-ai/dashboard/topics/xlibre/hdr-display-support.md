@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**EDID capability integration PR #4240 is Ready for review; a dedicated HDR integration branch carries it. HDR output signaling and rendering remain unimplemented. The Present v1 single-active-CRTC policy is now owner-approved; remaining design gates are tracked in the normative spec.** Continue from current master and the normative spec, not the stale PoC."
+Status: "**EDID capability integration PR #4240 remains untouched/Ready for review. The HDR branch contains CPU/GPU transform and DMA-BUF/fence groundwork, but no usable compositor consumer yet. The exclusive Context and two-phase handoff architecture is owner-approved; wire ABI and full Surface capability remain gated.** Continue from current master and the normative spec, not the stale PoC."
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
@@ -1291,3 +1291,36 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - The FP16 comparison tolerance is magnitude-aware to account for half-float quantization at the 10,000 cd/m² PQ endpoint.
 - Current Xserver HEAD: `7a3feb1ae9da4ed853371a7485fdb7eec9d72626`; 181 ahead / 0 behind master `aa4ec993599ece741d3d51e38a653390971a4706`.
 - Exact-head push run `48309238437` is queued. No local build/test is claimed; continue independently of CI.
+
+## 2026-12-09 — owner approval and first two-phase handoff implementation slice
+
+### Approval and authority
+
+- Owner approved an exclusive Compositor Context claim per logical X screen and a two-phase compositor handoff: BufferReady without FDs, AcquireBuffer for one exact immutable generation with a producer fence, and ReleaseBuffer with a consumer release fence or explicit NO_USE.
+- Context, Surface, Generation, Lease and physical-buffer lifetimes are distinct. Missing release, disconnect, partial FD publication, failed synchronization and timeout never prove completion; quarantine is mandatory.
+- This is architecture approval only. It does not freeze extension name, opcodes, events, request/reply layouts, FD ordering/count encoding, XCB bindings, FourCC/modifier policy or other wire ABI. Per-Window authorization/security review (§30.14), Xinerama mapping and multi-CRTC semantics remain open.
+- Durable decision: wormhole-0/decisions/2026-12-09--iris-two-phase-buffer-handoff-v1-architecture.md. Normative spec §30.15 and iris-proto:dev §3.2.6.1 now record the approval.
+
+### Live refs and CI
+
+- Xserver master: 7e2797482f9906c230ae2ddc7b1b3b4a9a917815.
+- Xserver branch feature/hdr-color-management: 2295d64e1de86959c813e88cfd0e5534ddd8fcf4; 188 ahead / 1 behind; merge base aa4ec993599ece741d3d51e38a653390971a4706. The one behind commit is the unrelated master change "dix: use bool in rpcbuf"; reconcile deliberately before PR preparation.
+- Seven new Xserver commits were replayed with identical trees and the exact company Signed-off-by trailer. The previously audited base range remains unchanged.
+- Exact-head push run 48316190821 is pending/queued. No local build/test is claimed. Continue independently of CI.
+- No PR targets this branch; PR #4240 remains untouched.
+
+### Implementation
+
+- Added stable IRIS generation identity: Context incarnation, Surface incarnation, monotonic per-Context generation number and Window XID. Public internal accessor: IrisFrameGenerationGetIdentity().
+- Added GLAMOR private single-plane texture-to-DMA-BUF export returning actual FourCC, modifier, stride, offset and FD.
+- Added strict native release-fence import/queueing with no blocking CPU fallback; failure must quarantine.
+- Added HDR buffer wrapper returning the DMA-BUF plus producer native-fence FD and a strict release-fence queue helper.
+- These helpers are not yet wired into modesetting's snapshot processor. No core lease manager, FD publication, BufferReady/AcquireBuffer/ReleaseBuffer request handlers or real compositor consumer exist yet.
+
+### Gates and next work
+
+- IRIS_SURFACE_CAP_REQUIRED remains closed. No BufferReady stream or Surface capability may be advertised until descriptor transport, producer completion, consumer release, disconnect/quarantine, physical lifetime and teardown pass end-to-end tests with a real compositor.
+- No wire ABI or Present metadata changes were made. Legacy Composite/Present behavior remains unchanged.
+- Next: implement core lease reservation/commit/abort/release state (commit only after successful FD publication), connect modesetting to GLAMOR export/release primitives, and add FD transport + physical-lifetime tests.
+- No fleet/Wormhole mail or ship acknowledgement is claimed; this ChatGPT runtime has no Comms action surface.
+
