@@ -1171,3 +1171,30 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - The previous run's Ubuntu evidence remains: modesetting symbol test OK and 46/46 Meson tests passed, including iris-color and unit tests.
 - Fleet/Wormhole dispatch is not available in this ChatGPT tool runtime: no Comms/Wormhole/Starfleet action surface was exposed. No message was published and no ship acknowledgement is claimed. The required local validator cannot be run here, so no outbound Wormhole mail was attempted.
 - Rebase and DCO remediation remain blocked pending a Git-enabled workspace with the actual Xserver clone. GitHub connector offers refs/content/Actions APIs but no rebase/cherry-pick operation; this runtime still has no working GitHub Git transport. Do not synthesize the rebase with tree/ref APIs. Keep PR creation blocked until the 12 master commits are replayed correctly and the full branch-only commit range has the required company sign-off.
+
+
+## 2026-12-09 — owner-rebased HDR branch audit and CPU pixel reference implementation
+
+### Manual rebase verification
+
+- Owner's rebased `feature/hdr-color-management` was verified against live refs: master `405a9b1f6807ea2fc6dc1e6e13880f12de16bffc`; branch before the new implementation commits `70c427e6828a4ecc45111c3123d2fe727fd92c18`. Compare was 149 ahead / 0 behind, with merge base exactly equal to master. The manual rebase is structurally complete; no rebase correction was needed.
+- The 149 branch-only commits all carry the exact required trailer `Signed-off-by: Enrico Weigelt, metux IT consult <info@metux.net>`. Re-audit after the two new implementation commits: 151/151 branch-only commits have that exact trailer.
+- Source-level recovery checks confirm the formerly missing work is now present: DRI2's registration guard in `DRI2InvalidateDrawableBuffersAll()`; IRIS screen/window private-key lifecycle guards; CPU RGB→BT.2020 matrix and Bradford reference; RGB range normalization and transfer decode; duplicate-primary and xy-simplex validation; and exact-head CI artifact retention. The earlier 2026-12-07 missing-tail warning is superseded by this verified owner-rebased state.
+- Exact-head push run `48287750417` for pre-implementation HEAD `70c427e` was queued at last poll; it is not used as evidence for the implementation commits below.
+
+### CPU packed-pixel reference decode
+
+- Added `IrisColorDecodePackedPixelReference()` in `Xext/iris/iris_color.c` / `.h`, commit `9335fb3c4bcda2581fd300dc16051bfc19aa6aab`.
+- It extracts packed native-word RGB channels, normalizes Full/Studio-Swing range, decodes Linear/sRGB/PQ, applies the source-to-linear-BT.2020/D65 Bradford matrix, applies the relative-white policy for relative-light sources (PQ remains absolute), and returns premultiplied working-space RGB with linear alpha.
+- Alpha handling follows the approved domain rules: encoded-premultiplied is unpremultiplied before transfer decoding; linear-premultiplied is unpremultiplied after decoding; zero-alpha returns zero RGB. Alpha uses Full Range independently of the RGB code range. XYZ packed sources are deliberately rejected by this RGB helper. Output remains unchanged on failure.
+- Added reference tests for straight/encoded-premultiplied/linear-premultiplied alpha, zero alpha, Studio-Swing, relative-white scaling, absolute PQ, no-alpha RGB, and unchanged output on invalid input.
+- Follow-up commit `80d250b576be9028de6a1ed933502c28bc92995e` moves channel-layout reads after format validation and adds integrated 10-bit Studio-Swing nominal-white and superwhite tests.
+- Both commits carry the full company sign-off. Current branch HEAD is `80d250b576be9028de6a1ed933502c28bc92995e`; compare is 151 ahead / 0 behind master. No PR was opened.
+- Exact-head push run `48289278121` is queued (19 jobs queued, no failures at last poll; push-event Signed-Off-By job skipped). No local build/test is claimed; wait for this run before treating the new reference code as validated.
+
+### Remaining implementation boundary
+
+- This is CPU reference groundwork only. The modesetting backend currently registers the GLAMOR queue-drain callback but not an IRIS snapshot processor; no production pixel conversion or FP16 presentation path is enabled. Keep `IRIS_SURFACE_CAP_REQUIRED` closed.
+- Next implementation slice after CI: build the GLAMOR shader path against this CPU reference and wire it to the IRIS snapshot processor, with explicit runtime renderability checks and failure-safe lifecycle. Do not expose the Surface capability until queue ordering, producer completion, consumer release, and physical lifetime all pass end-to-end tests.
+- Wire ABI / Present metadata request details remain separately gated by the current spec; this work does not change the protocol.
+- Fleet/Wormhole action tools are not exposed in this ChatGPT runtime. No ship dispatch or Wormhole message is claimed.
