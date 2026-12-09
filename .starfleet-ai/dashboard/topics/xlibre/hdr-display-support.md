@@ -1424,3 +1424,13 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Exact-head push run `48363078330` exists for `d0a8c9c3...`; it was queued at the last check. No local build/test claimed. Superseded runs `48362082461` and `48362677644` were cancelled and provide no validation.
 - Reviewed the pageflip physical-completion/retirement call sites and helper tests. They preserve pending target FBs, validate stream+sequence identity, query live CRTC/plane scanout before FB removal, and fail closed on query failure. No pageflip code was changed in this continuation.
 - Current remaining integration gaps: direct DIX ClientStateRetained/Gone tests, injected Xtrans partial-FD-send failure tests, and a snapshot-processor call path that actually uses GLAMOR export/producer-fence and strict release-fence helpers. No BufferReady event, wire request handlers/ABI, Present metadata changes or real compositor consumer. `IRIS_SURFACE_CAP_REQUIRED` remains closed.
+
+
+## 2026-12-09 — CI compile fixes after Meson compatibility
+
+- Live Xserver branch `feature/hdr-color-management`: `466b0c44dd3974e964454e9eadad67cefa92f948`; master: `39e7d42a43e42f8a0f1a39ef39856afe67a50904`; compare: 223 ahead / 3 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge; PR #4240 untouched; no PR targets the branch.
+- Commit `d0a8c9c3` fixes the Meson 0.61 compatibility problem by using TAP protocol for optional EGL shader profiles and emitting per-profile TAP skips; no Meson minimum bump.
+- Exact-head run `48363078330` got through Meson configuration and exposed two compile errors across platform builds: `test/iris-color.c` used `NULL` without `<stddef.h>`, and `glamor/glamor.c` called `glamor_hdr_fini()` without including its declaration. Commit `466b0c44` adds those two includes.
+- Exact-head run `48363971787` exists for `466b0c44...` and was pending at the last check. The previous run was superseded by the new push; no successful build/test result yet and no local build/test claimed.
+- The synchronous modesetting snapshot processor and GLAMOR transform/export/fence callbacks are present in source. Normal Surface work is still gated by `IRIS_SURFACE_CAP_REQUIRED`; there is no usable compositor consumer, BufferReady/request wire ABI, or Present metadata implementation.
+- Remaining integration-test gaps: actual DIX ClientStateRetained/Gone callback coverage and injected Xtrans partial-FD-send failures; full producer/consumer physical-lifetime validation still needs a real compositor.
