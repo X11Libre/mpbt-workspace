@@ -1336,3 +1336,12 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Still absent: FD transport call site, BufferReady notification, generation-ID lookup/notification lifetime, wire handlers, disconnect reclamation proof, real compositor and end-to-end tests. The prepare API currently acquires only the current Surface generation; fix generation retention/lookup before protocol integration. `IRIS_SURFACE_CAP_REQUIRED` remains closed.
 - No PR opened; #4240 untouched. No Wormhole message or ship acknowledgement claimed.
 
+
+
+## 2026-12-09 — quarantine destruction and teardown
+
+- Xserver `feature/hdr-color-management`: `1c62b8c4203bb18df87e9055d88ac1618aedfe22`; 194 ahead / 1 behind master `7e2797482f9906c230ae2ddc7b1b3b4a9a917815`, merge base `aa4ec993599ece741d3d51e38a653390971a4706`.
+- Added backend safe-destroy callback. Modesetting destroys the producer GLAMOR HDR texture/FBO; exported DMA-BUF FDs retain the backing allocation independently, and the allocation is never reused. This is destruction, not a claim that the consumer GPU has completed.
+- Client Retained/Gone and screen teardown quarantine leases, then invoke safe producer-object destruction. Successful destruction marks the Generation destroyed and releases the Lease reference; future acquire rejects it and final unref avoids double-destroy. Failed destruction leaves the lease quarantined and teardown fail-closed.
+- Exact-head CI run `48322852022`: 19 jobs queued, sign-off check skipped on push; no compile/test result yet.
+- Still missing: generation lookup/notification lifetime (PrepareAcquire currently only accepts current generation), FD transport, BufferReady/wire handlers, focused tests and real compositor validation. Capability gate remains closed.
