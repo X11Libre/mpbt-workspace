@@ -1443,3 +1443,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Exact-head CI run `48364430711` is queued for `b9da439c...`; no successful build/test result yet and no local build/test claimed.
 - The Meson TAP compatibility fix (`d0a8c9c3`) and glamor/color-test include fixes (`466b0c44`) remain in branch history.
 
+
+
+## 2026-12-09 — GLAMOR HDR shader declaration fix
+
+- Live Xserver branch `feature/hdr-color-management` HEAD: `a29e53dfd02307096ae4c892f239f5c9643e30c9`; master: `39e7d42a43e42f8a0f1a39ef39856afe67a50904`; comparison remains 224 ahead / 3 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge; no PR targets this branch; #4240 remains untouched.
+- Exact-head run `48364430711` for `b9da439c` was cancelled after partial execution. macOS completed successfully. Arch and RHEL failed compiling `glamor/glamor_fbo.c`: all four `glamor_hdr_*_shader_{es,gl}` source arrays were undeclared. The cause was a missing direct include of the private `glamor/glamor_hdr_shader.h`; the shader strings are defined there and should not rely on transitive includes.
+- Commit `a29e53df` adds `#include "glamor/glamor_hdr_shader.h"` next to the existing GLAMOR HDR private header include. Commit has the full company Signed-off-by trailer.
+- New exact-head push run `48366583281` exists and is queued. No successful validation for this commit yet; no local build/test claimed.
+- The previous CI failures were the same direct-header omission on two independent distributions, not separate platform-specific defects. Continue checking all compile targets for further missing direct declarations.
