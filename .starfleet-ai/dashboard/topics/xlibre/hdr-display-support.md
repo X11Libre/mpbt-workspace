@@ -1198,3 +1198,41 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Next implementation slice after CI: build the GLAMOR shader path against this CPU reference and wire it to the IRIS snapshot processor, with explicit runtime renderability checks and failure-safe lifecycle. Do not expose the Surface capability until queue ordering, producer completion, consumer release, and physical lifetime all pass end-to-end tests.
 - Wire ABI / Present metadata request details remain separately gated by the current spec; this work does not change the protocol.
 - Fleet/Wormhole action tools are not exposed in this ChatGPT runtime. No ship dispatch or Wormhole message is claimed.
+
+
+## 2026-12-09 — GLAMOR HDR transform and IRIS snapshot processor groundwork
+
+### Live branch state
+
+- Xserver branch `feature/hdr-color-management` HEAD: `d09d16846a11c0a741b6341d239d33b80eee8f4a`.
+- Xserver master: `abdf027c23e18d178133cdab794a559bcc91cc10`; compare: 166 ahead / 0 behind, merge base exactly current master.
+- Merge commit `226ba47cdc1262c769bee991c2937965fa84dbf8` reconciles the one intervening master workflow commit with the branch's existing exact-head CI artifact/logging changes.
+- Exact-head push run `48296265182` is queued. No local build/test is claimed; work continues independently of CI.
+- No PR targets this branch. PR #4240 remains untouched.
+- The pre-existing 151 branch-only commits had previously been audited as 151/151 with the exact company sign-off. Every commit authored in this continuation also includes that trailer.
+
+### GLAMOR GPU transform
+
+- Added an RGBA16F FBO target and GL 3.0 / GLES 3.0 shader transform. The shader performs RGB Full/Studio-Swing normalization, Linear/sRGB/PQ transfer decoding, Bradford source-to-working matrix conversion, relative-white scaling, and straight / encoded-premultiplied / linear-premultiplied alpha handling.
+- Output is linear BT.2020/D65, 203 cd/m² reference-scale, premultiplied RGBA16F. PQ is absolute and bypasses the relative-light policy; Linear/sRGB use the IRIS policy getter (v1 default 203 cd/m²).
+- GLES renderability is gated on `GL_EXT_color_buffer_float` or ES 3.2 core. The source layout validator checks the actual GLAMOR internal format, upload format/type and Pixman layout; only RGB565, XRGB8888, RGB10_A2 and ARGB8888 are accepted.
+- The shader program/VAO/VBO are cached per GLAMOR screen rather than recompiled per generation. Output-target count is tracked and asserted zero at GLAMOR teardown. GL state, split read/draw FBO bindings and sample/rasterizer state are restored around the transform.
+
+### IRIS / modesetting integration
+
+- Modesetting registers the snapshot processor after registering the GLAMOR queue-drain callback.
+- The processor validates explicit parametric RGB metadata and supported native texture layouts, builds the Bradford matrix, allocates the FP16 target, runs the transform synchronously (`glFinish()`), completes the producer and publishes an immutable `IrisFrameGeneration`.
+- Added a read-only IRIS rendering-policy getter for the server-wide 203 cd/m² default. There is not yet a runtime setter or session configuration path.
+- The processor currently rejects implicit legacy sRGB descriptions, XYZ/PCS, HLG and unknown/custom layouts. The shader path is not yet exposed to clients/compositors.
+
+### Capability and protocol gates
+
+- `IRIS_SURFACE_CAP_REQUIRED` remains closed. Registering the processor does not advertise or enable the Surface capability.
+- No compositor-facing consumer integration exists yet, and no end-to-end test proves consumer release/fence ordering or physical buffer lifetime. Queue drain and synchronous producer completion are implemented; consumer release remains unproven.
+- No wire ABI or Present metadata changes were made. Keep those gates closed.
+- Next: shader/reference parity and GL/GLES runtime tests; compositor consumer pin/release integration and lifetime tests; runtime rendering-policy control/republication; then revisit implicit sRGB/XYZ/HLG coverage.
+
+### Coordination and evidence
+
+- No local build/test is claimed. Exact-head CI is queued, not passed.
+- No Wormhole mail was published and no ship acknowledgement is claimed; this ChatGPT runtime has no Comms action surface.
