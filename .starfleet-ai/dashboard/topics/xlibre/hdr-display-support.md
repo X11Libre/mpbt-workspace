@@ -1413,3 +1413,5 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 **Latest lease-state follow-up:** HEAD `67a5b29baa3bd6349194296ce7b11c998ab325d3` hardens quarantine if a terminal lease record is unexpectedly retained. Exact-head CI run `48349719563`: 19 build/test/ABI jobs queued. All six new commits in this continuation have the full company sign-off trailer. Branch is 219 ahead / 2 behind master; no PR/rebase.
 
 **Latest checkpoint:** HEAD `0ed4e28b458a2b3df4090d1e7e2e6a5532b04130` (220 ahead / 2 behind master). Added a defensive test that a terminal lease unexpectedly retained during Context destruction is quarantined. Exact-head CI run `48350125013`: 19 build/test/ABI jobs queued; no local build/test claimed.
+
+**Client-disconnect hardening:** HEAD `ac52f2adb49cd8b1fbcfbff093e4662a3e7e90b1` rejects null/zero lease lookups and clears a disconnected ClientPtr from quarantined leases when backend destruction fails, preventing pointer-address reuse from aliasing an old lease. Exact-head CI run `48350363515`: 19 build/test/ABI jobs queued; no local build/test claimed. Branch 221 ahead / 2 behind master.
