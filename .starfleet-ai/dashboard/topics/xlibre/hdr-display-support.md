@@ -1355,3 +1355,13 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 
 
 FD ownership refinement: IRIS must call `WriteFdToClient(..., FALSE)` because the pending Lease retains local FD ownership and closes those descriptors in Commit/Abort. Passing `TRUE` would transfer close ownership to Xtrans and make Lease cleanup double-close stale descriptor numbers. DRI3's `TRUE` pattern is not copied verbatim.
+
+
+## 2026-12-09 — bounded pending-generation registry
+
+- Xserver `feature/hdr-color-management` HEAD `1e41565bf4b12c97aea4f0b5c87c344cb9519717`; master `fc40e9e5e5b59fa8b64a6995170b20a38ab45fe5`; 196 ahead / 2 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. Master-only commits: `7e279748` (`dix: use bool in rpcbuf`) and `fc40e9e` (built-in module loader); no rebase.
+- Commits `3c6e525b866de44f606284b4c75f413c8612a1cb` and `1e41565bf4b12c97aea4f0b5c87c344cb9519717` add a Context-owned pending-generation registry and lookup by Surface incarnation + context-wide generation number. `PrepareAcquire` accepts any pending generation, not just current Surface pointer.
+- Pending unacquired history is bounded to two generations per Surface. Publish prunes oldest; successful commit removes it from pending while the Lease reference persists; definite abort retains it for retry; partial/unknown publication removes and quarantines. Suspend/revoke and Context destruction drop pending refs.
+- ClientStateRetained/Gone now destroys all owned Context resources first, ensuring the exclusive screen claim is released even under close-down-retain. Then outstanding leases are quarantined and producer objects safely destroyed.
+- Exact-head CI run `48328459599`: 19 build/test jobs queued, signoff check skipped; no compile/test result yet.
+- Still no BufferReady/wire requests or client-visible stale-generation semantics. Add focused tests for queue eviction, identity lookup/refcount, abort/retry, Context destroy and retained disconnect. Capability gate remains closed.
