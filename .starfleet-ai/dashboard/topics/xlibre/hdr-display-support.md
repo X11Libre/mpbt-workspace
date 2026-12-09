@@ -1345,3 +1345,10 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Client Retained/Gone and screen teardown quarantine leases, then invoke safe producer-object destruction. Successful destruction marks the Generation destroyed and releases the Lease reference; future acquire rejects it and final unref avoids double-destroy. Failed destruction leaves the lease quarantined and teardown fail-closed.
 - Exact-head CI run `48322852022`: 19 jobs queued, sign-off check skipped on push; no compile/test result yet.
 - Still missing: generation lookup/notification lifetime (PrepareAcquire currently only accepts current generation), FD transport, BufferReady/wire handlers, focused tests and real compositor validation. Capability gate remains closed.
+
+
+## 2026-12-09 — DIX/Xtrans FD transport audit
+
+- Confirmed current Xserver DRI3 transport uses `WriteFdToClient(client, fd, do_close)` for one server-to-client FD per call, before the ordinary reply; client receive uses `SetReqFds(client, N)` plus repeated `ReadFdFromClient(client)` calls.
+- Multi-FD IRIS replies must preserve FIFO order and reuse this existing transport. Any attempted send failure is ambiguous/partial and must call `IrisFrameGenerationAbortAcquire(..., true)`; only a definite pre-send failure can use non-partial abort. Queue the descriptor-bearing reply after all FD sends and commit only after reply operation succeeds. If reply publication fails after FD sends, quarantine.
+- Read-only audit only; no Xtrans/DIX/DRI3 or wire ABI changes.
