@@ -1452,3 +1452,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Commit `a29e53df` adds `#include "glamor/glamor_hdr_shader.h"` next to the existing GLAMOR HDR private header include. Commit has the full company Signed-off-by trailer.
 - New exact-head push run `48366583281` exists and is queued. No successful validation for this commit yet; no local build/test claimed.
 - The previous CI failures were the same direct-header omission on two independent distributions, not separate platform-specific defects. Continue checking all compile targets for further missing direct declarations.
+
+
+## 2026-12-09 — HDR transform GL state isolation
+
+- Branch `feature/hdr-color-management` advanced to `7a3fdf9ca779d4b11e235a9b7a2b67446456515c` (parent `a29e53dfd02307096ae4c892f239f5c9643e30c9`); master remains `39e7d42a43e42f8a0f1a39ef39856afe67a50904`. Comparison remains 224 ahead / 3 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. No rebase/merge; no PR; #4240 untouched.
+- Commit `a29e53df` added the missing direct include `glamor/glamor_hdr_shader.h` after Arch and RHEL both failed with undeclared HDR shader source arrays in `glamor_fbo.c`.
+- Further GL state audit found a real isolation gap: the normal GLAMOR GX ALU path enables desktop `GL_COLOR_LOGIC_OP`, and the HDR transform previously neither disabled nor restored it. Commit `7a3fdf9c` now saves the desktop enable state, disables logic ops for the HDR draw, and restores the previous state. The code is guarded for GLES, where color logic operations do not exist. This prevents prior GX operations from corrupting transformed RGBA16F pixels.
+- Exact-head push run `48366848029` exists for `7a3fdf9c...` and is queued. Run `48366583281` for the preceding include-only commit was superseded by this push; it was queued and is not validation. No successful build/test result yet and no local build/test claimed.
+- No other HDR GL state issue confirmed in this review. Continue with the current exact-head build, then revisit the remaining integration test gaps; keep `IRIS_SURFACE_CAP_REQUIRED` closed.
