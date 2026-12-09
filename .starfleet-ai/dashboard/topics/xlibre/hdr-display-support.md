@@ -1236,3 +1236,12 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 
 - No local build/test is claimed. Exact-head CI is queued, not passed.
 - No Wormhole mail was published and no ship acknowledgement is claimed; this ChatGPT runtime has no Comms action surface.
+
+
+## 2026-12-09 — optional GL/GLES shader compile test
+
+- Extracted the production HDR vertex/fragment shader sources into shared `glamor/glamor_hdr_shader.h`; GLAMOR and the test compile the exact same strings.
+- Added optional `test/glamor-hdr-shader.c`, registered when GLAMOR and libepoxy are available. It uses surfaceless EGL where possible, falls back to the default display, and compiles/links both desktop GL 3.0 and GLES 3.0 variants. Environments without either usable profile skip with return code 77.
+- This is compile/link coverage only; it does not yet compare rendered FP16 pixels against `IrisColorDecodePackedPixelReference()`.
+- New Xserver HEAD: `45c2e9d4a6efb45595d764ef73ab44cc30547e97`; compare: 168 ahead / 0 behind master `abdf027c23e18d178133cdab794a559bcc91cc10`.
+- Exact-head push run `48297055636` is pending. No local build/test is claimed.
