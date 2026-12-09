@@ -1282,3 +1282,12 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Latest exact-head CI push run: `48308989576`, queued. Work continues independently of CI; no local build/test is claimed.
 - The EGL shader parity test now reads from the actual test FBO (both read and draw bindings), and its RGB comparison tolerance accounts for RGBA16F quantization at the 10,000 cd/m² PQ endpoint.
 - Current Xserver HEAD: `4af65f136e0c9e5b04a955dfa5460f600542f53d`.
+
+
+## 2026-12-09 — 10-bit PQ Studio-Swing boundary parity
+
+- Extended the GPU/CPU parity test to run 10-bit Studio-Swing input through both Linear and PQ transfer paths.
+- Added 10-bit PQ superblack (code 0) and superwhite (code 1023) cases. This verifies the affine Studio-Swing normalization remains unclamped and that only the PQ EOTF input is clamped to [0,1], as required by the owner-approved range semantics.
+- The FP16 comparison tolerance is magnitude-aware to account for half-float quantization at the 10,000 cd/m² PQ endpoint.
+- Current Xserver HEAD: `7a3feb1ae9da4ed853371a7485fdb7eec9d72626`; 181 ahead / 0 behind master `aa4ec993599ece741d3d51e38a653390971a4706`.
+- Exact-head push run `48309238437` is queued. No local build/test is claimed; continue independently of CI.
