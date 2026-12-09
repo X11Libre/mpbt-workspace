@@ -1373,3 +1373,6 @@ FD ownership refinement: IRIS must call `WriteFdToClient(..., FALSE)` because th
 - Added `IrisFrameGenerationSendAcquireFDs()`: sends object FDs by object index, then producer fence, using `WriteFdToClient(..., FALSE)` so the Lease retains local FD ownership. Commit is refused unless every FD send succeeded. Failed send removes pending lookup and quarantines immediately; reply-publication failure after sends must abort and quarantine. Context-revoked sends are rejected.
 - Exact-head CI lookup for `cbf6ea35...` currently has no run/status. Previous run `48329280598` was for pre-finalization head `990b3558...`, with 19 build/test jobs queued and signoff check skipped. No local build/test claimed.
 - No wire handlers/ABI; helper order is internal only. Capability gate remains closed.
+
+
+Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarantines immediately if Commit follows successful FD sends but the Context/pending registry reference has disappeared. This avoids leaving a PREPARED lease after descriptors may have reached the client. Exact-head CI lookup currently has no run/status; previous run `48329280598` covers only `990b3558...`.
