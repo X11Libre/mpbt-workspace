@@ -1272,3 +1272,13 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - Spec §§30.3 and 30.11–30.12 still describe proposal-only provider/consumer architecture and explicitly do not authorize implementation. Do not invent a wire ABI, compositor role, descriptor/fence ownership or release protocol. Obtain an explicit owner decision before starting that slice.
 - The full `IRIS_SURFACE_CAP_REQUIRED` gate remains closed; no Present metadata or wire ABI changes.
 - Next: use exact-head CI results to fix compiler/runtime issues; add more packed-format and fallback coverage; seek owner decision on the consumer API/transport; decide whether runtime relative-white policy controls are required.
+
+
+## 2026-12-09 — second master refresh and cursor-plane guard
+
+- Xserver master advanced to `aa4ec993599ece741d3d51e38a653390971a4706` with the modesetting cursor-plane offscreen guard.
+- Applied that master change to the HDR branch and created merge commit `4af65f136e0c9e5b04a955dfa5460f600542f53d`, preserving the existing HDR/physical-retirement modifications in `drmmode_display.c` and `drmmode_display.h`.
+- Verified the branch is now 180 ahead / 0 behind, merge base exactly current master.
+- Latest exact-head CI push run: `48308989576`, queued. Work continues independently of CI; no local build/test is claimed.
+- The EGL shader parity test now reads from the actual test FBO (both read and draw bindings), and its RGB comparison tolerance accounts for RGBA16F quantization at the 10,000 cd/m² PQ endpoint.
+- Current Xserver HEAD: `4af65f136e0c9e5b04a955dfa5460f600542f53d`.
