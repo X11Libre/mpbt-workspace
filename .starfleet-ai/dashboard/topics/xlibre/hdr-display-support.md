@@ -1245,3 +1245,30 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 - This is compile/link coverage only; it does not yet compare rendered FP16 pixels against `IrisColorDecodePackedPixelReference()`.
 - New Xserver HEAD: `45c2e9d4a6efb45595d764ef73ab44cc30547e97`; compare: 168 ahead / 0 behind master `abdf027c23e18d178133cdab794a559bcc91cc10`.
 - Exact-head push run `48297055636` is pending. No local build/test is claimed.
+
+
+## 2026-12-09 — numerical GL/GLES shader parity and master refresh
+
+### Branch and CI
+
+- Xserver branch `feature/hdr-color-management` HEAD: `88f70ec998ddae579b4fe0a2aeeb899afe1f9ccc`.
+- Current master: `c6a54fa8503d72211c68db20e5d923e3edcf71c0`; compare is 177 ahead / 0 behind, merge base exactly current master.
+- Master advanced by one request-byte-swap cleanup commit while this work was active. Merged it with `72467c337a4aa313c3a671503d6a8221bf95afa2`; no conflict and branch is now current.
+- Exact-head push workflow run `48308221455` is queued. Per owner instruction, implementation continues without waiting for CI. No local build/test is claimed.
+- Every commit authored in this continuation carries the exact company sign-off trailer. The previously audited 151-commit base range remains unchanged.
+
+### Numerical shader/reference tests
+
+- The optional EGL test now links the production CPU reference implementation `Xext/iris/iris_color.c`.
+- It compiles and links the same production shader strings used by GLAMOR for desktop GL 3.0 and GLES 3.0.
+- Where RGBA16F rendering is available, it draws 1x1 source pixels through the real fragment shader, reads the FP16 target back, and compares all four channels against `IrisColorDecodePackedPixelReference()`.
+- Cases cover sRGB straight alpha, encoded-premultiplied and linear-premultiplied alpha, zero alpha, ignored alpha, 8-bit Studio-Swing, 10-bit Studio-Swing nominal white and superwhite, PQ and PQ superwhite, and relative-light white policy at 100 cd/m².
+- The 10-bit case uses a 32-bit RGB10_A2 packed word and a floating-point source texture with normalized 10-bit sample values.
+- If an EGL profile is unavailable, that profile skips. If its FP16 target is not renderable, shader compile/link remains covered and pixel parity is explicitly reported as skipped. This still needs actual CI execution.
+
+### Review boundary / next steps
+
+- The current processor and GLAMOR transform remain groundwork; no DMA-BUF export or compositor consumer is implemented.
+- Spec §§30.3 and 30.11–30.12 still describe proposal-only provider/consumer architecture and explicitly do not authorize implementation. Do not invent a wire ABI, compositor role, descriptor/fence ownership or release protocol. Obtain an explicit owner decision before starting that slice.
+- The full `IRIS_SURFACE_CAP_REQUIRED` gate remains closed; no Present metadata or wire ABI changes.
+- Next: use exact-head CI results to fix compiler/runtime issues; add more packed-format and fallback coverage; seek owner decision on the consumer API/transport; decide whether runtime relative-white policy controls are required.
