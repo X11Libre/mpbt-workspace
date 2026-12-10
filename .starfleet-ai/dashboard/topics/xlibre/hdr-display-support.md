@@ -1597,3 +1597,14 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - #4541 remains open on master, head 0fd74f7b, two commits including the already-merged errno include; effective diff is only os/Xtranssock.c. PR-event Build X servers/auto-merge check passed; foreign push passed. Push run 48561140863 attempt 4 has MinGW32 queued and other jobs cancelled; reruns are blocked with 403 while the run is active.
 - #4542 remains open, one commit 768e5a9a, based on master 4852d147 (two commits behind current master, with disjoint paths). Main, foreign, and PR-event CI runs are queued.
 - Static reviews of #4541 FD ownership callers and #4542 explicit DRM-FD ownership found no new defect. No code change, rebase or merge in this continuation. Capability gate remains closed; real-compositor validation remains required.
+
+
+## 2026-12-10 after 16:38 UTC — refreshed HDR and PR checkpoint
+
+- Current master: b4c4772d584f4a1e52342e83ec8d31225d80da33; HDR branch HEAD unchanged at 0d899e748d8c0109cf9f7c96c96a0680c6987759, 242 ahead / 6 behind. Six master-side commits are CI gate/workflow/docs, kdrive fake, fbdevhw and Xtrans include changes; no HDR source overlap. No rebase while exact-head CI remains pending.
+- HDR push run 48560658192: 21 success, 1 skipped, 8 Ubuntu driver jobs queued; SDK, all core builds, platform jobs, ASan and ABI are green. Foreign architectures 48560658045 passed.
+- #4540 merged; its separate push run 48560449943 still has eight driver jobs queued, other jobs green.
+- #4541 head 0fd74f7b remains open with two commits but only os/Xtranssock.c in its effective diff. Main run 48561140863 attempt 4: 7 success, 14 cancelled, 1 MinGW queued; reruns previously returned 403 while active. PR event Build X servers/old unit-test and foreign push passed. Rebase/squash to one commit after run settles.
+- #4542 remains one commit 768e5a9a, diff only driver.c/driver.h. Main run 48583478156 has 13 queued jobs; foreign run 48583478098 cancelled; PR Signed-Off and old unit-test workflow queued. Master b4c4772d made unit tests manual-only, not a PR gate. Rebase after current CI checkpoint and rerun exact head.
+- DIX ClientState audit confirmed Retained then possibly Gone. On a destroy_buffer failure at Retained, IRIS clears lease owner and therefore won't retry at Gone; lease stays quarantined for screen-unregister retry. Current modesetting destroy callback always succeeds; no reproduced current-driver defect. Integration test gap remains for actual DIX callback sequence. No code changes.
+- #4240 remains untouched for team review; capability gate remains closed; no wire ABI/BufferReady/Present metadata work; no merge.
