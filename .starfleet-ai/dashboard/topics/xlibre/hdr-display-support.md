@@ -1547,3 +1547,8 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Signed-off commits 39a0ca8d and 2bab350f; current HEAD 2bab350fa8d5fe619968e2f7b11114497a647ab7; master 13788adac4baf3514c45cd6d443bfc8bc94af98a; 243 ahead / 6 behind.
 - New exact-head CI run 48555760376 pending; no job result at first poll. No rebase/PR/merge; #4240 untouched; capability gate closed.
 - Six master commits reviewed: Hurd job was moved from build-xserver.yml into build-qemu.yml; retain this migration, not duplicate it. New master workflow also has content-addressed Ubuntu/Gentoo deps images, SDK/driver pipeline and RHEL/Alpine jobs. Reconcile workflow rather than blindly cherry-picking old branch jobs.
+
+
+2026-12-10 — follow-up style correction:
+- Commit 97d80565 adds braces to the nested Xtrans receive error check; latest branch HEAD 97d80565cacab7a73318de7c97e31dabcd5c7743, master 13788adac4baf3514c45cd6d443bfc8bc94af98a; 244 ahead / 6 behind.
+- Exact-head CI run 48556143454 is pending; Cygwin in progress at latest poll and remaining matrix jobs queued. Run 48555760376 for 2bab350f was superseded/cancelled. No completed validation yet.
