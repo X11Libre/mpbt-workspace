@@ -1552,3 +1552,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 2026-12-10 — follow-up style correction:
 - Commit 97d80565 adds braces to the nested Xtrans receive error check; latest branch HEAD 97d80565cacab7a73318de7c97e31dabcd5c7743, master 13788adac4baf3514c45cd6d443bfc8bc94af98a; 244 ahead / 6 behind.
 - Exact-head CI run 48556143454 is pending; Cygwin in progress at latest poll and remaining matrix jobs queued. Run 48555760376 for 2bab350f was superseded/cancelled. No completed validation yet.
+
+
+## 2026-12-10 continuation
+
+- Current xserver branch HEAD: `75e0ddd4cb9921afcfe2f115049674ef55442464`; master: `13788adac4baf3514c45cd6d443bfc8bc94af98a`.
+- Exact-head CI run [48557700560](https://github.com/X11Libre/xserver/actions/runs/48557700560) is queued. Previous run [48556143454](https://github.com/X11Libre/xserver/actions/runs/48556143454) failed macOS because standalone IRIS test targets lacked the xorgproto include dependency for `X11/Xfuncproto.h`; commit `75e0ddd4` adds `xproto_dep` to both test targets. Previous RHEL 10, Alpine and ASan jobs passed; ABI check was cancelled by superseding push.
+- Static review of Xtrans receive FD handling found no further issue: full ancillary buffer size, fail-closed on `MSG_CTRUNC`, closes delivered FDs on truncation/queue failure, and restores errno. Deterministic allocator-failure integration coverage remains outstanding.
+- Four IRIS color helper exports are additive private module symbols for separately loaded modesetting; no struct layout or NVIDIA-facing data ABI changed. Confirm ABI CI before acceptance.
+- No rebase/merge or PR creation; PR #4240 untouched. Capability gate remains closed; no wire ABI/Present metadata changes.
