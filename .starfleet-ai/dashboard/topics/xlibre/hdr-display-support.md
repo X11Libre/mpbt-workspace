@@ -1618,3 +1618,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - #4542 remains open, one commit at `768e5a9ac23f33d447750b1ae27750977adf41bb`, effective diff `driver.c` / `driver.h`; PR-event Build X servers [48583495336](https://github.com/X11Libre/xserver/actions/runs/48583495336) passed. Main push [48583478156](https://github.com/X11Libre/xserver/actions/runs/48583478156): 20 success, 1 skipped, 1 queued (SDK image). Foreign push [48583478098](https://github.com/X11Libre/xserver/actions/runs/48583478098): Hurd queued, QEMU-user skipped. No failure observed.
 - Important overlap confirmation: `os/Xtranssock.c` in the HDR branch is byte-identical to #4541 head (same Git blob `bf4b23775bafa93eb30136865ce34897f91798ca`). Once #4541 merges, rebasing HDR should naturally drop this duplicate generic change; wait for #4541 completion before rebasing. #4542 paths do not overlap HDR's modesetting changes, but its base is behind current master; keep its one-commit state intact until exact-head CI completes.
 - No source edits, rebases, merges or PR mutations. No local builds were run. `IRIS_SURFACE_CAP_REQUIRED` remains disabled; #4240 untouched; no HDR wire ABI / BufferReady / Present metadata work.
+
+
+## 2026-12-10 18:15Z — HDR parallel work (no rebase)
+
+- Owner directive: continue implementation on `feature/hdr-color-management` in parallel; defer rebase until all relevant generic PRs have merged. Do not rebase the HDR branch in the interim.
+- HDR branch advanced to `6cd6c7cacc4c140b884323bfb4ab8fd7508d0a08`: added 8-bit sRGB Studio-Swing shader parity and 10-bit Studio-Swing black/mid-code checks for both linear and PQ in `test/glamor-hdr-shader.c`. Full Signed-off-by trailer included.
+- Exact-head push runs [48613474456](https://github.com/X11Libre/xserver/actions/runs/48613474456) and [48613474443](https://github.com/X11Libre/xserver/actions/runs/48613474443) queued at first poll; 13 main-build jobs queued. No validation result yet and no local build claimed.
+- Read-only review of GLAMOR transform GL-state handling, EGL fence ownership, modesetting snapshot production/export and DIX client-state lease cleanup found no new concrete defect. Actual DIX callback integration testing remains open; do not invent a test hook without a real callback/resource harness.
+- Capability gate remains closed; no wire protocol/Present metadata work, PR, rebase or merge. #4240 remains untouched.
