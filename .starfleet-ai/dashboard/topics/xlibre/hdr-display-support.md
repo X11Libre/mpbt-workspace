@@ -1561,3 +1561,11 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Static review of Xtrans receive FD handling found no further issue: full ancillary buffer size, fail-closed on `MSG_CTRUNC`, closes delivered FDs on truncation/queue failure, and restores errno. Deterministic allocator-failure integration coverage remains outstanding.
 - Four IRIS color helper exports are additive private module symbols for separately loaded modesetting; no struct layout or NVIDIA-facing data ABI changed. Confirm ABI CI before acceptance.
 - No rebase/merge or PR creation; PR #4240 untouched. Capability gate remains closed; no wire ABI/Present metadata changes.
+
+
+## 2026-12-10 follow-up — macOS green and upstream drift refreshed
+
+- Branch HEAD `75e0ddd4cb9921afcfe2f115049674ef55442464`; exact-head CI [48557700560](https://github.com/X11Libre/xserver/actions/runs/48557700560) has macOS success, including `iris-color` test pass. Ubuntu Valgrind/debug, FreeBSD and Cygwin were in progress at last poll; ABI and remaining platform jobs queued.
+- Master comparison now 245 ahead / 7 behind; merge base remains `aa4ec993599ece741d3d51e38a653390971a4706`.
+- Workflow delta is broader than Hurd relocation: master now gates Ubuntu jobs on the content-addressed deps image, runs them in that container, adjusts fork-PR behavior and stages ABI builds inside the image. Branch still uses per-runner apt/cache setup and carries Hurd in build-xserver. Keep branch debug artifacts and Hurd relocation during later integration. No rebase or manual workflow replacement attempted.
+- Xtrans private static queue has no existing standalone test harness. No brittle production allocation hook added solely for allocator-failure testing.
