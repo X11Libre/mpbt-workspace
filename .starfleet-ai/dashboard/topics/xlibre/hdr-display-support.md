@@ -1538,3 +1538,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Six master-only commits reviewed: no HDR source overlap with rpcbuf/loader/DIX changes, but the CI workflow overlap is substantial. Branch Hurd build and Ubuntu-debug artifacts must be retained while integrating master Alpine/Gentoo/RHEL and other CI changes; no blind rebase.
 - Static Xtrans receive-path issue identified for next patch: ancillary buffer uses `CMSG_SPACE` but `msg_controllen` only `CMSG_LEN`; no `MSG_CTRUNC` handling; receive-queue allocation failure closes an FD but still reports a successful data read. Make read fail closed on truncation/queue failure, after current CI finishes to avoid cancelling it.
 - No local build/test claimed; no rebase/PR/merge; #4240 untouched; `IRIS_SURFACE_CAP_REQUIRED` remains closed.
+
+
+2026-12-10 — IRIS symbol export and Xtrans receive correction:
+- Run 48553183404 for 8bb07572 exposed undefined symbol IrisPackedPixelFormatValidateColorDescription; Ubuntu otherwise passed 46/47 tests, including shader tests, unit tests and XTS. ABI, ASan, Cygwin, DragonFlyBSD, macOS, Arch and Ubuntu Valgrind passed. Only the modesetting dynamic symbol test failed in Ubuntu.
+- Audited all IRIS functions used by modesetting and exported the four cross-module color helpers in Xext/iris/iris_color.h: IrisColorDescriptionValidate, IrisPackedPixelFormatValidateColorDescription, IrisPackedPixelFormatValidateAlphaMode, and IrisColorTransformBuildRgbToRgb.
+- Xtrans receive now advertises the full ancillary buffer size, rejects MSG_CTRUNC, and fails the read if an FD cannot be queued; descriptors from the failing and subsequent SCM_RIGHTS entries are closed, and previously queued descriptors are reclaimed during connection teardown.
+- Signed-off commits 39a0ca8d and 2bab350f; current HEAD 2bab350fa8d5fe619968e2f7b11114497a647ab7; master 13788adac4baf3514c45cd6d443bfc8bc94af98a; 243 ahead / 6 behind.
+- New exact-head CI run 48555760376 pending; no job result at first poll. No rebase/PR/merge; #4240 untouched; capability gate closed.
+- Six master commits reviewed: Hurd job was moved from build-xserver.yml into build-qemu.yml; retain this migration, not duplicate it. New master workflow also has content-addressed Ubuntu/Gentoo deps images, SDK/driver pipeline and RHEL/Alpine jobs. Reconcile workflow rather than blindly cherry-picking old branch jobs.
