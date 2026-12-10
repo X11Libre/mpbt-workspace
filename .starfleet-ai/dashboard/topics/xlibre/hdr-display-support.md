@@ -1530,3 +1530,11 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Latest branch HEAD `b135b19be09bc8370773d662b42aeb221bff4d2b`; master `13788adac4baf3514c45cd6d443bfc8bc94af98a`; 240 ahead / 6 behind, merge base `aa4ec993599ece741d3d51e38a653390971a4706`. New exact-head CI run `48552994816` queued at last check. No local build/test claimed.
 - DIX client-state audit found the existing Retained/Gone cleanup conservative and consistent: contexts detach leases first; unpublished leases are dropped, committed/quarantined leases are retained or destroyed only when backend destruction is confirmed, and stale ClientPtr ownership is cleared. No code change.
 - Next: monitor exact-head CI; inspect the six master-only commits and rebase safely (workflow overlap needs care); then integration-test Xtrans partial publication and client lifetime. Capability gate remains closed; PR #4240 untouched.
+
+
+2026-12-10 — Exact-head CI / Xtrans receive audit:
+- Xserver `feature/hdr-color-management` HEAD `8bb07572c55ee39ad177b6be16c33d576bfd832c`; master `13788adac4baf3514c45cd6d443bfc8bc94af98a`; 241 ahead / 6 behind; merge base `aa4ec993599ece741d3d51e38a653390971a4706`.
+- Exact-head CI run `48553183404`: macOS and DragonFlyBSD succeeded; Ubuntu, ABI, ASan, Cygwin and Valgrind in progress; remaining platform jobs queued. No overall result yet.
+- Six master-only commits reviewed: no HDR source overlap with rpcbuf/loader/DIX changes, but the CI workflow overlap is substantial. Branch Hurd build and Ubuntu-debug artifacts must be retained while integrating master Alpine/Gentoo/RHEL and other CI changes; no blind rebase.
+- Static Xtrans receive-path issue identified for next patch: ancillary buffer uses `CMSG_SPACE` but `msg_controllen` only `CMSG_LEN`; no `MSG_CTRUNC` handling; receive-queue allocation failure closes an FD but still reports a successful data read. Make read fail closed on truncation/queue failure, after current CI finishes to avoid cancelling it.
+- No local build/test claimed; no rebase/PR/merge; #4240 untouched; `IRIS_SURFACE_CAP_REQUIRED` remains closed.
