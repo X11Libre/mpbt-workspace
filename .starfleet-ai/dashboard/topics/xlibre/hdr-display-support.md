@@ -1590,7 +1590,7 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - PR [#4542](https://github.com/X11Libre/xserver/pull/4542) remains one commit, now based on current master `4852d14770fdd538809bdc1b3662572b7d92032f` at head `768e5a9ac23f33d447750b1ae27750977adf41bb`. Static review found that `fd == 0` is a valid descriptor and the old `ms->fd > 0` / `if (ms_ent->fd)` sentinels could leak it and fail to reuse it. The PR now initializes entity-private `fd` to `-1`, uses `fd_owner != MS_DRM_FD_NONE` as the validity sentinel, and frees based on ownership rather than descriptor value. Compare against master is exactly one commit / two files. Fresh exact-head main run [48583478156](https://github.com/X11Libre/xserver/actions/runs/48583478156) and foreign-architecture run [48583478098](https://github.com/X11Libre/xserver/actions/runs/48583478098) are queued; earlier CI on the previous head is not sufficient.
 - No PR merged. PR #4240 untouched. `IRIS_SURFACE_CAP_REQUIRED` remains disabled; no HDR wire ABI, BufferReady, or Present metadata work.
 
-## 2026-12-10 15:59 UTC — HDR CI and PR refresh
+## 2026-12-10 after 16:03 UTC — HDR CI and PR refresh
 
 - HDR branch `feature/hdr-color-management`: `0d899e748d8c0109cf9f7c96c96a0680c6987759`; master `2199609e0fa0b8812753dffd9305f52b2b3024be`; 242 ahead / 5 behind. HDR run 48560658192 has all build/test/ABI jobs green except queued SDK image; foreign architectures 48560658045 passed.
 - #4540 merged at 16:03:09Z (master commit 2199609e). PR-event Build X servers and auto-merge check passed; foreign-architecture push passed. Its push run 48560449943 still has eight Ubuntu driver jobs queued.
