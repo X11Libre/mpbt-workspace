@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**Rebased HDR branch `feature/hdr-color-management` at `d4051362ee0f48470f62c7bcc4de33df5c364941`, 243 ahead / 0 behind master `b4c4772d`; latest alpha/Studio-Swing test commit preserved. Exact-head Build X servers run 48621597335: 13 queued, 1 skipped; foreign-architecture run 48621597467 skipped by conditions. Rebase audit: major HDR files and #4542 DRM-FD ownership logic present. PR #4541 and #4542 remain open; #4541's final Xtrans send-queue rollback and two DRI3 FD cleanup hunks are not yet in HDR branch and must be integrated after #4541 lands. Continue integration-test design; capability gate disabled.**"
+Status: "**PR #4572 and #4578 rebased to current master `d5d4cdf6` as one-commit Drafts; #4572 MinGW32 `XTRANS_SEND_FDS` guard committed; exact-head CI queued. Both PRs are 1 ahead / 0 behind. IRIS Surface integration / lease retry tests and CI remain open; capability gate disabled.**"
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
@@ -1627,3 +1627,13 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - Exact-head push runs [48613474456](https://github.com/X11Libre/xserver/actions/runs/48613474456) and [48613474443](https://github.com/X11Libre/xserver/actions/runs/48613474443) queued at first poll; 13 main-build jobs queued. No validation result yet and no local build claimed.
 - Read-only review of GLAMOR transform GL-state handling, EGL fence ownership, modesetting snapshot production/export and DIX client-state lease cleanup found no new concrete defect. Actual DIX callback integration testing remains open; do not invent a test hook without a real callback/resource harness.
 - Capability gate remains closed; no wire protocol/Present metadata work, PR, rebase or merge. #4240 remains untouched.
+
+
+## 2026-12-12 — HDR PR refresh and MinGW32 fix
+
+- Xserver master is `d5d4cdf60a2b21efae208ac799ee86ded49fe159`.
+- PR #4572: `feature/hdr-color-management`, one commit `acc0c383864e54b686d3892913c04b43cd0a4c5e`, based directly on current master (1 ahead / 0 behind), 51 intended files. Author/committer identity and exact DCO trailer verified. Rebuilt from the previous branch tree on top of current master as a one-commit tree reconstruction with force-with-lease; no changed-path overlap with master.
+- Fixed MinGW32 compile failure: POSIX `fcntl()` CLOEXEC duplication is now compiled only when `XTRANS_SEND_FDS` is enabled. Unsupported platforms fail closed with `EINVAL`, without taking ownership of the original lease FD. Exact-head run `49000698876` is pending; Alpine deps image passed, MinGW and remaining platform jobs queued.
+- PR #4578: `fix/prime-pixmap-backing-ownership`, one commit `b6201881542bf8f6fee3955167c17f7116480782`, based directly on current master (1 ahead / 0 behind), three intended files. Static audit of refcount unwind, backing unshare, redirect-pixmap lifetime and FD ownership found no concrete defect. Previous exact-head run `48990104353` passed all 29 jobs; fresh post-rebase run `49000836925` is pending (macOS in progress at last poll).
+- Both PRs remain Draft. No local build/runtime test is claimed. No merge or auto-merge. `IRIS_SURFACE_CAP_REQUIRED` remains disabled.
+- Remaining: real Window → Composite manual redirect → Damage → IRIS snapshot integration test (or real-DIX lease destroy/quarantine/retry coverage), exact-head CI completion, and review.
