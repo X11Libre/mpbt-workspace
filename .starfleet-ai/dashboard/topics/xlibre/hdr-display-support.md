@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**PR #4572 and #4578 rebased to current master `d5d4cdf6` as one-commit Drafts; #4572 MinGW32 `XTRANS_SEND_FDS` guard committed; exact-head CI queued. Both PRs are 1 ahead / 0 behind. IRIS Surface integration / lease retry tests and CI remain open; capability gate disabled.**"
+Status: "**Exact-head CI is green on #4572 and #4578 (all 29 Build X servers jobs each), but both branches are now 1 ahead / 3 behind current master 02176e3c; three master commits do not overlap changed paths. Both remain Draft. Real-DIX lease destroy/quarantine/retry or Window→Composite→Damage→IRIS integration test is still missing; capability gate disabled.**"
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
