@@ -1713,3 +1713,6 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - PR #4572 remains open/Draft, 17 commits / 54 files, head `b175ce78d9e31376c4dabeaed9a3e9664c87a721`; GitHub reports mergeable=true. The new exact-head CI run has not appeared yet at the time of this update.
 - Source inspection shows `UnrealizeTree()` first calls `dixScreenRaiseUnrealizeWindow()`, which invokes the Screen's `UnrealizeWindow` hook. Composite wraps that hook and calls `IrisWindowUnrealizing()`, then `compCheckRedirect()`, then the underlying callback. The new markers now distinguish each stage; no stage is blamed before its marker evidence arrives.
 - Keep the capability gate closed and the PR Draft. Remove every temporary `IRIS TEST` / `fprintf(stderr,...)` diagnostic after the failing stage is identified; do not make a speculative production change.
+
+
+- CI refresh: exact-head Build X servers run [#49771922909](https://github.com/X11Libre/xserver/actions/runs/49771922909) is now running for `b175ce78`. DCO, auto-merge workflow test, ASan, ABI check, macOS, OpenBSD, RHEL 10, DragonFlyBSD, Alpine and Gentoo jobs have passed so far. Cygwin and the Ubuntu variants remain in progress; no new trace is available yet. Do not push another commit while these jobs are executing.
