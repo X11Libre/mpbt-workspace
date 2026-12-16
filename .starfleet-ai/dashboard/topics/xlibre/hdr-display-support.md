@@ -1716,3 +1716,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 
 
 - CI refresh: exact-head Build X servers run [#49771922909](https://github.com/X11Libre/xserver/actions/runs/49771922909) is now running for `b175ce78`. DCO, auto-merge workflow test, ASan, ABI check, macOS, OpenBSD, RHEL 10, DragonFlyBSD, Alpine and Gentoo jobs have passed so far. Cygwin and the Ubuntu variants remain in progress; no new trace is available yet. Do not push another commit while these jobs are executing.
+
+
+## 2026-12-16 — Root cause found: integration test ran before core input init
+
+- Ubuntu-Debug from exact-head run [#49771922909](https://github.com/X11Libre/xserver/actions/runs/49771922909) emitted the new trace through the complete Composite/IRIS/Screen hook chain: IRIS surface lookup and suspension, DRI2 invalidation, generation drop, epoch retirement, Composite redirect cleanup, and the underlying Screen `UnrealizeWindow` all returned successfully.
+- The trace then stopped inside `DeleteWindowFromAnyEvents()`, before the `UnrealizeTree after event cleanup` marker. Source inspection established the cause: `PostInitRootWindowCallback` is called in `dix_main()` before `InitCoreDevices()`, `InitInput()`, and `InitAndStartDevices()`; `DeleteWindowFromAnyEvents()` immediately dereferences `inputInfo.pointer` and `inputInfo.keyboard`. The test was deleting a real Window before those core devices existed. The null-device dereference matches the observed fault address `0x68`.
+- Fix commit [`3e87e823`](https://github.com/X11Libre/xserver/commit/3e87e823f4701c60a6e1a5b2663ddf758ad9a917) adds a private DIX `PostInitInputCallback`, called once per Screen after `InitAndStartDevices()`, and moves the IRIS Xvfb integration test from `PostInitRootWindowCallback` to that post-input callback. This preserves the real Window/Composite/IRIS destruction path and avoids weakening the test or adding guards to normal DIX event cleanup.
+- New exact-head Build X servers run [#49773319061](https://github.com/X11Libre/xserver/actions/runs/49773319061) is running for `3e87e823`; no result is claimed yet. Temporary diagnostics remain until this run confirms the fix, after which all `IRIS TEST` / `fprintf(stderr,...)` instrumentation must be removed.
+- PR #4572 remains Draft, open and mergeable. No public ABI or compositor protocol was added; `IRIS_SURFACE_CAP_REQUIRED` remains disabled.
