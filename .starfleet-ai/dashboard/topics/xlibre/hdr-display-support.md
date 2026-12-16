@@ -1,6 +1,6 @@
 Title: "HDR (High Dynamic Range) display support"
 Category: active
-Status: "**Exact-head CI is green on #4572 and #4578 (all 29 Build X servers jobs each), but both branches are now 1 ahead / 3 behind current master 02176e3c; three master commits do not overlap changed paths. Both remain Draft. Real-DIX lease destroy/quarantine/retry or Window→Composite→Damage→IRIS integration test is still missing; capability gate disabled.**"
+Status: "**PR #4572 HEAD 7fef6143 is CI-green (all 29 Build X servers jobs); real Xvfb DIX→Composite→Damage→IRIS Window lifecycle/lease destroy-quarantine-retry integration test passes. PR #4578 is merged (separate PRIME ownership fix). #4572 remains Draft, mergeable, 19 ahead / 13 behind current master 6cba172d with no overlapping changed paths. Remaining: integrated ClientState lease teardown and production lease-send partial-FD failure tests; real GLAMOR/compositor validation. Capability gate closed.**"
 Doc-Ref: "Discussion `X11Libre/misc#251`; external WIP fork `cepelinas9000/xserver@wip/x11hdrV2`; branch `wip/hdr-prep` **pushed to `X11Libre/xserver`** (https://github.com/X11Libre/xserver/tree/wip/hdr-prep), tracked locally in agent clone `_WORK_/xserver-master/agent/hdr-prep/xserver` (remote `cepelinas` added there for fetching his branches; extraction base was master commit `cb5f2cd67e`, Feb 17 2026, 871 commits behind current master when analyzed)"
 Migrated-From: 8cf8692b9f0057ffe44e793b35bcf7329da83d3f
 Slug: hdr-display-support
@@ -1303,11 +1303,13 @@ The user explicitly authorizes and expects the assistant to use the Starfleet/wo
 
 ### Live refs and CI
 
-- Xserver master: 7e2797482f9906c230ae2ddc7b1b3b4a9a917815.
-- Xserver branch feature/hdr-color-management: e42d26eca0f84e6ac5d77e426e78426c24ac0c40; 191 ahead / 1 behind; merge base aa4ec993599ece741d3d51e38a653390971a4706. The one behind commit is the unrelated master change "dix: use bool in rpcbuf"; reconcile deliberately before PR preparation.
-- Ten new Xserver commits on top of the audited base carry the exact company Signed-off-by trailer. The first seven were replayed with identical trees to correct their missing trailers; the last three add EGL include, style and capability-check fixes. The previously audited base range remains unchanged.
-- Exact-head push run 48317091291 is pending/queued. No local build/test is claimed. Continue independently of CI.
-- No PR targets this branch; PR #4240 remains untouched.
+- Xserver master: `6cba172ed4ca42ea59e196a029d988119dbc258d`.
+- Xserver branch `feature/hdr-color-management`: `7fef6143af1398dbeaa96fb4e0f2d7b9ed6c00c2`; 19 ahead / 13 behind; merge base `d33df3bf9651691f6a0e0ff56e4f583661dab56b`. The 13 master commits since the merge base touch no paths changed by the HDR branch; GitHub reports PR #4572 mergeable. No rebase is currently required.
+- PR [#4572](https://github.com/X11Libre/xserver/pull/4572) is open/Draft, 19 commits / 55 files, with all commits carrying the full company Signed-off-by trailer.
+- Clean exact-head Build X servers run [#49774992789](https://github.com/X11Libre/xserver/actions/runs/49774992789) completed successfully: all 29 jobs passed, including DCO, CI-gated auto-merge workflow test, platform builds, Ubuntu variants, ASan, Valgrind, ABI and driver builds.
+- Separate PRIME pixmap backing ownership PR [#4578](https://github.com/X11Libre/xserver/pull/4578) is merged; it is not part of the HDR branch.
+- No review submissions or review threads are recorded for #4572. Keep it Draft pending independent review and the remaining hardware/compositor validation.
+- Production `IRIS_SURFACE_CAP_REQUIRED` remains closed.
 
 ### Implementation
 
@@ -1734,3 +1736,13 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - New exact-head run [#49774992789](https://github.com/X11Libre/xserver/actions/runs/49774992789) is running for the cleaned head. DCO and CI-gated auto-merge workflow tests have passed so far.
 - Current master is `6cba172ed4ca42ea59e196a029d988119dbc258d`, 13 commits beyond the PR merge base `d33df3bf9651691f6a0e0ff56e4f583661dab56b`. The intervening master changes touch no paths changed by PR #4572; GitHub reports mergeable=true, so no rebase is currently required.
 - PR [#4572](https://github.com/X11Libre/xserver/pull/4572) remains open/Draft. `IRIS_SURFACE_CAP_REQUIRED` remains disabled; no public wire ABI or compositor protocol has been added.
+
+
+## 2026-12-16 — Clean exact-head CI green; DIX integration path validated
+
+- Clean exact-head Build X servers run [#49774992789](https://github.com/X11Libre/xserver/actions/runs/49774992789) completed with all 29 jobs successful, including DCO, CI-gated auto-merge workflow test, all platform/Ubuntu builds, ASan, Valgrind, ABI check and driver builds.
+- The previous exact-head run [#49773319061](https://github.com/X11Libre/xserver/actions/runs/49773319061) proved `iris-xvfb-integration` passes in both Ubuntu and Ubuntu-Debug after moving the test to the private post-input-init callback. Cleanup commit [`7fef6143`](https://github.com/X11Libre/xserver/commit/7fef6143af1398dbeaa96fb4e0f2d7b9ed6c00c2) removed temporary tracing; the clean head is fully CI-green.
+- PR #4572 has 19 signed-off commits / 55 changed files and remains Draft/mergeable. Current master is `6cba172ed4ca42ea59e196a029d988119dbc258d`; 13 commits since the merge base touch no paths changed by this PR. No rebase required at this checkpoint.
+- The real Xvfb test now covers Window creation/mapping, Composite manual redirection, real Damage/work-queue snapshots, Generation publication, lease preparation/partial-publication quarantine, Window teardown, backend destroy failure/retry and screen unregister.
+- Remaining test gaps: integrated outstanding-Lease cleanup through the real DIX ClientStateRetained/Gone callback; injected partial `WriteFdToClient` failure through the production lease-send path. Existing ClientState, lease-state and writefd-error tests cover components separately, not the combined production path.
+- Hardware validation remains outstanding: the integration harness uses a fake backend; actual GLAMOR export/fence synchronization and real compositor import/release are not proven end-to-end. Keep `IRIS_SURFACE_CAP_REQUIRED` closed and PR #4572 Draft.
