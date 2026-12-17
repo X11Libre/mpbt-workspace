@@ -1746,3 +1746,33 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - The real Xvfb test now covers Window creation/mapping, Composite manual redirection, real Damage/work-queue snapshots, Generation publication, lease preparation/partial-publication quarantine, Window teardown, backend destroy failure/retry and screen unregister.
 - Remaining test gaps: integrated outstanding-Lease cleanup through the real DIX ClientStateRetained/Gone callback; injected partial `WriteFdToClient` failure through the production lease-send path. Existing ClientState, lease-state and writefd-error tests cover components separately, not the combined production path.
 - Hardware validation remains outstanding: the integration harness uses a fake backend; actual GLAMOR export/fence synchronization and real compositor import/release are not proven end-to-end. Keep `IRIS_SURFACE_CAP_REQUIRED` closed and PR #4572 Draft.
+
+
+## Continuation checkpoint — 2026-12-17 17:48 CET
+
+### Xserver HDR branch / PR #4572
+- Repository: `X11Libre/xserver`; branch: `feature/hdr-color-management`.
+- Current master: `856ec24a4f67004af7f9fa7960f55a34bc413098`.
+- Current HDR HEAD: `e7b679fc2ff6d92035921ad0a79c16b29b7a451f`.
+- Master had advanced 11 commits beyond the prior parent `b311788c74d1495f2f2d2d733c50022959cfecd1`. Comparing that range shows all 11 commits modify only `dix/dispatch.c`; none overlaps the 60 HDR paths.
+- Rebuilt the one-commit HDR branch directly on current master by applying only the 60 changed HDR blob entries to the current master tree. Verified compare: exactly 1 ahead / 0 behind, merge base equals master, 60 changed files. Current master tree is preserved.
+- Commit remains a single coherent commit with full DCO trailer: `Signed-off-by: Enrico Weigelt, metux IT consult <info@metux.net>`. Author/committer identity supplied by GitHub settings.
+- PR [#4572](https://github.com/X11Libre/xserver/pull/4572) remains open, Draft, mergeable. PR body refreshed with new HEAD/base and rebase explanation. Reviews and inline review threads are empty.
+- PR #4578 remains merged separately. No public wire ABI/compositor protocol authorized; production `IRIS_SURFACE_CAP_REQUIRED` remains disabled.
+
+### CI
+- Previous exact-head Build X servers run [#50092570852](https://github.com/X11Libre/xserver/actions/runs/50092570852) for `84a4812c` was cancelled when the branch was updated; it is not evidence for the new head.
+- New Build X servers run [#50105980046](https://github.com/X11Libre/xserver/actions/runs/50105980046) targets `e7b679fc`; at checkpoint it is queued with all 15 initial jobs queued (DCO, auto-merge scope, dependency images and platform builds).
+- Foreign-architecture run [#50105980348](https://github.com/X11Libre/xserver/actions/runs/50105980348) completed skipped for Hurd and QEMU-user by normal workflow conditions.
+- No local build/test was run. Exact-head test status remains pending.
+
+### Source review / limitations
+- The DRI3 exposure-order correction is retained: mark pixmap storage exposed only after `WriteFdToClient()` successfully queues the writable FD.
+- Existing static review remains as previously recorded: GLX pre-bind exposure is intentional; GLAMOR backing exchange rebinds IRIS storage identity; DRI3 imported pixmaps remain exposed due to the importing client's retained writable FD. No additional concrete defect identified.
+- Parent-head Ubuntu CI previously passed Xvfb IRIS integration, color tests and shader tests; Xephyr DMA-BUF/native-fence runtime was skipped because host EGL lacks required capabilities. This does not validate current HEAD.
+- Real compositor interoperability, GLAMOR/EGL cross-process DMA-BUF/fence execution on a capable host, and VKMS/hardware coverage remain outstanding.
+
+### Next
+1. Inspect exact-head run #50105980046, especially DCO, Ubuntu build/tests, `iris-xvfb-integration`, and platform lanes; diagnose failures from job logs.
+2. Continue targeted review of IRIS/GLAMOR producer and release synchronization while CI runs.
+3. Keep PR #4572 Draft and the production capability gate closed until real compositor interoperability is demonstrated.
