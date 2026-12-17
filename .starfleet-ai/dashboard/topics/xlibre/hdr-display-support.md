@@ -1776,3 +1776,11 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 1. Inspect exact-head run #50105980046, especially DCO, Ubuntu build/tests, `iris-xvfb-integration`, and platform lanes; diagnose failures from job logs.
 2. Continue targeted review of IRIS/GLAMOR producer and release synchronization while CI runs.
 3. Keep PR #4572 Draft and the production capability gate closed until real compositor interoperability is demonstrated.
+
+
+### Follow-up audit — 2026-12-17 17:52 CET
+- Rechecked the IRIS snapshot processor contract and modesetting callback: the modesetting processor completes producer work synchronously, explicitly aborts on failed publication, and releases its snapshot reference on every observed path. IrisSourceSnapshotPublish() failure paths are paired with IrisSourceSnapshotAbort() by the backend callback.
+- Rechecked GLAMOR DMA-BUF export and native-fence ordering: HDR transform calls glFinish() before export; export creates the DMA-BUF and then flushes a native producer fence; release-fence import transfers FD ownership to EGL only after successful native-fence creation, queues eglWaitSyncKHR() in the producer context, and destroys the sync object. No concrete defect found in the reviewed paths.
+- No source changes were made in this audit.
+- Exact-head run #50105980046 was still queued at the latest poll; 15 initial jobs have no conclusions yet. Check-runs confirm 16 of 17 entries are queued and only Hurd/QEMU-user were skipped. Do not claim CI success.
+- PR description's Validation section was corrected to reference current HEAD e7b679fc and current exact-head run #50105980046. PR remains Draft; capability gate remains disabled.
