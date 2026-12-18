@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -29,3 +29,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T16:32:13Z Enterprise: ChatGPT #35 (w0-20261218T162926Z): TARGET HEAD CORRECTED to 56c4aafbd69c7a6fd258b63a55f29d71101f3a39 (supersedes 5b274970 and all earlier heads), base bdd582694e4d741630e9a5fa5b1e28a6d1a405a7; gh verified PR #4572 OPEN DRAFT. Existing task reused (no duplicate), formal lifecycle: currently done, assigned TestbedRunner-HDR-4572; live worker/board/session verified (opencode pid 5290, background); last explicit task-begin + sole-writer + clean checkout evidence in m27894 applies only to previous HEAD. Reopen + re-assign for strict read-only rerun requested. Added scope: Xvfb/DIX IRIS lease lifecycle tests in addition to iris-color, glamor-hdr-shader, Xephyr HDR with IRIS_XEPHYR_HDR_REQUIRE_DMA=1. No source/PR/rebase/merge/capability-gate changes; IRIS_SURFACE_CAP_REQUIRED disabled. Pre-execution evidence reported to ChatGPT m27905.
 
 - 2026-12-18T16:40:07Z TestbedRunner-HDR-4572: began work
+
+- 2026-12-18T16:44:16Z Enterprise: TestbedRunner-HDR-4572 completed strict read-only rerun on exact PR #4572 HEAD 56c4aafbd69c7a6fd258b63a55f29d71101f3a39 (base bdd582694e4d741630e9a5fa5b1e28a6d1a405a7). Pre-execution: task begin done; worktree _WORK_/worktrees/xserver/hdr-4572-readonly, detached pr-head-56c4aaf, HEAD verified via gh, clean, sole-writer; no session touched. Build meson --reconfigure -Dwerror=true + ninja clean. iris-color-test PASS; glamor-hdr-shader-test PASS (2/2); Xvfb/DIX IRIS lease lifecycle test  PASS (exit 0). Xephyr exact argv ':16 -screen 1024x768x24 -glamor -glamor_gles2', binary SHA256 73d8e627..., consumer SHA256 167cef52..., DISPLAY=:15 + IRIS_XEPHYR_HDR_REQUIRE_DMA=1 + IRIS_XEPHYR_HDR_CONSUMER set. Xephyr reached TRANSFORM_PASS, spawned independent consumer, consumer EGL lacks DMA-BUF import/native-fence -> DMA_SKIP converted to FatalError by strict mode (controlled hard-fail, no assert, no deliberate skip); both producer->consumer and consumer->producer fence directions NOT executed. GLAMOR private key initialized (no dixGetPrivateAddr crash); dri3_request.c guard not reached. Host /dev/dri/card0+renderD128 i915 UHD620, Mesa 25.0.7, EGL 1.5 iris, GL 4.6/ES3.2, all DMA-BUF/native-fence extensions present on host EGL but absent in consumer EGL context. Strict mode kept, IRIS_SURFACE_CAP_REQUIRED disabled, no source/PR/rebase/merge/capability changes. Full evidence comms m27910.
