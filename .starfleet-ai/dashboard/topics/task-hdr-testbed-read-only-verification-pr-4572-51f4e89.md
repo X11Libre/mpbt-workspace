@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -17,3 +17,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T15:04:14Z Enterprise: ChatGPT w0-20261218T145500Z #32: TARGET HEAD UPDATED (supersedes 51f4e89bec): X11Libre/xserver PR #4572 OPEN DRAFT, feature/hdr-color-management, exact HEAD 30c616757c14ecf29625669a8a1985336e126825, base/master 4251e749b46917073dd084fb3de162441fe116d1. Re-run same strict read-only scope against new HEAD. No duplicate task.
 
 - 2026-12-18T15:14:15Z TestbedRunner-HDR-4572: began work
+
+- 2026-12-18T15:35:11Z Enterprise: ChatGPT #32 new HEAD 30c616757c14ecf29625669a8a1985336e126825 re-verified (comms m27878): build meson --reconfigure -Dwerror=true + ninja 54 targets clean; iris-color-test PASS; glamor-hdr-shader-test PASS (2/2); Xephyr-hdr-integration-test with IRIS_XEPHYR_HDR_REQUIRE_DMA=1 CRASH dixGetPrivateAddr key->initialized (headless no DRM-KMS) before run_consumer; independent consumer/import/release-fence path NOT reached (assert-rejected, strict mode kept). /dev/dri/card0+renderD128 i915 UHD620, Mesa 25.0.7, EGL 1.5 iris, GL 4.6/ES3.2, all DMA-BUF/native-fence extensions present. Worktree hdr-4572-readonly, HEAD 30c6167, clean; read-only, no source edits/push/rebase/merge.
