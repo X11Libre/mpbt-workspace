@@ -1793,3 +1793,27 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - PR #4572 remains open/Draft; no reviews or inline review threads found. Keep `IRIS_SURFACE_CAP_REQUIRED` disabled.
 - Enterprise message #31 is imported/processed only. No correlated task capture, explicit acceptance/task begin, worker/session identity, isolated checkout, or sole-writer evidence found. No testbed execution is claimed and no existing ship/session was touched.
 - Remaining: safely rebase the one-commit HDR branch onto current master and rerun exact-head CI; obtain real GPU/EGL DMA-BUF/native-fence and compositor interop evidence; obtain VKMS/hardware KMS lifecycle evidence. Do not claim hardware validation or open the capability gate.
+
+
+## Continuation checkpoint — 2026-12-18 15:55 CET — HDR branch rebased onto latest master
+
+### Branch / PR
+- Refreshed live X11Libre/xserver master: `4251e749b46917073dd084fb3de162441fe116d1`; its parent is `8db2d536ed2e997ab486810ae25244c57a75af6d`.
+- Rebased the single HDR implementation commit onto current master as `30c616757c14ecf29625669a8a1985336e126825`, parent exactly `4251e749b46917073dd084fb3de162441fe116d1`. The branch is now exactly 1 ahead / 0 behind, merge base equals master, and all 61 HDR paths remain in the diff.
+- The two intervening master commits touched only `Xext/randr/rrscreen.c` and three XKB files; none overlapped the 61 HDR paths. The rebase preserved the original branch blobs and executable mode, and retained the full DCO trailer: `Signed-off-by: Enrico Weigelt, metux IT consult <info@metux.net>`.
+- PR [#4572](https://github.com/X11Libre/xserver/pull/4572) remains open, Draft, and mergeable. Its description was updated with the current HEAD/base and rebase evidence. Do not mark ready, merge, or enable auto-merge. Keep `IRIS_SURFACE_CAP_REQUIRED` disabled.
+
+### CI
+- New exact-head Build X servers run [#50320319182](https://github.com/X11Libre/xserver/actions/runs/50320319182) targets `30c616757c14ecf29625669a8a1985336e126825`; at checkpoint it is queued, with the first 15 jobs all queued and no failures yet. This is the only run currently confirmed for the new HEAD.
+- Previous exact-head run #50306429788 is for superseded HEAD `51f4e89becd8862bc0ec4cbe7903ed35e9e224ce`; its 28 successes and one expected Draft skip are historical and do not validate the new commit.
+- New commit message preserves the full company-name DCO trailer. Exact-head DCO CI is pending.
+
+### Fleet / testbed
+- The latest known HDR testbed request is still Enterprise message #31, imported/processed only. `mail/Enterprise/new` is absent/empty; no Enterprise acknowledgement, dashboard task slug, explicit worker acceptance/task begin, worker/session identity, isolated checkout, or sole-writer evidence has been observed. No TestbedRunner execution is claimed.
+- The testbed target in #31 was the superseded HEAD `51f4e89...`; any future assignment must be updated to `30c616757c14ecf29625669a8a1985336e126825` and remain strictly read-only.
+- No existing ship/session was restarted, signalled, detached, duplicated, or taken over.
+
+### Remaining gates
+1. Monitor exact-head run #50320319182; inspect job-level status and raw VM guest logs, and verify Ubuntu test/TAP/strict Xephyr results, ABI and DCO.
+2. Obtain actual independent-process DMA-BUF import and bidirectional native-fence execution on a capable EGL/GPU host; llvmpipe strict-mode rejection is not interoperability evidence.
+3. Obtain VKMS/hardware KMS lifecycle evidence and real compositor interoperability. Keep PR Draft and the production capability gate closed.
