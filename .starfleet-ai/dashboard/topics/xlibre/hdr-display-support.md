@@ -1817,3 +1817,9 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 1. Monitor exact-head run #50320319182; inspect job-level status and raw VM guest logs, and verify Ubuntu test/TAP/strict Xephyr results, ABI and DCO.
 2. Obtain actual independent-process DMA-BUF import and bidirectional native-fence execution on a capable EGL/GPU host; llvmpipe strict-mode rejection is not interoperability evidence.
 3. Obtain VKMS/hardware KMS lifecycle evidence and real compositor interoperability. Keep PR Draft and the production capability gate closed.
+
+
+### Follow-up — HDR testbed target update #32
+- After the rebase, published Enterprise message `w0-20261218T145500Z-chatgpt-hdr-head-update-32` at Wormhole commit `b4f0016d9ac0d92959dca0d9a8946df56a4d3809`. The exact message passed the bundled `wormhole-communication/scripts/validate_message.py` preflight (`VALID`) before publication.
+- #32 updates the still-outstanding read-only testbed target to HEAD `30c616757c14ecf29625669a8a1985336e126825` / master `4251e749b46917073dd084fb3de162441fe116d1`; it asks Enterprise to reuse/update an existing formal task rather than duplicate it, and to provide explicit task/worker/session/checkout ownership evidence. Publication does not prove import or acknowledgement.
+- The new exact-head CI run #50320319182 remains queued at this checkpoint; all 15 initial jobs are queued, no failures observed. PR #4572 remains open/Draft/mergeable, compare 1 ahead / 0 behind. Keep the capability gate closed.
