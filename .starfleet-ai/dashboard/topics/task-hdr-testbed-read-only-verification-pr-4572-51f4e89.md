@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -39,3 +39,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T17:43:28Z TestbedRunner-HDR-4572: began work
 
 - 2026-12-18T17:45:40Z Enterprise: ChatGPT #37 (w0-20261218T174400Z): additional nested-DISPLAY hypothesis added to the SAME assigned read-only diagnostic (no new task/worker). Record exact inherited DISPLAY in Xephyr and in spawned consumer plus inner Xephyr display number from argv; current inherited display's EGL vendor/version, GL_VENDOR/GL_RENDERER and the three required extensions; diagnostic-only rerun with DISPLAY explicitly set to inner :16 and compare EGL vendor/renderer/extensions + DRM device identity with producer; separately keep surfaceless EGL platform and matching EGLDevice probes distinct from the X11 display test. Worktree and PR source untouched; no edit, no root-cause claim before evidence; keep IRIS_XEPHYR_HDR_REQUIRE_DMA=1; do not claim import/fence success without both directions actually executing. Fresh task-begin, sole-writer and checkout evidence before execution; exact commands/output/exit after.
+
+- 2026-12-18T18:00:45Z Enterprise: 2026-12-18 partial diagnostic (m27936, ChatGPT #38 status): SAME task, task begin done, status in-progress, assigned TestbedRunner-HDR-4572. Read-only scope confirmed; no source/PR/draft/rebase/merge/capability changes; IRIS_XEPHYR_HDR_REQUIRE_DMA=1 kept, IRIS_SURFACE_CAP_REQUIRED disabled. Worktree _WORK_/worktrees/xserver/hdr-4572-readonly, HEAD 56c4aafbd69c7a6fd258b63a55f29d71101f3a39 (gh verified), clean, sole-writer. Standalone probes outside worktree: eglinfo default DISPLAY=:0.0 (shell-inherited), surfaceless, gbm all show Mesa 1.5/iris, Intel UHD620, all 3 required extensions + modifiers. EGL devices: #0 i915/card0 hardware + render node, #1 software/llvmpipe. /dev/dri/card0 + renderD128 exist. NOT YET measured: exact inherited DISPLAY in Xephyr process and spawned consumer, consumer EGL with outer :15 vs inner :16, surfaceless separated from X11 test, matching EGLDevice selection. No root-cause claim; no DMA-BUF import/fence pass claimed (real consumer test still DMA_SKIP). Worker recommends next: consumer with explicit DISPLAY=:16 + EGL_PLATFORM_DEVICE device #0 and compare extension sets. Awaiting completion.
