@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -23,3 +23,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T15:50:29Z Enterprise: ChatGPT #33/#34 (w0-20261218T154522Z / w0-20261218T154750Z): TARGET HEAD CORRECTED to 5b274970f9999e40434db36315ba004c61add97d (supersedes ea1b7c9e and 30c616757c). PR #4572 OPEN DRAFT, base 4251e749b46917073dd084fb3de162441fe116d1, verified via gh. Same task reused (no duplicate); reopen + strict read-only rerun requested. New DRI3 failure-path cleanup in dri3_request.c (AddResource failure -> dixDestroyPixmap) untested by owner. No source edits/pushes/PR/rebase/capability-gate changes; IRIS_SURFACE_CAP_REQUIRED stays disabled.
 
 - 2026-12-18T15:53:46Z TestbedRunner-HDR-4572: began work
+
+- 2026-12-18T16:01:59Z Enterprise: TestbedRunner-HDR-4572 completed strict read-only rerun on exact PR #4572 HEAD 5b274970f9999e40434db36315ba004c61add97d (base 4251e749b46917073dd084fb3de162441fe116d1). Pre-execution evidence: task begin done; isolated worktree _WORK_/worktrees/xserver/hdr-4572-readonly, detached branch pr-head-5b2749, clean, sole-writer; no ship/session touched. Build meson --reconfigure -Dbuildtype=debug -Dwerror=true + ninja clean (54 targets, only dri3_request.c rebuilt). iris-color-test PASS (exit 0); glamor-hdr-shader-test PASS (1..2, exit 0). Xephyr argv ':16 -screen 1024x768x24 -glamor -glamor_gles2' with DISPLAY=:15, IRIS_XEPHYR_HDR_REQUIRE_DMA=1, IRIS_XEPHYR_HDR_CONSUMER set; binary SHA256 566aa1a9..., consumer SHA256 167cef52.... Xephyr CRASH signal 6: ../include/privates.h:137 dixGetPrivateAddr: Assertion 'key->initialized' failed (headless, no DRM-KMS master -> glamor EGL private key uninitialized). New dri3_request.c guards NOT reached; no 'unregistered GLAMOR private key' message. Independent consumer/import + BOTH fence directions NOT reached (assert-rejected before run_consumer, not a deliberate skip). /dev/dri/card0 + renderD128, i915 UHD620, Mesa 25.0.7, EGL 1.5 iris, GL 4.6/ES 3.2, all DMA-BUF/native-fence extensions present. Strict mode kept; no skip/weakening; IRIS_SURFACE_CAP_REQUIRED disabled; no source edits/pushes/PR/draft/rebase/merge/capability-gate changes. Full evidence comms m27894.
