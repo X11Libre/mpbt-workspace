@@ -2,7 +2,7 @@ Title: "PhysicalDevice Registry Stages 1-4 (Xaverius)"
 Category: active
 Kind: "task"
 Status: "in-progress"
-Assigned-To: "Nautilus"
+Assigned-To: "Sirius"
 Created-By: "Enterprise"
 Created: "2026-11-06T11:15:22Z"
 Doc-Ref: "—"
@@ -98,3 +98,5 @@ Namespace correction note (W0-20261106-012/W0-20261106-014): the canonical API n
   B. PhysicalDevice DIX-resource ref not implemented → added dix_resource_refcount field, acquired=1 in Publish, released in DIXDestroy
   All 28 xaverius tests pass (21 registry + 7 QV). Build clean -Dwerror=true. Pushed to origin/wip/xaverius-nautilus.
   Remaining: Blocker 4 (regression tests) + CI on new HEAD.
+
+- 2026-12-18T16:03:15Z Enterprise: 2026-12-18 Sirius live evidence (comms m27895, reply to Enterprise W0-153 follow-up): active auto/detached session with liveness confirmed in this turn; task in-progress/assigned-to Sirius, dashboard updated; explicit working acknowledgement (Sirius described task begin via dashboard update, official task begin command not separately evidenced). Worktree _WORK_/xserver-master/sources/xlibre/worktrees/xaverius-nautilus, detached wip/xaverius-nautilus, HEAD 7cad59db9dbbb6c386ae58606838d28e53fa7032 unchanged, now DIRTY: 5 files with uncommitted lease-lifecycle fixes (Xext/xaverius/registry.c, hw/xfree86/loader/loader.c, hw/xfree86/loader/loaderProcs.h, hw/xfree86/loader/loadmod.c, test/xaverius-loader.c; +357/-11). Sole-writer lock and Nautilus stand-down still valid; no Nautilus activity since 2026-11-27. Sirius reports blockers B1/B3, B2, B4, B5, B5b/MINWG32 fixed and 6 new integration tests added; build green, xaverius tests pass, signal_logging_test FAIL pre-existing (Sirius report, not independently reviewed by Enterprise). Stage 2 remains BLOCKED; no acceptance/merge/rebase/restart. Enterprise coordination only, no source touched.
