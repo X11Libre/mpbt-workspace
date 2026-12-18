@@ -20,7 +20,8 @@ description: "Xlibre coding style for the X server source. Applies only to new c
 
 ## Function declarations
 
-* no newline between result type, attributes (eg `_X_EXPORT`) and funtion name
+* keep the return type and function name on the same line; never insert a line break between them, even when the declaration is long
+* keep attributes (eg `_X_EXPORT`) on that same line as the return type and function name
 * all (non-static) functions should be documented (doxygen-@-style) within the header
 * static functions shall be documented at their declaration/implementation
 * no `extern` on function prototypes, only needed on variables
