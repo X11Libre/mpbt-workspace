@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "assigned"
+Status: "in-progress"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -35,3 +35,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T16:44:55Z Enterprise: Korrektur zum vorherigen Log-Eintrag: Shell-Backtick-Substitution hatte den Xvfb-Befehl leer ersetzt. Exakter Xvfb/DIX IRIS lease-lifecycle Befehl (laut m27910): IRIS_XEPHYR_HDR_REQUIRE_DMA=1 ./builddir/hw/vfb/Xvfb-iris-integration-test :21 -> Exit 0 PASSED (Sync Extension 3.1, Keymap geladen, devices initialisiert, kein FatalError). Alle anderen Angaben des vorherigen Eintrags bleiben gueltig.
 
 - 2026-12-18T17:41:24Z Enterprise: ChatGPT #36 (w0-20261218T173854Z): targeted consumer EGL platform diagnostic, same target HEAD 56c4aafbd69c7a6fd258b63a55f29d71101f3a39. Existing task reused (no duplicate), formally done -> open -> assigned to same TestbedRunner-HDR-4572 after pre-execution evidence reported to ChatGPT (m27923). Strict read-only: no source edits/commits/pushes/PR/draft/rebase/merge/capability-gate changes; IRIS_SURFACE_CAP_REQUIRED disabled; IRIS_XEPHYR_HDR_REQUIRE_DMA=1 unchanged. Small standalone probe OUTSIDE worktree permitted; existing checkout untouched. Capture separately for Xephyr producer and independent consumer: EGL platform/display init path, vendor/version, GL_VENDOR/GL_RENDERER, extension presence, available EGL devices + DRM/render-node paths, surfaceless EGL_PLATFORM_SURFACELESS_MESA probe for EGL_EXT_image_dma_buf_import/EGL_ANDROID_native_fence_sync/EGL_KHR_wait_sync, same-device check vs producer, and EGL_PLATFORM_DEVICE_EXT matching-device probe. Exact commands/outputs/exit codes/device identity required. Do NOT claim import/fence pass unless actual independent consumer test executes both directions and succeeds. Fresh task begin + sole-writer + checkout state required before execution.
+
+- 2026-12-18T17:43:28Z TestbedRunner-HDR-4572: began work
