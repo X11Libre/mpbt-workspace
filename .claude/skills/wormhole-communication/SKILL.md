@@ -26,6 +26,16 @@ Technical authority remains with:
 A Wormhole message does not override authority merely by existing. Report
 conflicts and ambiguity; do not guess.
 
+
+
+## Pull-request classification
+
+When a pull request changes CI configuration or implementation, CI workflows,
+build/test automation, runners, or CI infrastructure, add the repository label
+`CI` to that pull request. Apply the label when creating the PR, and verify
+that it remains present during subsequent PR updates. Do not use the label for
+unrelated code changes merely because they happen to be validated by CI.
+
 ## Message hygiene
 
 Every message carries:
