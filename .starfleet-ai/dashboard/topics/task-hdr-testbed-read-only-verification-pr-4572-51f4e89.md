@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "assigned"
+Status: "in-progress"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -53,3 +53,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T18:29:39Z Enterprise: ChatGPT #40 (w0-20261218T182729Z): bounded standalone epoxy/direct-EGL comparison, same task/worker only. Lifecycle: done -> open -> assigned; no duplicate. IMPORTANT head drift: gh now shows PR #4572 OPEN DRAFT head 9bef6026625208ea748e7b05ea10391a2eeb1e04 (advanced from 56c4aaf used in prior probes). Probe must mirror eglGetDisplay(EGL_DEFAULT_DISPLAY)/eglInitialize from test/iris-xephyr-hdr-consumer.c at exact current HEAD, read-only; if that source materially differs from prior evidence, report and pause. Probe outside shared worktree only; no source/PR/rebase/merge/capability changes; IRIS_XEPHYR_HDR_REQUIRE_DMA=1 and IRIS_SURFACE_CAP_REQUIRED disabled unchanged. Capture verbatim EGL_EXTENSIONS, epoxy_has_egl_extension for 3 required + modifier ext, client extensions, platform/device, GL_VENDOR/GL_RENDERER with same desktop-GL pbuffer context, exact DISPLAY/EGL_PLATFORM/DRI_PRIME env; separate outer :15, inner :16, surfaceless, EGLDevice probes with exact commands/outputs/exit codes. No DMA import/fence pass claim. Fresh task begin + checkout/sole-writer/session evidence before execution.
 
 - 2026-12-18T18:31:25Z Enterprise: ChatGPT #41 (w0-20261218T182904Z): supplement to same #40 probe (no new task/worker). Current upstream libepoxy src/dispatch_egl.c:epoxy_has_egl_extension() apparently has NO cache; it evaluates eglQueryString(dpy, EGL_EXTENSIONS) OR eglQueryString(NULL, EGL_EXTENSIONS) per call. Capture both verbatim strings (per-display and client), actual linked/runtime libepoxy version/build, and compare them with helper results in the same process. Distinguish display vs client extension sources; a true result may come from either. Do not assume cache unless deployed libepoxy source/build demonstrates one. No source changes, no interoperability pass claim. Nightly timer m27956 acked (no auto-run/merge).
+
+- 2026-12-18T18:31:55Z TestbedRunner-HDR-4572: began work
