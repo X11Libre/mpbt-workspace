@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "open"
+Status: "assigned"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
