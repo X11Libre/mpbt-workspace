@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "done"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -47,3 +47,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T18:03:30Z TestbedRunner-HDR-4572: began work
 
 - 2026-12-18T18:12:11Z Enterprise: 2026-12-18 progress (m27945, reply to status ping m27943): worker ran standalone eglinfo with outer DISPLAY=:15 (Xvfb) and inner DISPLAY=:16 (Xephyr, argv :16 -screen 1024x768x24 -glamor -glamor_gles2). Both report Mesa 1.5/iris, Intel UHD620 and all three required extensions (EGL_EXT_image_dma_buf_import, EGL_ANDROID_native_fence_sync, EGL_KHR_wait_sync) + modifiers. The simple "consumer inherits outer :15 and gets a different EGL set than :16" hypothesis is NOT confirmed at standalone eglinfo level; the real consumer EGL context in the Xephyr run still reported lacks DMA-BUF import/native-fence support. Still open: EGLDevice #0 i915/card0 vs #1 llvmpipe extension sets; standalone consumer reproduction of DMA_SKIP; real consumer run with DISPLAY=:16 plus EGL_PLATFORM_DEVICE #0 and both fence directions. No blocker, ETA this run, no session restart, no done until real fence directions measured. Exact eglinfo argv/exit codes for the :15/:16 comparison not yet supplied.
+
+- 2026-12-18T18:16:59Z Enterprise: TestbedRunner-HDR-4572 reported diagnostic COMPLETE on exact HEAD 56c4aafbd69c7a6fd258b63a55f29d71101f3a39 (m27948). Worktree hdr-4572-readonly, clean, sole-writer, read-only; no source/PR/draft/rebase/merge/capability changes. Exact evidence: DISPLAY=:15 eglinfo exit 2 (GBM fallback), DISPLAY=:16 eglinfo exit 2, both Mesa 1.5/iris Intel UHD620 with all 3 required extensions + modifiers; eglinfo -p x11 on :15/:16 exit 0 but eglInitialize failed (X11 EGL platform unavailable on both). EGLDevice #0 i915/card0+renderD128 and #1 swrast both expose all 3 required extensions + modifiers. Standalone consumer probes with fd 999 all exit 1 (expected: no socket pair), so they prove nothing about EGL devices. Real nested Xephyr HDR test with DISPLAY=:15, IRIS_XEPHYR_HDR_REQUIRE_DMA=1, argv ':16 -screen 1024x768x24 -glamor -glamor_gles2' still reaches TRANSFORM_PASS then DMA_SKIP (consumer EGL lacks DMA-BUF import/native-fence) and strict-mode FatalError signal 6. Conclusion: extension mismatch NOT explained by DISPLAY :15 vs :16, not by X11 platform (unavailable on both), not by EGLDevice selection (both have extensions). Possible causes untested without code edits: epoxy-cached extension strings vs eglQueryString, posix_spawn env inheritance, init order, nested Xvfb X11 platform behavior. No root-cause claim. DMA-BUF import + BOTH fence directions NOT executed / NOT passed; strict mode kept, no skip/weakening. Diagnostic task closed with evidence; interoperability remains unproven.
