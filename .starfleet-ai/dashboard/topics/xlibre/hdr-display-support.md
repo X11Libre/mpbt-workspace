@@ -1784,3 +1784,12 @@ Acquire commit edge case: `bb3433cd73ae54eef3de8a6dc46d20e7f3baacee` now quarant
 - No source changes were made in this audit.
 - Exact-head run #50105980046 was still queued at the latest poll; 15 initial jobs have no conclusions yet. Check-runs confirm 16 of 17 entries are queued and only Hurd/QEMU-user were skipped. Do not claim CI success.
 - PR description's Validation section was corrected to reference current HEAD e7b679fc and current exact-head run #50105980046. PR remains Draft; capability gate remains disabled.
+
+
+## 2026-12-18 — Post-CI refresh: master advanced
+
+- Exact HDR HEAD `51f4e89becd8862bc0ec4cbe7903ed35e9e224ce` CI run [#50306429788](https://github.com/X11Libre/xserver/actions/runs/50306429788) completed with 28 successful jobs and one expected Draft auto-merge skip; no failures. The DCO job passed on this exact HEAD; older bot comments refer to intermediate commits.
+- Live master advanced to `8db2d536ed2e997ab486810ae25244c57a75af6d` after the HDR commit. Compare is 1 ahead / 1 behind; the intervening master commit changes only `Xext/randr/rrscreen.c`, which is not among the 61 HDR paths. No rebase/source edit was made in this refresh. CI evidence remains tied to the old branch HEAD until rebased and rerun.
+- PR #4572 remains open/Draft; no reviews or inline review threads found. Keep `IRIS_SURFACE_CAP_REQUIRED` disabled.
+- Enterprise message #31 is imported/processed only. No correlated task capture, explicit acceptance/task begin, worker/session identity, isolated checkout, or sole-writer evidence found. No testbed execution is claimed and no existing ship/session was touched.
+- Remaining: safely rebase the one-commit HDR branch onto current master and rerun exact-head CI; obtain real GPU/EGL DMA-BUF/native-fence and compositor interop evidence; obtain VKMS/hardware KMS lifecycle evidence. Do not claim hardware validation or open the capability gate.
