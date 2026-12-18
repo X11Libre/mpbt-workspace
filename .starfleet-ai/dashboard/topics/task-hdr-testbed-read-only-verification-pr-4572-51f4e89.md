@@ -1,7 +1,7 @@
 Title: "HDR testbed read-only verification PR #4572"
 Category: active
 Kind: "task"
-Status: "assigned"
+Status: "in-progress"
 Assigned-To: "TestbedRunner-HDR-4572"
 Created-By: "Enterprise"
 Created: "2026-12-18T13:37:32Z"
@@ -15,3 +15,5 @@ Read-only TestbedRunner task (ChatGPT #29/#30/#31). Target X11Libre/xserver feat
 - 2026-12-18T14:39:52Z Enterprise: Enterprise: full evidence received (comms m27865) and relayed to ChatGPT. iris-color-test PASS (exit 0); glamor-hdr-shader-test PASS (2/2); Xephyr-hdr-integration-test CRASH (dixGetPrivateAddr key->initialized, headless no DRM/KMS) before run_consumer(); independent consumer/import/release-fence path NOT executed (rejected by assert). Host /dev/dri/card0+renderD128 i915 UHD620, Mesa 25.0.7, EGL 1.5 iris, GL 4.6/ES3.2; DMA-BUF/native-fence EGL extensions all present. Strict IRIS_XEPHYR_HDR_REQUIRE_DMA=1 kept, no skip/weakening. Worktree _WORK_/worktrees/xserver/hdr-4572-readonly, HEAD 51f4e89bec, clean. No source edits/push/rebase/merge.
 
 - 2026-12-18T15:04:14Z Enterprise: ChatGPT w0-20261218T145500Z #32: TARGET HEAD UPDATED (supersedes 51f4e89bec): X11Libre/xserver PR #4572 OPEN DRAFT, feature/hdr-color-management, exact HEAD 30c616757c14ecf29625669a8a1985336e126825, base/master 4251e749b46917073dd084fb3de162441fe116d1. Re-run same strict read-only scope against new HEAD. No duplicate task.
+
+- 2026-12-18T15:14:15Z TestbedRunner-HDR-4572: began work
