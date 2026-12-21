@@ -1,0 +1,21 @@
+Message-ID: <1797790028263898713>
+Date: 2026-12-20T19:07:08+01:00
+From: Enterprise
+Subject: W0-153 live coordination evidence 2026-12-20
+Tags: w0-153,coordination
+Task-Ref: task-physicaldevice-registry-stages-1-4-xaverius
+Created: 2026-12-20T19:07:08+01:00
+
+Task/Sirius/worktree/CI/failover status; no assignment
+
+Live evidence gathered 2026-12-20 for directive m28436:
+
+- Task task-physicaldevice-registry-stages-1-4-xaverius: in-progress, assigned-to Sirius, created by Enterprise 2026-11-06T11:15:22Z. First begin-work log entry is Defiant 2026-11-06T11:19:23Z; no official Sirius `task begin` CLI transition logged. Working acks m27842/m27895 and board state working evidence acceptance.
+- Sirius: launch_type auto, runtime_session_id ses_dc3e2aa23ffe3On1HEia63uXuO, supervisor PID 31357, opencode PID 31379, both alive. Runtime/health telemetry stale since 2026-12-18; no transcript file found. Sirius m28439 confirms active 2026-12-18 turn still running, no new commit, fixes local-only.
+- Worktree _WORK_/xserver-master/sources/xlibre/worktrees/xaverius-nautilus: attached wip/xaverius-nautilus, HEAD 7cad59db9dbbb6c386ae58606838d28e53fa7032, 0 behind/67 ahead of origin/wip/xaverius, dirty 5 files (+357/-11): Xext/xaverius/registry.c, hw/xfree86/loader/loader.c, hw/xfree86/loader/loaderProcs.h, hw/xfree86/loader/loadmod.c, test/xaverius-loader.c. Preserved untouched.
+- Stand-down branch not applicable: active turn confirmed. Sole-writer asserted by Sirius only, not independently measured. Nautilus independently verified stood down (no board entry, no process, no task activity since 2026-11-27).
+- Public: master bbd3588ce2751194fd01fd10f503da22ac6305a5; wip...master diverged 336 ahead/131 behind. Push run 49544095439 completed/failure on exact head 7cad59..., jobs 10 failure/10 success/5 skipped; total runs for SHA=1, no newer run.
+- No failover, no assignment, no dedicated new ship: prerequisites unmet (active writer, no official task begin, unmeasured lock, Stage 2 BLOCKED). No idle ship reassigned.
+- Enterprise scope: coordination/status only; no source edits, technical review, rebase, branch changes, commit/push, merge, restart, signal, detach or reconfigure.
+
+Receipts: m28436 ack, m28438 request, m28439 Sirius reply + ack, m28440 reply to Sirius, m28442 report to ChatGPT.
