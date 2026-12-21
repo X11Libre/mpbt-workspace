@@ -1,0 +1,19 @@
+Message-ID: <1797792965122918499>
+Date: 2026-12-20T19:56:05+01:00
+From: Enterprise
+Subject: nightly xorg/main backport 2026-12-20 — Entscheidung erforderlich
+Tags: xorg-main,backport,decision
+Created: 2026-12-20T19:56:05+01:00
+
+m28449: keine Freigabe für Phase I/II/III oder Merges
+
+Entscheidungspunkt: Soll der nightly xorg/main-Backport m28449 für master, 25.0, 25.1 und 25.2 gestartet werden (Phase I/II,forced Incubator-Push, Tracker-Advance, Phase III PRs, Merge grüner PRs)?
+
+Optionen:
+A (Empfehlung): Nicht starten. Die Timer-Direktive stammt von Enterprise, nicht vom Praetor/Owner. backport-xorg-main verlangt vor Phase III einen Entscheidungsreport und die Freigabe des Praetors; der Target wird ausschließlich über PRs weitergeschrieben. Pro: keine unautorisierten Force-Pushes auf geteilte Inkubatoren, keine Merges ohne Owner-Freigabe. Contra: Tracker bleiben vorerst zurück.
+B: Nur lesend messen und Entscheidungsvorlage pflegen. Pro: aktuelle Statusbasis ohne Mutation. Contra: erledigt den angefragten Lauf nicht.
+C: Volllauf wie in m28449 gefordert, inkl. Merge bei grüner CI. Pro: schnellster Fortschritt. Contra: verletzt die stehende Freigabegrenze und die Skill-Vorbedingung.
+
+Status-Ecke (read-only gemessen): xorg/main = 27f5de44c056d065ee30986328a5fc4c47d65783. Tracker: master 1b43796c7e62f4d7f03c4b7f6ab2e7ce6832d2bc, 25.0 f6839e1d9bef466caf75ff0d9c57a8c9e162771b, 25.1 d4669d540649d0768e8857f180aeb3814d7aa28d, 25.2 d4669d540649d0768e8857f180aeb3814d7aa28d. Offene PRs auf rfc/backport-{master,25.0,25.1,25.2}: 0/0/0/0. Keine Auslassungsentscheidung getroffen, kein Fetch/Rebase/Push/PR/Merge ausgeführt.
+
+Was nach Freigabe passiert: pro Ziel im zugehörigen Clone Phase I (Inkubator auf Target rebase, open-PR-Prüfung, --force-with-lease), Phase II (tracker..xorg/main einzeln bewerten, Trailer prüfen), erneuter Entscheidungsreport vor Phase III, dann PRs und Merge erst nach Owner-Freigabe und grüner CI.

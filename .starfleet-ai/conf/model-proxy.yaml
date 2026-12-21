@@ -75,10 +75,10 @@ model_proxy:
           provider: "nvidia-direct"
           context_window: 131072
           priority: 6
-        - id: "meta/muse-glimmer-30b"
-          provider: "nvidia-direct"
-          context_window: 131072
-          priority: 7
+#        - id: "meta/muse-glimmer-30b"
+#          provider: "nvidia-direct"
+#          context_window: 131072
+#          priority: 7
         - id: "openai/gpt-oss-20b"
           provider: "nvidia-direct"
           context_window: 131072
@@ -122,10 +122,10 @@ model_proxy:
           provider: "nvidia-direct"
 #          context_window: 131072
           priority: 5
-        - id: "meta/muse-glimmer-30b"
-          provider: "nvidia-direct"
+#        - id: "meta/muse-glimmer-30b"
+#          provider: "nvidia-direct"
 #          context_window: 131072
-          priority: 6
+#          priority: 6
         - id: "openai/gpt-oss-20b"
           provider: "nvidia-direct"
 #          context_window: 131072
@@ -149,10 +149,10 @@ model_proxy:
           provider: "nvidia-direct"
           context_window: 131072
           priority: 1
-        - id: "meta/muse-glimmer-30b"
-          provider: "nvidia-direct"
-          context_window: 131072
-          priority: 4
+#        - id: "meta/muse-glimmer-30b"
+#          provider: "nvidia-direct"
+#          context_window: 131072
+#          priority: 4
 #        - id: "meta/llama-3.2-11b-vision-instruct"
 #          provider: "nvidia-direct"
 #          context_window: 131072
