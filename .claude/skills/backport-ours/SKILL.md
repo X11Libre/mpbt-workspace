@@ -9,6 +9,35 @@ Dieser Workflow portiert **unsere eigenen** Commits aus gemergten master-PRs auf
 Release-Zweige. Für `xorg/main` gibt es `backport-xorg-main` — die beiden Workflows sind
 verschieden, siehe `backport` (Router).
 
+## Verbindlicher Xserver-Bugfix-Lebenszyklus
+
+Sobald ein **echter Bug** im Xserver identifiziert und als solcher bestätigt ist, gehört
+der vollständige Vorgang dazu — nicht nur ein Fix-PR:
+
+1. **Master-Fix-PR:** einen Bugfix-PR gegen `master` erstellen. Der PR beschreibt
+   Ursache, Fehlerbild und Korrektur; er ist kein Sammel-PR für unabhängiges Cleanup.
+2. **Bug-Ticket:** ein Issue anlegen, das den Bug präzise dokumentiert: betroffenes
+   Verhalten und Code, Auslöser/Reproduktion soweit bekannt, Auswirkungen sowie
+   betroffene Branches. Das Ticket ist der gemeinsame Bezugspunkt.
+3. **Release-Backports:** jeden unterstützten Release-Branch einzeln prüfen und für
+   **jeden tatsächlich betroffenen** Branch einen eigenen Backport-PR öffnen. Nicht
+   betroffene bzw. bereits korrigierte Branches werden nachvollziehbar festgehalten;
+   keine leeren oder unnötigen Backport-PRs.
+4. **Cross-Linking:** Master-PR, sämtliche Backport-PRs und Bug-Ticket müssen
+   gegenseitig eindeutig aufeinander verweisen. Die Backport-PRs nennen zusätzlich
+   den ursprünglichen Master-Fix.
+5. **Zuweisung:** alle Backport-PRs und das Bug-Ticket an **`@callmetango`**
+   assignen. Der Master-PR wird dadurch nicht automatisch mit zugewiesen.
+6. **Merge-Grenze:** Backport-PRs auf `release/*` werden **niemals automatisch**
+   gemerged. Sie bleiben bis zum manuellen Merge durch den Maintainer offen
+   (üblicherweise `@callmetango`); grüne CI, Review-Bot-Erfolg oder Auto-Merge-
+   Einstellungen sind keine Merge-Autorisierung.
+
+Die Regel gilt für bestätigte Xserver-Bugs unabhängig davon, ob der Fehler bei einer
+PR-Prüfung, beim Testen, durch einen Report oder bei sonstiger Codeanalyse gefunden
+wurde. Bei einem bloßen Verdacht erst Ursache und Bug-Status klären; nicht vorschnell
+ein Bug-Ticket oder Backports als erledigte Pflicht behaupten.
+
 ## Branch-Regel, und die ist nicht verhandelbar
 
 **Ein Branch pro Task**, zum Beispiel:
