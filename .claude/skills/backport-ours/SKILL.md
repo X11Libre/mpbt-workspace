@@ -1,6 +1,6 @@
 ---
 name: backport-ours
-description: "Backporting our own merged master commits/PRs down to the release lines (25.2 / 25.1 / 25.0), one PR per branch, on a per-task branch. Load when porting our own fix or feature to older releases, or when asked to backport a merged master PR. NOT for porting xorg/main — that is the backport-xorg-main skill."
+description: "Backporting our own merged master commits/PRs down to the release lines (25.3 / 25.2 / 25.1 / 25.0), one PR per branch, on a per-task branch. Load when porting our own fix or feature to older releases, or when asked to backport a merged master PR. NOT for porting xorg/main — that is the backport-xorg-main skill."
 ---
 
 # backport-ours — eigene master-Commits auf Releases
@@ -43,6 +43,7 @@ ein Bug-Ticket oder Backports als erledigte Pflicht behaupten.
 **Ein Branch pro Task**, zum Beispiel:
 
 ```
+rfc/backport-25.3-<task>          release/25.3
 rfc/backport-25.2-<task>          release/25.2
 rfc/backport-25.1-<task>          release/25.1
 rfc/backport-25.0-<task>          release/25.0

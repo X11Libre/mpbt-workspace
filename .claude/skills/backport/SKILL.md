@@ -103,6 +103,7 @@ konfigurierte Clones pro target-branch:
 | `release/25.0` | `_WORK_/xserver-25.0` |
 | `release/25.1` | `_WORK_/xserver-25.1` |
 | `release/25.2` | `_WORK_/xserver-25.2` |
+| `release/25.3` | `_WORK_/xserver-25.3` |
 
 Alles für master passiert im `xserver-master`-Clone, alles für `release/25.0` im
 `xserver-25.0`-Clone, und so weiter. Im falschen Clone submitted man gegen die falsche Baseline
@@ -192,7 +193,7 @@ Ein PR-Subject sagt, woher ein Backport kommt:
 
 | Workflow | PR-Subject |
 |---|---|
-| `backport-ours` (eigener master-Commit) | `(release/25.2) <Subject>` |
+| `backport-ours` (eigener master-Commit) | `(release/25.2) <Subject>` bzw. `(release/25.3) <Subject>` |
 | `backport-xorg-main` (xorg/main-Commit, master) | `(xorg) (master) <Subject> (backport of #NNNN)` |
 | `backport-xorg-main` (xorg/main-Commit, Release) | `(xorg) (release/25.0) <Subject> (backport of #NNNN)` |
 

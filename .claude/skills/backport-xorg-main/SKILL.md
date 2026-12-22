@@ -10,7 +10,7 @@ Commits aus unseren master-PRs gibt es `backport-ours` — die beiden Workflows 
 und nicht austauschbar, siehe `backport` (Router).
 
 Der Workflow läuft **pro Target vollkommen unabhängig** und **immer im Clone, der zu diesem
-Target gehört**: `_WORK_/xserver-master` für master, `_WORK_/xserver-25.0` / `-25.1` / `-25.2`
+Target gehört**: `_WORK_/xserver-master` für master, `_WORK_/xserver-25.0` / `-25.1` / `-25.2` / `-25.3`
 für die Releases. Es sind getrennte mpbt-Clones mit getrennter `make-pr.*`-Konfiguration.
 
 ## Die gemeinsamen Inkubator-Regeln stehen im Router
@@ -192,13 +192,13 @@ als offen erscheint.
 
 Für jedes Ziel ist **alles eigene** und läuft ohne Bezug zu den anderen:
 
-| | master | release/25.0 | release/25.1 | release/25.2 |
-|---|---|---|---|---|
-| **Inkubator** | `rfc/backport-master` | `rfc/backport-25.0` | `rfc/backport-25.1` | `rfc/backport-25.2` |
-| **Tracker** | `tracking/xorg/main-on-master` | `tracking/xorg/main-on-25.0` | `tracking/xorg/main-on-25.1` | `tracking/xorg/main-on-25.2` |
-| **PR-Basis** | `master` | `release/25.0` | `release/25.1` | `release/25.2` |
-| **Clone** | `_WORK_/xserver-master` | `_WORK_/xserver-25.0` | `_WORK_/xserver-25.1` | `_WORK_/xserver-25.2` |
-| **Auslassliste** | eine Datei, alle Zeilen tragen ihr Kriterium; pro Ziel die passenden Zeilen | | | |
+| | master | release/25.0 | release/25.1 | release/25.2 | release/25.3 |
+|---|---|---|---|---|---|
+| **Inkubator** | `rfc/backport-master` | `rfc/backport-25.0` | `rfc/backport-25.1` | `rfc/backport-25.2` | `rfc/backport-25.3` |
+| **Tracker** | `tracking/xorg/main-on-master` | `tracking/xorg/main-on-25.0` | `tracking/xorg/main-on-25.1` | `tracking/xorg/main-on-25.2` | `tracking/xorg/main-on-25.3` |
+| **PR-Basis** | `master` | `release/25.0` | `release/25.1` | `release/25.2` | `release/25.3` |
+| **Clone** | `_WORK_/xserver-master` | `_WORK_/xserver-25.0` | `_WORK_/xserver-25.1` | `_WORK_/xserver-25.2` | `_WORK_/xserver-25.3` |
+| **Auslassliste** | eine Datei, alle Zeilen tragen ihr Kriterium; pro Ziel die passenden Zeilen | | | | |
 
 Die Auslassliste ist **eine** Datei, aber jede Zeile nennt ihr Kriterium, und
 welche Zeile für welches Ziel gilt, ergibt sich aus dem Kriterium — nicht aus
@@ -616,7 +616,7 @@ Nicht ungeprüft übernehmen, das hier ist eine Momentaufnahme und dient nur der
 ```sh
 # Tracker-Stand je Target
 git fetch xorg main
-for t in master 25.0 25.1 25.2; do
+for t in master 25.0 25.1 25.2 25.3; do
   printf '%s %s %s\n' "$t" \
     "$(git rev-parse --short origin/tracking/xorg/main-on-$t)" \
     "$(git rev-list --count origin/tracking/xorg/main-on-$t..xorg/main)"
