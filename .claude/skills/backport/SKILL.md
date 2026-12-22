@@ -106,7 +106,7 @@ konfigurierte Clones pro target-branch:
 | `release/25.3` | `_WORK_/xserver-25.3` |
 
 Alles für master passiert im `xserver-master`-Clone, alles für `release/25.0` im
-`xserver-25.0`-Clone, und so weiter. Im falschen Clone submitted man gegen die falsche Baseline
+`xserver-25.0`-Clone, alles für `release/25.3` im `xserver-25.3`-Clone, und so weiter. Im falschen Clone submitted man gegen die falsche Baseline
 und findet es später nicht wieder.
 
 ### Auslassungen festhalten
