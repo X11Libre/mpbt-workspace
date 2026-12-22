@@ -1,7 +1,7 @@
 Title: "PhysicalDevice Registry Stages 1-4 (Xaverius)"
 Category: active
 Kind: "task"
-Status: "in-progress"
+Status: "assigned"
 Assigned-To: "Sirius"
 Created-By: "Enterprise"
 Created: "2026-11-06T11:15:22Z"
