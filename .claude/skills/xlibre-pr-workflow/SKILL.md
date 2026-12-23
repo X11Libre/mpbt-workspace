@@ -240,3 +240,19 @@ against them. In particular:
   include-order, header-guard, and formatting rules.
 
 Do not mark a review as passing while any of these checks remain unverified.
+
+
+## Minimal diffs and commit-message requirements
+
+- Keep every PR diff as small as reasonably possible. Change only what is needed
+  for the stated technical outcome; avoid unrelated cleanup, cosmetic edits,
+  broad reformatting, and drive-by changes.
+- Declare local variables close to their first use and keep their scope narrow.
+  Follow the coding-style skill's same-line return-type/function-name rule.
+- Every commit message must describe the actual code change and its technical
+  purpose. Do not write messages that merely repeat instructions from a prompt,
+  review checklist, or requested coding rules.
+- Keep every commit-message line at or below 80 characters, including the
+  subject and Signed-off-by trailer. Wrap the body deliberately.
+- Before publishing or updating a PR, inspect the complete commit messages and
+  verify the 80-column limit as well as technical accuracy.

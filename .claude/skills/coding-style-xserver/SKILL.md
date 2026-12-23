@@ -13,6 +13,7 @@ description: "Xlibre coding style for the X server source. Applies only to new c
 
 ## Formatting rules
 
+* keep diffs minimal: make only changes required by the task; avoid unrelated cleanup, cosmetic edits, churn, and gratuitous reformatting
 * always use braced bodies on `if`/`while`/`for`/`else` (starting brace at same line, eg `if (...) {`)
 * use stdbool's `bool` instead of Xlib's `Bool` for new functions, parameters, return values, and fields whenever possible; retain `Bool` only where compatibility, an existing interface, or a required Xlib API dictates it
 * `assert()` is forbidden in production/server/driver code. Use it only in test code; production code must validate conditions and handle failures explicitly (return an error, fail safely, or use the established server error path)
@@ -22,6 +23,7 @@ description: "Xlibre coding style for the X server source. Applies only to new c
 ## Function declarations
 
 * keep the return type and function name on the same line; never insert a line break between them, even when the declaration is long
+* declare local variables at the point where they are first needed; keep their scope as narrow as practical, and avoid declarations far ahead of their first use
 * keep attributes (eg `_X_EXPORT`) on that same line as the return type and function name
 * all (non-static) functions should be documented (doxygen-@-style) within the header
 * static functions shall be documented at their declaration/implementation
