@@ -186,3 +186,33 @@ git branch -r --list 'origin/tmp-*'   # Altlast auf origin
 **Ein abgebrochener make-pr-Lauf darf nie im Agenten-Schiff liegen bleiben.** `xx-make-pr`
 lässt im Fehlerfall einen halben Cherry-Pick im Clone zurück, und jeder weitere Aufruf
 arbeitet dann auf diesem Zustand weiter.
+
+
+## Execution-environment boundary: Starfleet fleet versus ChatGPT
+
+The `xx-make-pr` requirement above applies **only to OpenCode/Starfleet fleet
+ships and local agents** operating in the user's configured workspace clone.
+It does **not** apply to ChatGPT sessions using the connected GitHub integration.
+
+ChatGPT is authorized to create and manage its own xserver/driver PRs directly
+through the GitHub API. Do not block ChatGPT PR creation because the local
+workspace clone or `starfleetctl` executable is unavailable, and do not hand
+ChatGPT a shell command as a substitute for creating the PR when the GitHub
+integration is available.
+
+For ChatGPT-created PRs, preserve the repository's substantive submission
+requirements through the API:
+
+- Base the PR on the configured upstream branch (normally `master`) and use
+the title format `(master) <commit subject>`.
+- Assign `metux` and request team reviewer `dev` (`X11Libre/dev`).
+- Set `maintainer_can_modify=true` where supported.
+- Apply the `CI` label when the PR changes CI workflows, runners, build/test
+automation, or CI infrastructure, as required by the Wormhole communication
+skill.
+- Run the `bot-review` skill and apply its verdict label after review.
+- Do not merge or enable auto-merge unless the owner explicitly authorizes it;
+all other branch-specific merge restrictions remain in force.
+
+This is an execution-environment exception only. It does not waive review,
+metadata, CI-label, bot-review, ownership, or merge-authority requirements.
