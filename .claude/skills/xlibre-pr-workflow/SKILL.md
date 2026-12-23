@@ -216,3 +216,27 @@ all other branch-specific merge restrictions remain in force.
 
 This is an execution-environment exception only. It does not waive review,
 metadata, CI-label, bot-review, ownership, or merge-authority requirements.
+
+
+## Mandatory xserver source-policy preflight
+
+Before publishing or updating an xserver/driver PR, read the current
+`coding-style-xserver` and `licensing` skills and inspect every changed file
+against them. In particular:
+
+- No `assert()` in production/server/driver code; assertions are permitted
+  only in tests. Production paths must handle invalid states and failures
+  explicitly.
+- Every newly added file, including private headers and tests, must have the
+  correct SPDX license identifier plus author/copyright header.
+- New functions, return values, parameters, and fields should use C
+  `bool` (`<stdbool.h>`) rather than Xlib `Bool` whenever compatibility
+  or an existing interface does not require `Bool`.
+- Private in-tree driver/module interfaces belong in private headers. If
+  dynamic symbol resolution requires `_X_EXPORT`, keep the declaration and
+  export annotation in the private header; do not expose it through the
+  public SDK headers.
+- Check all new declarations against the repository's function documentation,
+  include-order, header-guard, and formatting rules.
+
+Do not mark a review as passing while any of these checks remain unverified.
