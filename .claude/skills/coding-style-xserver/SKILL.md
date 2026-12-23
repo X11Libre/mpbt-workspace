@@ -14,7 +14,8 @@ description: "Xlibre coding style for the X server source. Applies only to new c
 ## Formatting rules
 
 * always use braced bodies on `if`/`while`/`for`/`else` (starting brace at same line, eg `if (...) {`)
-* use stdbool's `bool` instead of Xlib's `Bool`
+* use stdbool's `bool` instead of Xlib's `Bool` for new functions, parameters, return values, and fields whenever possible; retain `Bool` only where compatibility, an existing interface, or a required Xlib API dictates it
+* `assert()` is forbidden in production/server/driver code. Use it only in test code; production code must validate conditions and handle failures explicitly (return an error, fail safely, or use the established server error path)
 * indent with 4 spaces instead of tab
 * on `#else` and `#endif` add the original `#if(def)` expression as comment, if the whole block spans more than 50 lines or several nested conditionals
 
@@ -43,5 +44,5 @@ description: "Xlibre coding style for the X server source. Applies only to new c
 
 ## Misc
 
-* new files should contain a SPDX-License-Identifier as well author name/email / copyright
+* every new file, including headers and test files, must start with the appropriate `SPDX-License-Identifier`, author name/email, and copyright notice; do not omit the header on declaration-only files
 * header guards shall be named _XLIBRE_XSERVER_<simplified-header-slug>

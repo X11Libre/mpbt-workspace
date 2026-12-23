@@ -27,6 +27,8 @@ Two different scopes — don't conflate them:
   copyright header pattern used throughout `scripts/*` — copy that pattern for any new script
   anywhere, xserver-repo helper scripts included).
 
+**Every new file** must carry its applicable SPDX header and author/copyright notice at the top, including private headers, declaration-only headers, tests, and scripts. Do not treat header files as exempt.
+
 **Not retroactive yet — explicitly deferred, do not act on this without a fresh go-ahead:**
 applying either license to *existing* files. Praetor's stated plan (2026-07-02): eventually
 retrofit files that were written **solely** by the praetor (never touching code originally
