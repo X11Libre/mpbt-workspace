@@ -26,8 +26,16 @@ Full reference: **`reference.md`** in this skill's directory. This skill is the 
 
 | Project | Repo | Branch | Build |
 |---------|------|--------|-------|
-| go-x11proto | `X11Libre/go-x11proto` | `staging` | `make` (pure Go) |
+| go-x11proto | `X11Libre/go-x11proto` | `master` (verify live refs; `staging` was absent on 2026-12-25) | `make` (pure Go) |
 | FlyingTux | `metux/flyingtux` | `master` | no-op (plain Python) |
+
+## Branch selection
+
+The historical development-track decision used a `staging` branch, but the live
+GitHub branch listing checked on 2026-12-25 did not contain `staging`. Do not
+assume that ref exists or create it implicitly. Verify current refs before
+work; use a dedicated task branch from the verified live base (currently
+`master`) unless the owner explicitly directs otherwise.
 
 ## Gotchas
 
