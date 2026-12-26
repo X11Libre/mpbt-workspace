@@ -19,6 +19,7 @@
   "created_at": 1788798446,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "next_fire": 1798513200
 =======
   "next_fire": 1796094000
@@ -26,4 +27,7 @@
 =======
   "next_fire": 1797908400
 >>>>>>> 95ce8e6997 (1)
+=======
+  "next_fire": 1798340400
+>>>>>>> 82e9b4398d (chore: commit pending workspace changes after directive m29701 check)
 }

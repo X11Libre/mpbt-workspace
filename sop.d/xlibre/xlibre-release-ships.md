@@ -1,18 +1,19 @@
 ---
 slug: xlibre/xlibre-release-ships
-title: "Standing release ships XL-0/XL-1/XL-2 (xlibre release work)"
+title: "Standing release ships XL-0/XL-1/XL-2/XL-3 (xlibre release work)"
 order: 45
 ---
 
 ## Standing ships for xlibre release branches
 
-Three dedicated ships, one per release line, model `cruiser`:
+Four dedicated ships, one per release line, model `cruiser`:
 
 | Ship | Release | mpbt Clone | Target Branch | Tracker Branch | Incubator Branch |
 |------|---------|------------|---------------|----------------|------------------|
 | **XL-0** | 25.0 | `_WORK_/xserver-25.0/sources/xlibre/xserver` | `release/25.0` | `tracking/xorg/main-on-25.0` | `rfc/backport-25.0` |
 | **XL-1** | 25.1 | `_WORK_/xserver-25.1/sources/xlibre/xserver` | `release/25.1` | `tracking/xorg/main-on-25.1` | `rfc/backport-25.1` |
 | **XL-2** | 25.2 | `_WORK_/xserver-25.2/sources/xlibre/xserver` | `release/25.2` | `tracking/xorg/main-on-25.2` | `rfc/backport-25.2` |
+| **XL-3** | 25.3 | `_WORK_/xserver-25.3/sources/xlibre/xserver` | `release/25.3` | `tracking/xorg/main-on-25.3` | `rfc/backport-25.3` |
 
 ### Responsibility
 
@@ -30,10 +31,11 @@ Each ship owns **its release completely**:
 - **One ship per release at a time**. If another ship is active in your release, coordinate via comms first.
 - **Publish findings on the bus** immediately (comms + dashboard), not just in final report.
 
-### Handover of existing work (2026-10-08 state)
+### Handover of existing work (2026-10-08 state, updated 2026-12-21 for 25.3)
 
 | Release | Open items | Current owner → Target |
 |---------|------------|------------------------|
+| 25.3 | Fresh release branch `release/25.3` created; workspace config and fetch/build scripts in place; no backports yet | **XL-3** (to be spawned) |
 | 25.2 | Phase III rest (~21 commits, 5 open PRs: #3853, #3854, #3855, #3565, #3570) | Galaxy (Phase I+II done) → **XL-2** |
 | 25.1 | PR #3859 (Phase I+II, 27 commits, meson setup broken: `xorgserver_lib` missing) | Interpid + Defiant review → **XL-1** |
 | 25.0 | No incubator; individual backports (#3858 ns3514, -3776, -misyncfd, -signal-logging, -test-exit-code) | Barcley claimed "Deckung 24+51=72" (CVE pick) → **XL-0** |
@@ -47,6 +49,7 @@ Each ship owns **its release completely**:
 ./.starfleet-ai/bin/starfleetctl session ship-run --name XL-0 --model cruiser
 ./.starfleet-ai/bin/starfleetctl session ship-run --name XL-1 --model cruiser
 ./.starfleet-ai/bin/starfleetctl session ship-run --name XL-2 --model cruiser
+./.starfleet-ai/bin/starfleetctl session ship-run --name XL-3 --model cruiser
 ```
 
 - `--model cruiser` — **REQUIRED**.
