@@ -38,6 +38,50 @@ PR-Prüfung, beim Testen, durch einen Report oder bei sonstiger Codeanalyse gefu
 wurde. Bei einem bloßen Verdacht erst Ursache und Bug-Status klären; nicht vorschnell
 ein Bug-Ticket oder Backports als erledigte Pflicht behaupten.
 
+### Parallelität: Backports nicht vom Master-Merge abhängig machen
+
+Bei einem bestätigten Bugfix dürfen die Release-Backports **parallel** zum
+Master-Fix vorbereitet und als PRs veröffentlicht werden. Nicht auf den Merge
+des Master-PR warten: Der bestätigte Fix-Commit bzw. die geprüfte Patch-Änderung
+ist die gemeinsame Quelle. Das gilt ausdrücklich auch dann, wenn der Master-PR
+noch offen ist.
+
+Ablauf:
+
+1. Master-Fix-Commit/Änderung fertigstellen und technisch prüfen.
+2. Gleichzeitig jeden unterstützten Release-Zweig unabhängig auf Betroffenheit
+   prüfen (**vulnerable** / **already-fixed** / **N-A**).
+3. Für jeden tatsächlich betroffenen Zweig einen eigenen Backport-Commit und
+   PR erstellen. Den Backport gegen den jeweiligen Live-Release-HEAD prüfen;
+   nicht blind den Master-Diff übernehmen, wenn sich der Code dort unterscheidet.
+4. Alle PRs und das Issue sofort gegenseitig verlinken. Die Backport-PRs
+   verweisen auf den Master-Fix-PR, auch wenn dieser noch offen ist.
+5. CI und Reviews auf allen PRs unabhängig verfolgen. Ein fehlender Master-Merge
+   ist kein Grund, einen ansonsten geprüften Backport zurückzuhalten.
+
+Die bestehende Merge-Grenze bleibt unverändert: **keinen** Release-PR automatisch
+mergen und keinen Master- oder Release-PR ohne ausdrückliche Autorisierung
+mergen. Parallel vorbereiten/veröffentlichen bedeutet nicht parallel mergen.
+
+### Originalautor und Herkunft bei übernommenen Bugfixes
+
+Bei einem übernommenen fremden Bugreport oder Patch die Urheberschaft sauber
+erhalten:
+
+- Wenn der Original-Patch im Wesentlichen unverändert übernommen wird und der
+  Commit-Workflow es unterstützt, den ursprünglichen Autor mit dessen
+  verifizierter E-Mail als Git-Author beibehalten.
+- Wenn das technisch nicht möglich ist, die Autorenschaft nicht vortäuschen.
+  Stattdessen im Commit-Text passende Herkunfts-Trailer verwenden, mindestens
+  `Based-on: Name <verified-email>` für übernommene Arbeit und
+  `Reported-by: Name <verified-email>` für den ursprünglichen Fehlerreport;
+  zusätzlich `Original-PR: <URL>`, wenn ein ursprünglicher PR existiert.
+- Bei wesentlicher eigener Umarbeitung ist der tatsächliche Bearbeiter Author;
+  die ursprüngliche Arbeit bleibt über `Based-on:`/weitere Provenienz-Trailer
+  sichtbar.
+- Den erforderlichen eigenen `Signed-off-by:`-Trailer unabhängig davon setzen.
+  Namen und E-Mail-Adressen nur aus verifizierten Quellen übernehmen.
+
 ## Branch-Regel, und die ist nicht verhandelbar
 
 **Ein Branch pro Task**, zum Beispiel:
