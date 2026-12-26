@@ -187,3 +187,15 @@ The 390 backing region is initialized by an indirect per-screen allocator callba
 **Open client-side join.** The NVGLX client trace has a source record with dword +`0x00` used as a 16-byte-stride index and dword +`0x04` copied into the type-3 request key field. This is consistent with the DDX registry index/generation-key pair, but the client parser assignment and exact backing-pointer relation still require proof. In 390, the client entry formula is base +`0xc4408` + index * `0x10`, so entry +`0x08` aliases the DDX key if its base is the DDX registry root. In 470, the client formula is base +`0x42008` + index * `0x10`; aliasing the DDX key at root +`0x4210` requires client_base = DDX_root - `0x3de00`, which is not yet verified.
 
 The unlink helpers do not visibly clear the generation registry entry or reset the counter. Registry-slot reuse/cleanup remains unproven. No runtime exchange has been observed.
+
+## Reverse-engineered ScreenPtr pixmap callback cluster (DDX 550/570)
+
+Evidence: exact SHA-256-pinned DDX binaries recorded in `metux/wormhole-0/NVIDIA_DDX_ABI_ANALYSIS.md`. These are static x86-64 instruction-level observations; no NVIDIA runtime test.
+
+- Wrapper entries: 550.142 `0x2b37a0`; 570.133.07 `0x2b3540`. Both call imported `xf86ScreenToScrn(ScreenPtr)` with incoming RDI at 550 `0x2b37cc` / 570 `0x2b356c`, establishing that the wrapper's primary base is a `ScreenPtr`.
+- Both use the pointer at ScreenPtr+`0x3f0` plus a signed global offset to locate a callback pointer, copy it to ScreenPtr+`0x3f8`, then invoke it with ScreenPtr. The field names remain UNKNOWN.
+- ScreenPtr+`0x330` is called with (ScreenPtr, 0, 0, depth, 0), matching the `CreatePixmap` prototype; +`0x338` is called with PixmapPtr, matching `DestroyPixmap`; +`0x400` receives (PixmapPtr, width, height, depth, bitsPerPixel, devKind, data), matching `ModifyPixmapHeader`.
+- The selected private record fields are +`0x08` data pointer, +`0x18` width, +`0x1c` height, +`0x20` devKind, +`0x24` bits-per-pixel byte, +`0x25` depth byte. The record pointer is selected from a per-screen private-state object at +`0x2c0` or +`0x2c8`, depending on bit 1 of dword +`0xfc4c`; exact C type/field names remain UNKNOWN.
+- These offsets do not match the public ScreenRec candidates: CreatePixmap/DestroyPixmap +`0x2f0`/+`0x2f8` (`PRIVATE_LAST=16`) or +`0x308`/+`0x310` (`PRIVATE_LAST=17`); ModifyPixmapHeader +`0x3c8`/+`0x3e0`. Treat the observed callback cluster as vendor-private/extended ScreenPtr layout or sidecar, not as public ScreenRec fields.
+- Setup caller 550 is function `0x2aa750`, callsite `0x2aa9b3` → installer `0x2b3a80`. It preserves RSI in R12 and passes that value as the ScreenPtr argument. Setup caller 570 is `0x2aa4c0`; instruction at `0x2aa71c` calls `0x2b3819`, seven bytes before installer prologue `0x2b3820`. The target begins in an overlapping alignment-byte sequence (`add %al,(%rax)` x2 when decoded from the call target); this is unresolved and must not be reported as a clean call to `0x2b3820`. A prior raw byte scan falsely matched an E8 byte inside the rel32 displacement at `0x2aa723`.
+
