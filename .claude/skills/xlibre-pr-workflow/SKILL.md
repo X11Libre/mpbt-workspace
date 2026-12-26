@@ -218,6 +218,35 @@ This is an execution-environment exception only. It does not waive review,
 metadata, CI-label, bot-review, ownership, or merge-authority requirements.
 
 
+## Bug-fix issue and attribution discipline
+
+For every confirmed Xserver bug fix, follow the complete lifecycle in
+`backport-ours`. The issue and PRs are separate artifacts with distinct jobs:
+
+- **Issue title:** describe the observable bug or impact, not the implementation,
+  proposed fix, or internal mechanism. Prefer a concise symptom/location title
+  (for example, `dix: memory leak in doListFontsAndAliases()`). Avoid titles
+  such as "free X before returning" or "leak fixed by ...".
+- **Issue body:** record affected behavior/code, trigger or reproduction when
+  known, impact, evidence, and affected release branches. Keep the issue
+  solution-neutral; implementation details belong in the PR.
+- **PR title/body:** describe the actual correction and its technical purpose.
+  Link the bug issue from the master PR and every release backport.
+- **Cross-linking is mandatory:** the issue must list/link the master fix PR
+  and every applicable release backport; the master PR must link the issue and
+  all backports; each backport must link the issue, master fix, and sibling
+  backports where useful. Verify the links after editing all artifacts.
+- **Original attribution:** preserve the original contributor as Git author
+  whenever the source patch is adopted substantially unchanged and the
+  available commit workflow permits it. Preserve their original name and
+  verified email exactly. If author metadata cannot be set, or the patch has
+  been independently reworked, do not misrepresent authorship: retain explicit
+  provenance in commit trailers such as `Based-on:`, `Reported-by:`, and
+  `Original-PR:`, as applicable. Keep the actual committer's required
+  `Signed-off-by:` separately. Do not invent or guess email addresses.
+- Keep the fix minimal and isolated; do not mix unrelated cleanup into the
+  bug-fix commit.
+
 ## Mandatory xserver source-policy preflight
 
 Before publishing or updating an xserver/driver PR, read the current
