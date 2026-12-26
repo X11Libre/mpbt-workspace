@@ -160,3 +160,30 @@ lifts that constraint** — the unexport/struct-layout rules stop being load-bea
 path once the blob is gone. So this doc is the map of what must hold *until* the replacement lands,
 and the checklist of what the open driver must re-provide. (See architecture notes in
 `NVIDIA-OPEN-DDX.md`.)
+
+## Reverse-engineered NV-GLX type-3 per-screen registry (DDX-side; 390/470)
+
+**Scope and evidence.** The following are static instruction-level observations from the exact SHA-256-pinned proprietary DDX binaries, not a public NVIDIA protocol specification and not a claim about runtime behavior. Internal offsets are version-specific and must not be generalized to 550/570 without checking those binaries.
+
+| DDX | SHA-256 of nvidia_drv.so | Registry root | Generation counter | Registry entries |
+|---|---|---:|---:|---|
+| 390.157 | `60905ea80af8ac114cd251a5595987fd7b8ce4c0d5cbbd4bba138e9128740913` | pointer global `0x9c9310` | `0x9acac0` | root + `0xc4410` + index * `0x10` |
+| 470.256.02 | `3a6be89d2b598b99ca707f26c9ab142e25d5122d116770998f3eb372430f3d43` | pointer global `0x833018` | `0x817650` | root + `0x4210` + index * `0x10` |
+
+Both generations register a type-3 node in a per-screen singly linked list:
+- node +`0x10`: selected registry index (0..0x3fff);
+- node +`0x18`: next pointer;
+- node +`0x8c` (390) / +`0x90` (470): old value of the per-screen 32-bit generation counter; this is the key compared with the type-3 request's key field;
+- list head: per-screen context +`0x08` (390) / DevPrivate container +`0x10` (470).
+
+Function map:
+- **390:** registration `0x1362a0` (caller `0x147aa5`); lookup `0x1318d0`; unlink `0x1340a0`; index/key getter `0x1f7280` (outputs node +`0x10` and +`0x8c` through caller-provided pointers; its DDX dispatch/caller remains unresolved).
+- **470:** registration `0xfbf00` (caller `0x10c909`); lookup `0xfc200`; unlink `0xf9d70`; index/key getter `0xf8660`; method-ID-4 handler `0x1097c0` calls the getter and sends a 32-byte reply with registry index at reply +`0x08` and generation key at reply +`0x0c` via `WriteToClient` (callsite `0x10995d`).
+
+The 390 backing region is initialized by an indirect per-screen allocator callback at `[rbx+0x5e50]+0x18`, then zeroed for `0x104408` bytes and stored in global `0x9c9310`. The 470 path calls `dixSetPrivate` for DevPrivateKey `0x833008`, invokes a per-screen allocator callback at `[context+0x5d78]+0x10`, stores the returned backing pointer in globals `0x833010` and `0x833018`, zeroes a page-rounded `0x1a420f` bytes, and writes marker `0x100000080` at backing +`0x44208`.
+
+**Do not conflate this registry with the separate NV-GLX minor-0x03 resource path.** The minor-0x03 helper uses a different per-screen slot array (+`0x118` in 390; +`0xa8` in 470) and returns its own slot index/XID fields. No direct DDX store joins that array to the type-3 linked list.
+
+**Open client-side join.** The NVGLX client trace has a source record with dword +`0x00` used as a 16-byte-stride index and dword +`0x04` copied into the type-3 request key field. This is consistent with the DDX registry index/generation-key pair, but the client parser assignment and exact backing-pointer relation still require proof. In 390, the client entry formula is base +`0xc4408` + index * `0x10`, so entry +`0x08` aliases the DDX key if its base is the DDX registry root. In 470, the client formula is base +`0x42008` + index * `0x10`; aliasing the DDX key at root +`0x4210` requires client_base = DDX_root - `0x3de00`, which is not yet verified.
+
+The unlink helpers do not visibly clear the generation registry entry or reset the counter. Registry-slot reuse/cleanup remains unproven. No runtime exchange has been observed.
