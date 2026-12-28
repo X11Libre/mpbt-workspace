@@ -233,3 +233,7 @@ Direct caller is method-ID-4 handler `0x200f70` (guard `[request+0xd8] == 4`), c
 ## 390 DDX → GLX handshake table registration
 
 DDX setup `0x2087f0` calls `LoaderSymbol("__glXNvHandShake")` (PLT `0x4d670`), builds a 0x178-byte callback table with initializer `0x1ea8e0`, sets header dword `0x0100270f`, and invokes the handshake callback at `0x208914` with (RDI=table, RSI=ScreenPtr+`0x108`). Table +`0x48` is the getter pointer: loaded from GOT VA `0x99ffc8`, whose relative relocation resolves to `0x1f7290`. This is a proven DDX-to-GLX registration edge. The GLX-side relationship between handshake table +`0x48` and the later global interface slot +`0x320` still requires a copy/forwarding edge; do not assume aliasing. Canonical details: `NVIDIA_DDX_ABI_ANALYSIS.md`.
+
+## 470 DDX → GLX handshake callback table
+
+DDX setup `0x110720` resolves `__glXNvHandShake` through `LoaderSymbol` (PLT `0x3c770`), calls table initializer `0x100c90` at `0x11077d`, then invokes the handshake callback at `0x110829` with the table base in RDI. The table is `0x170` bytes. Its key entries are +`0x40` = `0xfcbe0`, +`0x58` = getter `0xf8660`, +`0x68` = `0xf8e10`, +`0x70` = `0xf7f70`. This directly identifies the DDX callback targets used by the GLX handler at `0x8b36c0` (+0x40/+0x70). The GLX-side forwarding from the received table to its later global interface object still needs exact pointer-copy proof. See `NVIDIA_DDX_ABI_ANALYSIS.md`.
