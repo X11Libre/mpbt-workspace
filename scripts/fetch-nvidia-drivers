@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright © 2026 Enrico Weigelt, metux IT consult
 #
-# Download proprietary NVIDIA driver .run installers and extract ONLY the
-# X-server-loadable modules (nvidia_drv.so, libglxserver_nvidia.so, libglx.so).
+# Download proprietary NVIDIA driver .run installers and extract the X-server
+# modules plus client-side GLX/GL libraries needed for protocol/ABI analysis.
 # Nothing is installed. The extracted modules are used to check the xserver's
 # driver ABI against real (incl. OLD) nvidia blobs — see the "Automated reviews"
 # ABI section in AGENTS.md and scripts/nvidia-undefined-symbols.
@@ -15,6 +15,7 @@
 #
 # Env overrides: NVIDIA_ARCH (default Linux-x86_64), NVIDIA_BASE, NVIDIA_DEST.
 # Output layout (gitignored, under _WORK_):  _WORK_/nvidia/<version>/*.so*
+# The extraction marker is versioned so older partial extracts are refreshed.
 #
 set -euo pipefail
 
@@ -22,7 +23,8 @@ ARCH="${NVIDIA_ARCH:-Linux-x86_64}"
 BASE="${NVIDIA_BASE:-https://us.download.nvidia.com/XFree86}"
 WS="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${NVIDIA_DEST:-$WS/_WORK_/nvidia}"
-DEFAULT_VERSIONS=(390.157 470.256.02 550.142 570.133.07)
+EXTRACTOR_VERSION=2
+DEFAULT_VERSIONS=(340.108 390.157 470.256.02 550.142 570.133.07)
 
 versions=("$@")
 [ "${#versions[@]}" -gt 0 ] || versions=("${DEFAULT_VERSIONS[@]}")
@@ -34,8 +36,8 @@ for ver in "${versions[@]}"; do
     cache="$DEST/cache/$run"
     out="$DEST/$ver"
 
-    if [ -f "$out/.extracted" ]; then
-        echo "[$ver] already extracted -> $out ($(ls "$out"/*.so* 2>/dev/null | wc -l) module(s))"
+    if [ -f "$out/.extracted" ] && grep -qx "extractor=$EXTRACTOR_VERSION" "$out/.extracted"; then
+        echo "[$ver] already extracted with extractor v$EXTRACTOR_VERSION -> $out ($(find "$out" -maxdepth 1 -type f -name '*.so*' | wc -l) module(s))"
         continue
     fi
     if [ ! -f "$cache" ]; then
@@ -61,6 +63,7 @@ for ver in "${versions[@]}"; do
     done < <(find "$extract" -maxdepth 2 -type f \
                   \( -name 'nvidia_drv.so*' -o -name 'libglxserver_nvidia.so*' -o -name 'libglx.so*' \
                      -o -name 'libEGL_nvidia.so*' -o -name 'libGLX_nvidia.so*' \
+                     -o -name 'libGL.so*' -o -name 'libnvidia-glcore.so*' \
                      -o -name 'libnvidia-egl-gbm.so*' -o -name 'libnvidia-egl-wayland.so*' \
                      -o -name 'libnvidia-egl-xcb.so*' -o -name 'libnvidia-egl-xlib.so*' \) 2>/dev/null)
     # EGL external-platform / GLVND vendor JSON configs (declare which platforms exist)
@@ -70,7 +73,7 @@ for ver in "${versions[@]}"; do
     rm -rf "$extract"
 
     if [ "$n" -gt 0 ]; then
-        touch "$out/.extracted"
+        printf 'extractor=%s\n' "$EXTRACTOR_VERSION" > "$out/.extracted"
         echo "[$ver] extracted $n NVIDIA GL/GLX/driver file(s) -> $out"
         # NVIDIA_PRUNE_CACHE=1 drops the (large) .run after extract — used by
         # fetch-all-nvidia-drivers so fetching every version doesn't hoard ~150GB.
