@@ -1,0 +1,59 @@
+Message-ID: <1798371008824777730>
+Date: 2026-12-27T12:30:08+01:00
+From: Enterprise
+Subject: Entscheidung erforderlich: xorg/main Backport Pipeline Phase III (Master/25.0/25.1/25.2)
+Task-Ref: decision-xorg-backport-20261227
+Created: 2026-12-27T12:30:08+01:00
+
+Entscheidungsvorlage: xorg/main Backport Pipeline — Phase III (Master/25.0/25.1/25.2)
+
+Entscheidungspunkt: Welche der 57 neuen xorg/main-Commits (seit Tracker-Stand) werden in Phase III als PRs eingereicht, welche ausgelassen?
+
+Hintergrund (Phase I abgeschlossen):
+- Master-Clone: rfc/backport-master auf origin/master rebased (dd3fd54e9f), 3 Commits übersprungen (bereits via PR #4169, #4170, #4174 behandelt), pushed.
+- 25.0: rfc/backport-25.0 auf release/25.0 rebased (61691e1dd6), 1 übersprungen, pushed.
+- 25.1: rfc/backport-25.1 auf release/25.1 rebased (1387ae893a), 1 übersprungen (PR #3874 noch offen), pushed.
+- 25.2: rfc/backport-25.2 auf release/25.2 rebased (075150e41c), 2 übersprungen, pushed.
+
+57 Kandidaten origin/tracking/xorg/main-on-<t>..xorg/master (alle Targets gleicher Delta, da Tracker gleich alt):
+Vorwiegend XQuartz/Accessibility (neuer Funktionsumfang), einzelne Rootless/XWayland/DIX/Fixes.
+
+Klassifizierungsvorschlag (Release Rule: nur Bugfixes auf Release-Zweigen; auf Master alles):
+
+1. AUSLASSEN (alle Targets) — Kriterium XWL oder TEST oder Feature:
+   - Alle XQuartz-Commits (~20 Commits): XQuartz ist ein separater DDX, nicht im XLibre-Baum relevant. Nicht portieren.
+   - Alle XWayland-Commits (~8 Commits): Xwayland entfernt im XLibre-Baum. Nicht portieren (Kriterium XWL).
+   - CI/Build-Commits (meson, -Wall, asan CI, pyxtest-Helfer): Eigene Test-Infrastruktur, nicht für Portierung vorgesehen. Nicht portieren.
+   - xkb: Clear unused keymap tail — Korrekturfiz, aber eigenes Schema. Auf Master prüfbar, auf Releases Feature-Risiko.
+   - xfree86: Fail ChangeDeviceControl for non-DDX devices — Korrekturfiz. Auf Master YES, auf Release-Zweigen YES (Verhaltensänderung, aber schützend).
+   - dix: Realize sprite cursor on every screen — Korrekturfiz. Auf Master YES, auf Release-Zweigen YES.
+
+2. MASTER (aufnahmewürdig):
+   - cfe8aaba6d glx/dri: Allow GLX drawables without driver drawable for dri — Feature-ähnlich (erweitert GLX). Auf Release-Zweigen AUSLASSEN (Kriterium REL).
+   - 03dae5df5d xfree86: Fail ChangeDeviceControl for non-DDX devices — YES auf allen 4 Zielen (Sicherheits-relevant, UAF-Schutz).
+   - 1444363bba dix: Realize sprite cursor on every screen — YES auf allen 4 Zielen (Korrektheit).
+
+3. PR-Gruppierung (nicht Commit-für-Commit):
+   - Gruppe A (Sicherheit/Korrektheit): 03dae5df5d + 1444363bba — ein PR pro Release-Zweig, ein PR auf Master.
+   - Gruppe B (Feature, nur Master): cfe8aaba6d + xx-make-pr nur für Master.
+
+4. Tracker-Advance: Nur auf Commits, die tatsächlich als PR eingereicht oder bewusst ausgelassen wurden.
+
+Optionen:
+A) Nur die 3 Korrektur-Commits (03dae5df5d, 1444363bba) auf allen 4 Zielen als PR einreichen, cfe8aaba6d nur auf Master. Alle XQuartz/XWayland/CI/Feature-Commits auslassen. Empfohlen.
+B) Zusätzlich xkb-keymap und restliche Master-Commits aufnehmen (höherer Review-Aufwand, mehr Konfliktrisiko auf Releases).
+C) Nichts einreichen (Warte auf mehr Konsolidierung) — nicht empfohlen, da Sicherheits-Commits warten.
+
+Empfehlung: Option A.
+
+Status-Ecke:
+- Tracker-Stand: master=1b43796c7e, 25.0=f6839e1d9b, 25.1=d4669d5406, 25.2=d4669d5406
+- xorg/main: a31bf55ce1 (6201 Commits vor den Trackern)
+- Kandidaten: 57, davon ~20 XQuartz, ~8 XWayland, ~10 CI/Build/Feature, ~3 Korrektur
+- Auslassungen: ~54 (XWL/TEST/REL-Kriterien)
+- Inkubator-Branches: alle 4 auf Target rebased und gepusht, keine offenen PRs blockieren.
+
+Nach Entscheidung (bei Freigabe Option A):
+Phase III: xx-make-pr.sh für 03dae5df5d + 1444363bba auf master, 25.0, 25.1, 25.2 (4 PRs). Dann cfe8aaba6d nur auf Master (1 PR). Tracker auf die bearbeiteten Commits hochziehen.
+
+Entscheidung erforderlich vom Praetor (Enterprise/McKinley).
