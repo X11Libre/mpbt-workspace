@@ -217,3 +217,9 @@ The canonical function/field ledger is in `metux/wormhole-0/NVIDIA_DDX_ABI_ANALY
 - +0x68 targets (470 `0xf8e10`, 550 `0x10cc40`, 570 `0x10c950`) use `dixLookupPrivate(ScreenPtr+0x290, key)` and traverse DIX-private per-screen state.
 - +0x70 targets (470 `0xf7f70`, 550 `0x10c1e0`, 570 `0x10bf60`) also use DIX-private per-screen state, derive a registry/slot entry and return a Bool-shaped status.
 - The 470 Type-3 generation-key getter is input slot +0x58 (`0xf8660`) and is called directly by method-ID-4 handler `0x1097c0`. No direct call edge from +0x40/+0x68/+0x70 to that getter/handler has been established. Keep the GLX callback family separate from the Type-3 getter/backing-allocation analysis until an object-identity or data-flow edge is demonstrated.
+
+## 550/570 generation-key getter at input +0x58
+
+The 550 target `0x10e260` and 570 target `0x10df80` are now instruction-decoded. Both take (context, index_out, generation_key_out, status_out, aux_out1, aux_out2), resolve DIX private state from the ScreenPtr at context+`0x10` and ScreenPtr+`0x290`, and write node+`0x10` (index) and node+`0x90` (generation key) through the first two output pointers. They are the same kind of getter as 470 input+`0x58` target `0xf8660`; 390 target `0x1f7280` uses node+`0x10` and +`0x8c`. See the canonical per-instruction mapping in `NVIDIA_DDX_ABI_ANALYSIS.md`, section “550/570 generation-key/index getter at input-table +0x58”.
+
+This does not join the separate +`0x40`/+ `0x68`/+ `0x70` callback family to the getter; no direct call edge was found.
