@@ -223,3 +223,9 @@ The canonical function/field ledger is in `metux/wormhole-0/NVIDIA_DDX_ABI_ANALY
 The 550 target `0x10e260` and 570 target `0x10df80` are now instruction-decoded. Both take (context, index_out, generation_key_out, status_out, aux_out1, aux_out2), resolve DIX private state from the ScreenPtr at context+`0x10` and ScreenPtr+`0x290`, then select a type-specific DIX-private record using keys 550 `0x71f324`/`0x71f320` or 570 `0x74d364`/`0x74d360`. That selected record supplies +`0x10` (index) and +`0x90` (generation key). Helpers `0xdaac0`/`0xda160` fill separate auxiliary metadata; they are not the index/key lookup. They are the same kind of getter as 470 input+`0x58` target `0xf8660`; 390 target `0x1f7280` uses node+`0x10` and +`0x8c`. See the canonical per-instruction mapping in `NVIDIA_DDX_ABI_ANALYSIS.md`, section “550/570 generation-key/index getter at input-table +0x58”.
 
 This does not join the separate +`0x40`/+ `0x68`/+ `0x70` callback family to the getter; no direct call edge was found.
+
+## 390 generation-key getter and method-ID-4 reply path
+
+Correct function entry: `0x1f7290` (not `0x1f7280`; the latter is a 16-byte pre-entry block). A relative relocation initializes GOT VA `0x99ffc8` with `0x1f7290`. The getter resolves ScreenPtr private state using keys `0x9ce980`, then `0x9ce984`/`0x9ce988` selected by the context discriminator. The selected DIX-private record supplies index +`0x10` and generation key +`0x8c`; helper `0xe5700` fills auxiliary outputs.
+
+Direct caller is method-ID-4 handler `0x200f70` (guard `[request+0xd8] == 4`), callsite `0x201076`. It builds a 32-byte reply and sends it through `WriteToClient` PLT `0x4e6c0` at `0x2010cf`. Reply +`0x08` is the index and +`0x0c` the generation key. Client parser assignment and any relation to NVGLX GLX input slot +`0x320` remain unproven. Canonical offsets and register flow are in `NVIDIA_DDX_ABI_ANALYSIS.md`.
