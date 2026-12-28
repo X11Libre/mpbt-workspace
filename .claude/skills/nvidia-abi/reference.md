@@ -208,3 +208,12 @@ The exact binary/function offsets and object-base distinctions are in `metux/wor
 The 550/570 overlay installer writes one callback at **ScrnInfoPtr+0x4d0**, not ScreenPtr+0x4d0. Its wrapper forwards the first argument and a 32-bit second argument to the saved callback; the public member name is UNKNOWN. Stock upstream xorg-server 21.1.3 has `sizeof(ScrnInfoRec)=0x498` and `SetOverscan` at +0x430; +0x4d0 is 0x38 beyond the struct. Upstream `include/displaymode.h` at tag commit `59ee62d6de914bea5dc9b191eca61d3cf38e9fc6` defines `MAXCLOCKS=128`. An earlier hypothesis that a larger `MAXCLOCKS=168` explains the +0xa0 shift is withdrawn. Keep the access as a binary-observed extended callback slot; do not assign a public ScrnInfoRec member or infer allocation safety until the exact NVIDIA target header/allocation contract is recovered.
 
 Canonical detailed evidence: `metux/wormhole-0/NVIDIA_DDX_ABI_ANALYSIS.md`, section “550.142 / 570.133.07 overlay hook set”.
+
+## DDX handshake input callbacks +0x40/+0x68/+0x70 (470/550/570)
+
+The canonical function/field ledger is in `metux/wormhole-0/NVIDIA_DDX_ABI_ANALYSIS.md`, section “Cross-generation DDX input callbacks +0x40/+0x68/+0x70”. The short conclusion:
+
+- +0x40 targets are thunks (470 `0xfcbe0 -> 0xfc9e0`; 550 `0x1118c0 -> 0x1115b0`; 570 `0x1115e0 -> 0x1112e0`). They resolve an NVIDIA per-screen record, use a nested callback table and walk per-screen entries.
+- +0x68 targets (470 `0xf8e10`, 550 `0x10cc40`, 570 `0x10c950`) use `dixLookupPrivate(ScreenPtr+0x290, key)` and traverse DIX-private per-screen state.
+- +0x70 targets (470 `0xf7f70`, 550 `0x10c1e0`, 570 `0x10bf60`) also use DIX-private per-screen state, derive a registry/slot entry and return a Bool-shaped status.
+- The 470 Type-3 generation-key getter is input slot +0x58 (`0xf8660`) and is called directly by method-ID-4 handler `0x1097c0`. No direct call edge from +0x40/+0x68/+0x70 to that getter/handler has been established. Keep the GLX callback family separate from the Type-3 getter/backing-allocation analysis until an object-identity or data-flow edge is demonstrated.
