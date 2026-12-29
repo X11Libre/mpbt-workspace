@@ -247,6 +247,16 @@ For every confirmed Xserver bug fix, follow the complete lifecycle in
 - Keep the fix minimal and isolated; do not mix unrelated cleanup into the
   bug-fix commit.
 
+### Bug-fix versus security-fix classification
+
+Treat `bug-fix` and `security-fix` as mutually exclusive classifications (XOR).
+A change classified as a security fix does **not** also need a separate
+bug-fix classification, label, ticket, or duplicate bug-fix artifact merely
+to satisfy the bug-fix workflow. Apply the security-fix workflow and its own
+required tracking, review, and backport rules; do not add a second bug-fix
+workflow on top of it. A change that is not a security fix may follow the
+bug-fix workflow when it corrects a confirmed bug.
+
 ## Mandatory xserver source-policy preflight
 
 Before publishing or updating an xserver/driver PR, read the current
