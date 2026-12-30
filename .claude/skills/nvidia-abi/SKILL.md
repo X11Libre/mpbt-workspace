@@ -12,13 +12,13 @@ Full reference: **`reference.md`** in this skill's directory. This skill is the 
 
 ## Quick checks
 
-1. **Classify changed symbols:** `scripts/nvidia-abi-check SYM ...` (checks both link-import via `nm` + runtime lookup via string scan)
+1. **Classify changed symbols:** `scripts/nvidia-abi-check SYM ...` (checks link-imports via `nm` plus exact/embedded runtime-name string candidates; a string hit is not proof of a lookup)
 2. **Raw import dump:** `scripts/nvidia-undefined-symbols | sort -u` (link-import only — misses runtime lookups, prefer `nvidia-abi-check`)
 3. **Fetch blobs:** `scripts/fetch-nvidia-drivers [version ...]` or `scripts/fetch-all-nvidia-drivers`
 
 ## Key rules
 
-- **Two ways the blob reaches a symbol:** link-import (`nm -D`) AND runtime lookup (`dlsym()`/`LoaderSymbol()`). Check BOTH — plain `nm` misses the runtime half (#2070).
+- **Two ways the blob reaches a symbol:** link-import (`nm -D`) AND runtime lookup (`dlsym()`/`LoaderSymbol()`). Search BOTH — plain `nm` misses the runtime half (#2070). `nvidia-abi-check` finds string candidates; confirm an actual lookup only with instruction/data-flow evidence, and an invocation only with pointer-flow evidence.
 - **Struct layout:** never reorder/insert/remove fields. Before any extension, trace allocation ownership and all public construction paths. A tail append is only safe if the core owns and sizes every allocation and old out-of-tree consumers only read existing fields; the core must never write the new tail into storage that an old external driver may have allocated or embedded. If driver-side allocation cannot be ruled out, do not extend the struct; use an opaque/private sidecar or accessor instead.
   If a tail extension is justified, put an explicit ABI-boundary comment immediately
   before the first private tail member, stating that everything below is server-private
