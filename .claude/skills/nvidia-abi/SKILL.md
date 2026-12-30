@@ -27,7 +27,7 @@ Full reference: **`reference.md`** in this skill's directory. This skill is the 
   it does not make an unsafe allocation/layout change compatible or replace the proof.
 - **Allocation audit:** distinguish (a) core-allocated objects returned to a DDX from (b) DDX-allocated/embedded objects passed into the core. Search in-tree call sites, public constructors, and lifetime/free paths, but do not treat an in-tree-only search as proof about proprietary blobs. NVIDIA binary symbol/string scans do not reveal allocation sizes or struct ownership; state that limitation explicitly.
 - **Runtime-lookup-only symbols** (e.g. `xf86CursorScreenKeyRec`, `monitorResolution`, `PictureScreenPrivateKey`) must stay `_X_EXPORT`.
-- **Version coverage:** currently 390.157, 470.256.02, 550.142, 570.133.07.
+- **Version coverage:** full dependency-surface sweep for 390.157, 470.256.02, 550.142, 570.133.07; targeted `nvidia_drv.so` lookup verification for 340.108 covers `fbGetGCPrivateKey` and `wfbGetGCPrivateKey` only (not a full 340 symbol sweep).
 
 ## In PR review (bot-review rule 3)
 

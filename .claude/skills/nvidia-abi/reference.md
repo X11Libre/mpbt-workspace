@@ -37,14 +37,13 @@ To check whether a specific change is safe, run the unexported/changed names thr
 
 ## Versions checked
 
-`390.157`, `470.256.02`, `550.142`, `570.133.07` (legacy 390 → current 570). The findings below
-hold across **all** of these unless noted. **TODO:** widen with
+Full dependency-surface sweep: `390.157`, `470.256.02`, `550.142`, `570.133.07` (legacy 390 → current 570). The findings below hold across these four unless noted. A targeted legacy check of the exact `340.108` `nvidia_drv.so` additionally confirms `fbGetGCPrivateKey` and `wfbGetGCPrivateKey` runtime lookups; it is **not** a full 340.108 symbol-surface sweep. **TODO:** widen with
 `scripts/fetch-all-nvidia-drivers --per-branch` (77 branches) for exhaustive coverage.
 
 ## Dependency surface (empirical, from the versions above)
 
-Server-ABI symbols the blob references (excluding libc/system): **~335 hard imports + ~40
-runtime-lookups**. By subsystem (hard imports): `xf86*` 76, `mi*` 49, `RR*` 33, `dix*` 11,
+Across the four full-sweep versions, server-ABI symbols the blob references (excluding libc/system): **~335 hard imports + ~40
+runtime-lookups**. The targeted 340.108 check is not included in these counts. By subsystem (hard imports): `xf86*` 76, `mi*` 49, `RR*` 33, `dix*` 11,
 `miOverlay*` 5 (←!), `Picture*` 3, `Composite*` 2, `Loader*` 1. Plus public structs read at
 fixed offsets (`ScrnInfoRec`, `ScreenRec`, …) — **do not reorder/insert fields except at the tail**.
 
@@ -53,6 +52,7 @@ fixed offsets (`ScrnInfoRec`, `ScreenRec`, …) — **do not reorder/insert fiel
 These are the dangerous, easy-to-miss ones. **Must stay `_X_EXPORT`.**
 
 - **Loader/ABI:** `LoaderGetABIVersion`, `LoaderShouldIgnoreABI`
+- **fb/wfb:** `fbGetGCPrivateKey`, `wfbGetGCPrivateKey` (confirmed `LoaderSymbol()` lookups in all five inspected DDX versions; see targeted 340.108 evidence below)
 - **xf86:** `xf86CursorScreenKeyRec`, `xf86AddInputHandler`, `xf86RemoveInputHandler`,
   `xf86EnableInputHandler`, `xf86DisableInputHandler`, `xf86GPUScreens`, `xf86NumGPUScreens`,
   `xf86PciAccInfo`, `xf86UpdateDesktopDimensions`
@@ -70,12 +70,27 @@ These are the dangerous, easy-to-miss ones. **Must stay `_X_EXPORT`.**
 - _Auto-extracted noise to ignore (binary fragments, not real symbols): `fbconfigH/I`, `miAqW`,
   `RR2G`, `RRK3y`, `Xve9`, `Xvgh`, `XvMx6N`, `present_H`._
 
+### Targeted 340.108 framebuffer lookup evidence
+
+The exact 340.108 DDX blob `nvidia_drv.so` has SHA-256
+`60a1e9dc6460c8db702f88dd4dc24edec43c1f3ab5df1797b17a1000bbbd1063`.
+It is ELF64, little-endian, `ET_DYN`, `EM_X86_64`, with no GNU build-id note.
+Static instruction/data-flow analysis confirms **17** `fbGetGCPrivateKey` and
+**5** `wfbGetGCPrivateKey` name pointers passed in RDI to direct calls of the
+DDX's `LoaderSymbol@PLT` stub. Both names are absent from the DDX's undefined
+dynamic-symbol imports. The calls test the returned RAX pointer and follow
+success/null handling; no subsequent invocation of the returned pointers has
+been proven. The complete link-time VA callsite/name-source table and byte
+evidence are recorded in
+[the Wormhole ABI audit](https://github.com/metux/wormhole-0/blob/master/nvidia/MANIFEST_AUDIT_2026-12-27.md).
+
 ## Confirmed do-not-break rules (from PR review)
 
 | Symbol / struct | Rule | Evidence |
 |---|---|---|
 | `miInitOverlay`, `miOverlayComputeCompositeClip`, `miOverlayCollectUnderlayRegions`, `miOverlayCopyUnderlay`, `miOverlayGetPrivateClips`, `miOverlaySetRootClip` | keep exported — **link-imported by all of 390/470/550/570** | #1786 (delete) breaks all; #1787 (dummy-export) is safe |
 | `xf86CursorScreenKeyRec` | keep `_X_EXPORT` — **runtime-looked-up by all 4** | #2070 |
+| `fbGetGCPrivateKey`, `wfbGetGCPrivateKey` | keep `_X_EXPORT` — **confirmed `LoaderSymbol()` lookups by all five inspected DDX versions** | targeted instruction-level evidence in 340.108 plus 390.157/470.256.02/550.142/570.133.07; see Wormhole audit |
 | `monitorResolution` | keep `_X_EXPORT` — **runtime-looked-up by all 4** | (still exported in `include/globals.h`; watch it) |
 | `ClientStateCallback` | keep `_X_EXPORT` — **link-imported by ALL of 390/470/550/570** (`nvidia_drv.so`/`libglxserver_nvidia.so`) | `include/dixstruct.h:44` (`extern _X_EXPORT CallbackListPtr ClientStateCallback`; defined `dix/globals.c`); also used by internal modules (GLX, RandR, Record, Security, SELinux, DGA) + amdgpu/radeon/intel-source drivers. Do NOT unexport (Defiant, 2026-09-24) |
 | `QueueWorkProc` | keep `_X_EXPORT` — **link-imported by all of 390/470/550/570** (no runtime lookup) | measured 2026-10-13 via `nvidia-abi-check`; `include/dix.h:162` (`extern _X_EXPORT Bool QueueWorkProc(Bool (*)(ClientPtr, void*), ClientPtr, void*)`, defined `dix/dixutils.c`). Signature + export must stay — don't unexport/rename (Voyager) |
