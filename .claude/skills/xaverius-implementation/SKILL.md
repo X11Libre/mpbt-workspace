@@ -17,7 +17,7 @@ When skill conflicts with active assignment/spec: ignore the conflicting skill t
 - Process-wide PhysicalDevice identity/registry is independent of X11 Screens; ScreenAttachment is separate and non-owning.
 - Exact per-device `XaveriusDeviceBackendBinding` carries borrowed native handle/context and immutable typed `XaveriusDeviceBackendOps`.
 - `XaveriusModuleRole` is shared module lifetime/admission/quiescence only, not a Provider object or dispatch proxy.
-- The canonical API names are those in the current normative spec/active task, including `XaveriusPhysicalDevice`, `XaveriusDeviceBackendBinding`, `XaveriusDeviceBackendOps`, `XaveriusDeviceBackendRegistration`, `XaveriusModuleRole`, `XaveriusRegistryRegisterDdxDevice()`, and `XaPhysicalDevicePublish()`.
+- The canonical API names are those in the current normative spec/active task, including `XaveriusPhysicalDevice`, `XaveriusDeviceBackendBinding`, `XaveriusDeviceBackendOps`, `XaveriusDeviceBackendRegistration`, `XaveriusModuleRole`, `XaveriusRegistryRegisterDdxDevice()`, and `XaveriusPhysicalDevicePublish()`.
 
 ## Exactly Three Headers
 
