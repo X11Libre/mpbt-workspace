@@ -24,6 +24,17 @@ class RedactionTests(unittest.TestCase):
         self.assertEqual(headers["x-opencode-session-id"], headers["x-opencode-session"])
         self.assertTrue(headers["x-opencode-session-id"].startswith("<session:"))
 
+    def test_project_id_is_aliased_and_tool_arguments_are_redacted(self):
+        headers = zen_capture.redact_headers([("x-opencode-project", "private-project-id")])
+        self.assertTrue(headers["x-opencode-project"].startswith("<session:"))
+        result = zen_capture.redact_body(
+            b'{"tool_calls":[{"function":{"name":"bash","arguments":"private command"}}]}'
+        )
+        self.assertEqual(
+            result["tool_calls"][0]["function"]["arguments"],
+            {"redacted": True, "kind": "string", "length": 14},
+        )
+
     def test_message_content_is_redacted_but_shape_is_kept(self):
         result = zen_capture.redact_body(
             b'{"model":"big-pickle","messages":[{"role":"user","content":"private prompt"}]}'
