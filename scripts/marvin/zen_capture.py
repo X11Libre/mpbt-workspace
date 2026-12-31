@@ -5,10 +5,10 @@ Run one instance on each side of the Starfleetctl model proxy:
   # OpenCode -> recorder -> Starfleetctl
   python3 zen_capture.py --listen 127.0.0.1:8765 \
       --forward http://127.0.0.1:8443 --capture inbound.jsonl
-  # Starfleetctl -> recorder -> ZEN (configure zen-proxy base_url to
-  # http://127.0.0.1:8766 and retain /v1 in the forwarded target)
+  # Starfleetctl -> recorder -> ZEN (set zen-proxy base_url to
+  # http://127.0.0.1:8766/zen/v1; recorder forwards the complete path)
   python3 zen_capture.py --listen 127.0.0.1:8766 \
-      --forward https://opencode.ai/zen/v1 --capture outbound.jsonl
+      --forward https://opencode.ai --capture outbound.jsonl
 
 The OPENCODE_API_KEY check is mandatory by default. It checks only presence and
 never prints or records the value. Use --self-test for offline unit checks.
