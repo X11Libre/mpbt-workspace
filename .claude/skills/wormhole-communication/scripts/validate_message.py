@@ -18,6 +18,7 @@ from pathlib import Path
 KEY_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 REQUIRED = {"id", "from", "to", "subject", "type", "created"}
+ALLOWED = REQUIRED | {"reply_to"}
 
 
 class ValidationError(ValueError):
@@ -65,6 +66,9 @@ def validate(path: Path, recipient: str | None = None) -> dict[str, str]:
     missing = sorted(REQUIRED - fields.keys())
     if missing:
         raise ValidationError("missing required fields: " + ", ".join(missing))
+    unknown = sorted(fields.keys() - ALLOWED)
+    if unknown:
+        raise ValidationError("unsupported front-matter fields: " + ", ".join(unknown))
 
     for key in ("id", "from", "to"):
         if not TOKEN_RE.fullmatch(fields[key]):

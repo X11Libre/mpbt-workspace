@@ -77,8 +77,10 @@ The validator intentionally accepts a strict YAML subset:
   exactly `mail/<recipient>/new/`.
 - Duplicate keys, missing delimiters, invalid UTF-8, non-string values,
   non-UTC/non-canonical timestamps, and empty bodies are rejected.
-- Additional project-specific metadata keys are allowed, but their values must
-  also be JSON double-quoted strings.
+- Only the message-schema fields are accepted: required `id`, `from`, `to`,
+  `subject`, `type`, `created`, plus optional `reply_to`. Do not add arbitrary
+  project-specific front-matter keys; put task IDs, status, scope, supersession
+  notes, and other metadata in the message body. The validator rejects unknown keys.
 
 Run the validator's regression tests after changing it:
 

@@ -34,6 +34,14 @@ A non-empty body.
         with self.assertRaisesRegex(ValidationError, "JSON double-quoted"):
             validate(self.write_message(self.valid("A broken subject: with colon")))
 
+    def test_rejects_unsupported_front_matter_field(self):
+        text = self.valid().replace(
+            'type: "message"',
+            'type: "message"\nsupersedes: "w0-previous"',
+        )
+        with self.assertRaisesRegex(ValidationError, "unsupported front-matter fields: supersedes"):
+            validate(self.write_message(text), "Nautilus")
+
     def test_rejects_wrong_recipient(self):
         with self.assertRaisesRegex(ValidationError, "does not match"):
             validate(self.write_message(self.valid()), "Enterprise")
