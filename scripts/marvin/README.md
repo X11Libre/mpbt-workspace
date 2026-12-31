@@ -96,8 +96,8 @@ before sending a request.
   `<redacted>`.
 - Session/affinity and project identifiers are replaced with stable one-way aliases,
   preserving equality relationships across both recorder processes without retaining the IDs.
-- Message content, prompt/system/instruction text, and tool descriptions are
-  replaced with type/length markers. JSON shape, model ID, tool names, options,
+- Message content, prompt/system/instruction text, tool descriptions, and tool
+  arguments are replaced with type/length markers. JSON shape, model ID, tool names, options,
   stream flag, and other non-sensitive fields remain visible.
 - Non-JSON request bodies are never stored; only their byte length is recorded.
 - Request-body SHA-256 is retained for exact-body equality comparisons. It is
