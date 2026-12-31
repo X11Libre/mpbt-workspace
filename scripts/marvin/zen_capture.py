@@ -37,13 +37,12 @@ SECRET_HEADERS = {
 }
 SENSITIVE_TEXT_KEYS = {
     "content", "prompt", "system", "instructions", "description",
-    "text", "input_text", "output_text",
+    "text", "input_text", "output_text", "arguments", "args", "input", "output", "reasoning",
 }
 SESSION_HEADERS = {
-    "x-opencode-session", "x-opencode-session-id", "x-opencode-parent-session-id",
+    "x-opencode-session", "x-opencode-session-id", "x-opencode-parent-session-id", "x-opencode-project",
     "x-parent-session-id", "x-session-affinity", "x-session-id",
 }
-_SESSION_SALT = os.urandom(32)
 _ALIAS_LOCK = threading.Lock()
 _SESSION_ALIASES: dict[str, str] = {}
 
@@ -59,7 +58,7 @@ def require_api_key() -> None:
 def alias_session(value: str) -> str:
     with _ALIAS_LOCK:
         if value not in _SESSION_ALIASES:
-            digest = hashlib.sha256(_SESSION_SALT + value.encode("utf-8")).hexdigest()[:10]
+            digest = hashlib.sha256(value.encode("utf-8")).hexdigest()[:10]
             _SESSION_ALIASES[value] = f"<session:{digest}>"
         return _SESSION_ALIASES[value]
 
