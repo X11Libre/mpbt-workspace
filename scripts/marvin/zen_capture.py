@@ -121,10 +121,10 @@ class RecorderHandler(BaseHTTPRequestHandler):
         body = self.rfile.read(length) if length else b""
         parsed = self.server.forward
         target = target_path(parsed.path, self.path)
-
         record = {
             "time_unix": time.time(),
             "direction": self.server.direction,
+            "event": "request",
             "method": self.command,
             "path": urlsplit(self.path).path,
             "query_present": bool(urlsplit(self.path).query),
@@ -133,10 +133,9 @@ class RecorderHandler(BaseHTTPRequestHandler):
             "body_sha256": hashlib.sha256(body).hexdigest(),
             "body_bytes": len(body),
         }
-        line = json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
         with self.server.capture_lock:
             with self.server.capture_path.open("a", encoding="utf-8") as stream:
-                stream.write(line)
+                stream.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
 
         conn_cls = http.client.HTTPSConnection if parsed.scheme == "https" else http.client.HTTPConnection
         conn = conn_cls(parsed.hostname, parsed.port, timeout=self.server.timeout)
@@ -148,9 +147,23 @@ class RecorderHandler(BaseHTTPRequestHandler):
         try:
             conn.request(self.command, target, body=body, headers=outbound_headers)
             response = conn.getresponse()
+            response_headers = response.getheaders()
+            response_record = {
+                "time_unix": time.time(),
+                "direction": self.server.direction,
+                "event": "response",
+                "method": self.command,
+                "path": urlsplit(self.path).path,
+                "status": response.status,
+                "headers": redact_headers(response_headers),
+                "body_captured": False,
+            }
+            with self.server.capture_lock:
+                with self.server.capture_path.open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(response_record, sort_keys=True, separators=(",", ":")) + "\n")
             self.send_response(response.status, response.reason)
             has_length = response.length is not None
-            for key, value in response.getheaders():
+            for key, value in response_headers:
                 if key.lower() not in HOP_BY_HOP and key.lower() != "content-length":
                     self.send_header(key, value)
             if has_length:
@@ -159,7 +172,7 @@ class RecorderHandler(BaseHTTPRequestHandler):
                 self.send_header("Transfer-Encoding", "chunked")
             self.end_headers()
             while True:
-                chunk = response.read(64 * 1024)
+                chunk = response.read1(64 * 1024)
                 if not chunk:
                     break
                 if has_length:
@@ -216,7 +229,6 @@ def main(argv=None):
         assert alias_session("same") == alias_session("same")
         print("SELF-TEST PASS")
         return 0
-
     if args.check_env:
         require_api_key()
         print("OPENCODE_API_KEY is present (value not displayed).")
