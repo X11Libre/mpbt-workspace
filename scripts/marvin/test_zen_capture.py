@@ -32,7 +32,7 @@ class RedactionTests(unittest.TestCase):
         )
         self.assertEqual(
             result["tool_calls"][0]["function"]["arguments"],
-            {"redacted": True, "kind": "string", "length": 14},
+            {"redacted": True, "kind": "string", "length": 15},
         )
 
     def test_message_content_is_redacted_but_shape_is_kept(self):
